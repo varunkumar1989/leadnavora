@@ -14,8 +14,8 @@ export const T = {
     fName: 'Your name', fPhone: 'Mobile number', fBudget: 'Budget in lakh', fLoc: 'Preferred location', fTime: 'When do you plan to buy?',
     pilotK: 'Free 2-week pilot', pilotA: 'Try LeadNavora AI on', pilotB: 'your own leads.', pilotBtn: 'Book a demo',
     pilot: ['Your website form, portal emails and old Excel sheet connected', 'Every new lead scored and answered in under a minute', 'A daily list of who to call first, in your inbox', 'No card, no lock-in. Your data stays yours'],
-    fK: 'The founder', fA: 'Built by someone who', fB: 'checks every detail.',
-    fP: "I'm Varun Kumar. I've spent 18 years in operations, much of it in fraud checks and time-sensitive verification, where a missed follow-up costs real money. LeadNavora AI brings that same discipline to real estate leads, with simple AI workflows a broker can trust.",
+    fK: 'Why LeadNavora AI', fA: 'Every lead answered.', fB: 'No deal missed.',
+    fP: "LeadNavora AI replies to every enquiry in under a minute, puts hot buyers on top of your call list and brings old leads back, so your team books more site visits. Built by Varun Kumar, 15+ years in operations and verification.",
     fBtn: 'Connect on LinkedIn', wa: 'Chat with us', waTalk: 'Chat on WhatsApp',
   },
   hi: {
@@ -30,8 +30,8 @@ export const T = {
     fName: 'आपका नाम', fPhone: 'मोबाइल नंबर', fBudget: 'बजट (लाख में)', fLoc: 'पसंदीदा इलाका', fTime: 'आप कब खरीदना चाहते हैं?',
     pilotK: 'फ़्री 2-हफ़्ते का पायलट', pilotA: 'LeadNavora AI को आज़माएँ', pilotB: 'अपनी ही लीड्स पर।', pilotBtn: 'डेमो बुक करें',
     pilot: ['आपका वेबसाइट फ़ॉर्म, पोर्टल ईमेल और पुरानी Excel शीट जुड़ जाती है', 'हर नई लीड एक मिनट में स्कोर होकर जवाब पाती है', 'रोज़ की लिस्ट कि पहले किसे कॉल करना है, आपके इनबॉक्स में', 'कोई कार्ड नहीं, कोई लॉक-इन नहीं। आपका डेटा आपका'],
-    fK: 'फ़ाउंडर', fA: 'उसने बनाया जो', fB: 'हर डिटेल चेक करता है।',
-    fP: 'मैं वरुण कुमार हूँ। मैंने 18 साल ऑपरेशंस में बिताए हैं, ज़्यादातर फ़्रॉड चेक और समय-सीमा वाले वेरिफ़िकेशन में, जहाँ एक छूटा हुआ फ़ॉलो-अप असली पैसे का नुकसान करता है। LeadNavora AI वही अनुशासन रियल एस्टेट लीड्स में लाता है, आसान AI वर्कफ़्लो के साथ जिन पर ब्रोकर भरोसा कर सके।',
+    fK: 'LeadNavora AI क्यों', fA: 'हर लीड को जवाब।', fB: 'कोई डील नहीं छूटती।',
+    fP: 'LeadNavora AI हर enquiry का जवाब एक मिनट में देता है, Hot खरीदारों को कॉल लिस्ट में सबसे ऊपर रखता है और पुरानी लीड्स को वापस लाता है, ताकि आपकी टीम ज़्यादा साइट विज़िट बुक करे। वरुण कुमार द्वारा बनाया गया, ऑपरेशंस और वेरिफ़िकेशन में 15+ साल का अनुभव।',
     fBtn: 'LinkedIn पर जुड़ें', wa: 'हमसे चैट करें', waTalk: 'WhatsApp पर बात करें',
   },
 };
