@@ -82,7 +82,7 @@ export function Journey() {
                 <span className={`jr-tag t${n}`}>{j.tag}</span>
                 <h3>{j.title}</h3>
                 <p>{j.text}</p>
-                <small>Photo: {j.credit} / Pexels · models, not real brokers</small>
+                <small>Models, not real brokers</small>
               </figcaption>
             </figure>
           ))}

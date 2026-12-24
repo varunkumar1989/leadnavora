@@ -26,7 +26,7 @@ function Lightbox({ i, setI }) {
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label={r.name} onClick={() => setI(null)}>
       <div className="modal-body inside" onClick={(e) => e.stopPropagation()}>
-        <div className="inside-media"><img src={U(r.photo, 1600)} alt={`Representative ${r.name.toLowerCase()}, not this project`} /><span className="rep">Photo: {r.by} / Unsplash</span></div>
+        <div className="inside-media"><img src={U(r.photo, 1600)} alt={`Representative ${r.name.toLowerCase()}, not this project`} /><span className="rep">Representative photo</span></div>
         <aside className="inside-panel">
           <button className="close" onClick={() => setI(null)} aria-label="Close">×</button>
           <p className="kicker">Showroom</p>
@@ -51,7 +51,7 @@ export function Showroom() {
         <div className="rooms">{ROOMS.map((r, n) => (
           <button className="room reveal" key={r.name} onClick={() => setI(n)} aria-label={`Explore ${r.name}`}>
             <img src={U(r.photo, 900)} alt={`Representative ${r.name.toLowerCase()}, not this project`} loading="lazy" />
-            <span className="room-name">{r.name}</span><span className="room-by">Photo: {r.by} / Unsplash</span>
+            <span className="room-name">{r.name}</span>
           </button>))}</div>
         <p className="fine">Representative photos, not this project.</p>
       </div>

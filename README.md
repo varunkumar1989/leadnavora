@@ -14,7 +14,7 @@ how it works, showroom, plans with EMI calculator, location, enquiry form (posts
 2. Push this folder to it, or let Claude push it once the repo is shared with the Claude GitHub app.
 3. In Vercel: Add New > Project > import the repo > Framework: Vite > Deploy.
 
-Media: free Pexels / Unsplash stock, hotlinked and credited in the footer. Voices: Kokoro open model. Music: original.
+Media: free Pexels / Unsplash stock (no credit required), hotlinked. Sources and licences are in CREDITS.md; nothing is credited on the page.
 
 ## Workflows (n8n)
 

@@ -1,0 +1,21 @@
+# Media sources and licences
+
+The site shows no credits on the page. This file is the record of where every asset came from.
+
+All photos and videos are free stock, hotlinked from the providers below. Both licences allow free commercial use with **no attribution required**. They do not allow selling the files unaltered, or implying that the people shown endorse a product, so every person in the site is labelled as a fictional character or model.
+
+| Kind | Source | Licence |
+|---|---|---|
+| Photos (interiors, towers) | Unsplash: hrishikesh chhatre, Omkar Jadhav, Ishaan Sen, POOJAN THANEKAR, Puscas Adryan, Collov Home Design, Danilo Rios | [Unsplash License](https://unsplash.com/license) |
+| Photos (people) | Pexels: RDNE Stock project, Ketut Subiyanto, Yan Krukau | [Pexels License](https://www.pexels.com/license/) |
+| Videos | Pexels: Altaf Shah, Sururi Ballıdağ Director, Nothing Ahead, Djimmer Koster, Hamza Awan, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev | [Pexels License](https://www.pexels.com/license/) |
+| Narration voices | Kokoro-82M open text-to-speech model | Apache 2.0 (no credit needed for generated audio) |
+| Music | Original, made for this project | Owned |
+| Fonts | Cormorant Garamond, Manrope (Google Fonts) | SIL Open Font License |
+| Share image, favicon | Made for this project | Owned |
+
+Pexels photo IDs: 4623508, 4963382, 4964910, 4964951, 4964961, 7581021, 7793706, 8292816.
+Pexels video IDs: 4872863, 6786343, 7414129, 7640684, 7983982, 8052442, 8061365, 8061369, 8061371, 8061373, 8061375, 8344926, 17224719, 18563093, 28947949, 33011643, 34874523, 35082942, 37674124, 38231071.
+Unsplash photo IDs: 1559998852-f8ab898d889e, 1600493505873-cddd69453072, 1665249934445-1de680641f50, 1745429523617-0d837856ca35, 1772797583328-f83bc3f94f80, 1775582336464-7a5311bf6848, 1787055482226-8544df1e754a.
+
+No photos or videos come from builder websites, brand sites or sources that need attribution (such as CC-BY).

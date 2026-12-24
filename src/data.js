@@ -1,4 +1,4 @@
-// All media is free stock (Pexels / Unsplash), hotlinked, and credited in the footer.
+// All media is free stock (Pexels / Unsplash licence, no credit required), hotlinked. Sources are listed in CREDITS.md.
 // Representative footage only: none of it shows this made-up project.
 const V = 'https://videos.pexels.com/video-files/';
 export const P = (id, w = 1600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
@@ -101,8 +101,3 @@ export const FAQ = [
   ['Where is the RERA number?', 'A real project page must show its RERA registration number. This demo has none, because it is not a real project.'],
   ['Can a broker use this for their own leads?', 'Yes. The same workflow can score new enquiries and old leads from a diary or an Excel sheet, so the team calls the right buyers first.'],
 ];
-
-export const CREDITS = {
-  photos: 'hrishikesh chhatre, Omkar Jadhav, Ishaan Sen, POOJAN THANEKAR, Puscas Adryan, Collov Home Design, Danilo Rios / Unsplash; RDNE Stock project, Ketut Subiyanto, Yan Krukau / Pexels',
-  videos: 'Altaf Shah, Sururi Ballıdağ Director, Nothing Ahead, Djimmer Koster, Hamza Awan, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev / Pexels',
-};

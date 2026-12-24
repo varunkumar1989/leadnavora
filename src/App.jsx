@@ -5,16 +5,16 @@ import Enquire from './components/Enquire.jsx';
 import { HowItWorks, Showroom, Plans, Location, Faq } from './components/Sections.jsx';
 import { useLiteMode, useReveal } from './useMotion.js';
 import { Tower3D, Journey, Proof, LostRevenue, ChatDemo, DashboardPreview, Pilot, Results, Founder, WhatsAppButton, useTilt } from './components/Value.jsx';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { LangCtx, T } from './i18n.jsx';
 import { BRAND, LINKEDIN } from './config.js';
-import { CREDITS } from './data.js';
 
 export default function App() {
   const lite = useLiteMode();
   useReveal();
   useTilt('.tilt, .home-card');
   const [lang, setLang] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem('ln-lang')) || 'en');
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const choose = (l) => { setLang(l); try { localStorage.setItem('ln-lang', l); document.documentElement.lang = l; } catch (e) { /* private mode */ } };
   return (
     <LangCtx.Provider value={{ lang, t: T[lang], setLang: choose }}>
@@ -60,7 +60,6 @@ export default function App() {
           <div className="logo">LeadNavora <em>AI</em></div>
           <p className="footer-sample">Sample listing to demo LeadNavora AI.</p>
           <p>LeadNavora Residences is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan, Priya and the broker team are fictional characters.</p>
-          <p className="credits">Photos: {CREDITS.photos}. Videos: {CREDITS.videos}. Voices: Kokoro (open model). Music: original.</p>
         </div>
       </footer>
     </>

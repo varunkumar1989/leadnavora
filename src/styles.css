@@ -207,3 +207,7 @@ img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color
 .wa-fab{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;align-items:center;gap:8px;background:#25D366;color:#0b2a17;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:30px;box-shadow:0 10px 30px #0008}
 @media(max-width:600px){.wa-fab span{display:none}.wa-fab{padding:14px;border-radius:50%}}
 .before .clip{filter:grayscale(.3) brightness(.8) contrast(1.05)}
+
+/* Hindi: Devanagari letters join, so no letter spacing or capitals tricks */
+html[lang="hi"] .kicker,html[lang="hi"] .btn,html[lang="hi"] .res,html[lang="hi"] .wa-fab,html[lang="hi"] .lang{letter-spacing:0;text-transform:none}
+html[lang="hi"] .display{line-height:1.15}
