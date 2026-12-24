@@ -15,6 +15,12 @@ export default function App() {
   useTilt('.tilt, .home-card');
   const [lang, setLang] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem('ln-lang')) || 'en');
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = theme === 'light' ? '#f8f4ec' : '#0a0c10';
+  }, [theme]);
+  const flip = () => { const t = theme === 'light' ? 'dark' : 'light'; setTheme(t); try { localStorage.setItem('ln-theme', t); } catch (e) { /* private mode */ } };
   const choose = (l) => { setLang(l); try { localStorage.setItem('ln-lang', l); document.documentElement.lang = l; } catch (e) { /* private mode */ } };
   return (
     <LangCtx.Provider value={{ lang, t: T[lang], setLang: choose }}>
@@ -25,7 +31,7 @@ export default function App() {
         <div className="links">
           <a href="#homes">Homes</a><a href="#view3d">3D view</a><a href="#story">Stories</a><a href="#brokers">For brokers</a><a href="#plans">Plans</a><a href="#how">How it works</a>
         </div>
-        <div className="nav-r"><button className="lang" onClick={() => choose(lang === 'en' ? 'hi' : 'en')} aria-label={lang === 'en' ? 'हिंदी में देखें' : 'View in English'}>{lang === 'en' ? 'हिं' : 'EN'}</button><a className="btn gold sm" href="#enquire">{lang === 'en' ? 'Enquire' : 'Enquiry'}</a></div>
+        <div className="nav-r"><button className="theme" onClick={flip} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>}</button><button className="lang" onClick={() => choose(lang === 'en' ? 'hi' : 'en')} aria-label={lang === 'en' ? 'हिंदी में देखें' : 'View in English'}>{lang === 'en' ? 'हिं' : 'EN'}</button><a className="btn gold sm" href="#enquire">{lang === 'en' ? 'Enquire' : 'Enquiry'}</a></div>
       </nav>
       <Intro lite={lite} />
       <Results />
