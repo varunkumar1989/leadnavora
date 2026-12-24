@@ -69,7 +69,7 @@ function TowerTour({ floor: start, onClose }) {
   }, [onClose]);
   const step = at >= 0 ? TOUR[at] : null;
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={`Tour of floor ${floor}`} onClick={onClose}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={floor ? `Tour of floor ${floor}` : "Choose a floor"} onClick={onClose}>
       <div className="modal-body tour" onClick={(e) => e.stopPropagation()}>
         <div className="tour-media">
           {step ? <video key={step.clip} src={step.clip} autoPlay muted loop playsInline /> : (
