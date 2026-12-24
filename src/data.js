@@ -9,15 +9,15 @@ export const POSTER = U('1787055482226-8544df1e754a', 1800);
 export const INTRO = [
   { src: V + '33011643/14068626_2560_1440_60fps.mp4', kicker: 'Chapter 01', line: 'It begins with open land.' },
   { src: V + '18563093/18563093-hd_1920_1080_25fps.mp4', kicker: 'Chapter 02', line: 'Built with patience, floor by floor.' },
-  { src: V + '36287412/15386821_2560_1440_60fps.mp4', kicker: 'Chapter 03', line: 'A tower rises above the green.' },
-  { src: V + '36820284/15601547_2560_1440_24fps.mp4', kicker: 'Chapter 04', line: 'Calm, open surroundings.' },
+  { src: V + '35082942/14862655_1920_1080_60fps.mp4', kicker: 'Chapter 03', line: 'A modern tower with glass balconies.' },
+  { src: V + '36869063/15619931_2560_1440_60fps.mp4', kicker: 'Chapter 04', line: 'Sky decks, light and open water views.' },
   { src: V + '34874523/14777095_2560_1440_25fps.mp4', kicker: 'Chapter 05', line: 'Step into a furnished luxury home.' },
-  { src: V + '36287412/15386821_2560_1440_60fps.mp4', kicker: 'Chapter 06', line: 'Drive in. You are home.', car: true },
+  { src: V + '17224719/17224719-uhd_2560_1440_30fps.mp4', kicker: 'Chapter 06', line: 'Drive in. You are home.', car: true },
 ];
 
 export const HOMES = [
   {
-    id: 'villa', label: 'Villa', title: 'Sample luxury villa', video: V + '34874523/14777095_2560_1440_25fps.mp4',
+    id: 'villa', label: 'Villa', title: 'Sample luxury villa', video: V + '17224719/17224719-uhd_2560_1440_30fps.mp4',
     size: '4 BHK · 3,200 sq ft', price: 'from 3.4 crore', tag: 'Private garden · Double height',
     features: ['Double-height living room with garden view', 'Private lawn and covered parking for two cars', 'Master suite with walk-in wardrobe', 'Modular kitchen with island', 'Rooftop terrace'],
     furnishing: [['Living', '3-seater sofa, two lounge chairs, wool rug'], ['Dining', '6-seater oak table, pendant lights'], ['Master suite', 'King bed, upholstered headboard, reading chair'], ['Terrace', 'Outdoor sofa, planters, string lights']],
@@ -39,7 +39,7 @@ export const HOMES = [
 // The broker's story: fictional characters, stock footage and drawn animation.
 // Narration files are public/audio/story-N.mp3 (Kokoro open voices).
 export const STORY = [
-  { clip: V + '36287412/15386821_2560_1440_60fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
+  { clip: V + '17224719/17224719-uhd_2560_1440_30fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
   { clip: V + '7640684/7640684-hd_1920_1080_25fps.mp4', title: 'The bills keep climbing', act: 'before', overlay: 'spend', speakers: [['Narrator', 'But every month, the bills keep climbing. Portal fees, ads, salaries, and office rent.']] },
   { clip: V + '8052442/8052442-hd_1080_1920_30fps.mp4', title: 'Calls that go nowhere', act: 'before', overlay: 'missed', speakers: [['Narrator', 'His team makes dozens of calls a day. Many buyers never pick up, and the missed calls pile up.']] },
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Lost in the diary', act: 'before', overlay: 'diary', speakers: [['Narrator', 'The buyers who did show interest end up in a diary, or an Excel sheet nobody opens again.']] },
@@ -50,7 +50,7 @@ export const STORY = [
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Old leads, back to life', act: 'after', blur: true, overlay: 'import', speakers: [['Narrator', 'Old leads from the diary and the sheet are loaded in, and the hot ones are called first.']] },
   { clip: V + '7414129/7414129-hd_1920_1080_24fps.mp4', title: 'Visits and deals', act: 'after', overlay: 'deals', speakers: [['Narrator', 'Site visits fill up. Deals start closing.']] },
   { clip: V + '5418712/5418712-uhd_2560_1440_25fps.mp4', title: 'A happy broker', act: 'after', overlay: 'thanks', speakers: [['Rohan', 'Thank you, LeadNavora! My team finally calls the right buyers first, and the ad money is working again.']] },
-  { clip: V + '36820284/15601547_2560_1440_24fps.mp4', title: 'No lead forgotten', act: 'after', overlay: 'end', speakers: [['Narrator', "Every enquiry answered. Every old lead followed up. That's LeadNavora AI."]] },
+  { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'No lead forgotten', act: 'after', overlay: 'end', speakers: [['Narrator', "Every enquiry answered. Every old lead followed up. That's LeadNavora AI."]] },
 ].map((s, i) => ({ ...s, audio: `/audio/story-${i + 1}.mp3` }));
 
 export const ROOMS = [
@@ -87,5 +87,5 @@ export const FAQ = [
 
 export const CREDITS = {
   photos: 'hrishikesh chhatre, Omkar Jadhav, Ishaan Sen, POOJAN THANEKAR, Puscas Adryan, Collov Home Design, Danilo Rios / Unsplash',
-  videos: 'Altaf Shah, Sururi Ballıdağ Director, Nikhil Manan, Kartik Malviya, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev / Pexels',
+  videos: 'Altaf Shah, Sururi Ballıdağ Director, Nothing Ahead, David Pickup, Hamza Awan, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev / Pexels',
 };
