@@ -1,19 +1,15 @@
+import { useLang } from '../i18n.jsx';
 import { useEffect, useMemo, useState } from 'react';
 import { ROOMS, PLANS, AMENITIES, NEARBY, FAQ, U } from '../data.js';
 
 export function HowItWorks() {
-  const steps = [
-    ['01', 'You enquire', 'Name, budget, area and when you plan to buy. That is all.'],
-    ['02', 'Scored in a second', 'LeadNavora AI marks the lead Hot, Warm, Cold or Pending.'],
-    ['03', 'Instant reply', 'A WhatsApp reply in under a minute. Switched off in this demo.'],
-    ['04', 'Broker dashboard', 'Hot leads sit on top of today\'s list with the next step.'],
-    ['05', 'Old leads revived', 'Leads from a diary or Excel sheet are loaded, scored and followed up.'],
-  ];
+  const { t } = useLang();
+  const steps = t.steps.map(([a, b], n) => [String(n + 1).padStart(2, '0'), a, b]);
   return (
     <section className="section how" id="how">
       <div className="wrap">
-        <p className="kicker reveal">How LeadNavora AI works</p>
-        <h2 className="title reveal">From enquiry to site visit,<br /><em>nothing waits.</em></h2>
+        <p className="kicker reveal">{t.howK}</p>
+        <h2 className="title reveal">{t.howA}<br /><em>{t.howB}</em></h2>
         <div className="steps">{steps.map(([n, t, d]) => (<article className="step reveal" key={n}><span className="step-n">{n}</span><h3>{t}</h3><p>{d}</p></article>))}</div>
       </div>
     </section>

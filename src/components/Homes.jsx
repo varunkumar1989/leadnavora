@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { HOMES } from '../data.js';
+import { small, fallback } from '../useMotion.js';
 
 function Preview({ src, lite }) {
   const ref = useRef(null);
@@ -9,7 +10,7 @@ function Preview({ src, lite }) {
     io.observe(v); return () => io.disconnect();
   }, [lite]);
   if (lite) return <div className="preview-still" />;
-  return <video ref={ref} className="preview" src={src} muted loop playsInline preload="metadata" />;
+  return <video ref={ref} className="preview" src={small(src)} onError={fallback(src)} muted loop playsInline preload="none" />;
 }
 
 function StepInside({ home, onClose }) {
@@ -25,7 +26,7 @@ function StepInside({ home, onClose }) {
     <div className="modal" role="dialog" aria-modal="true" aria-label={`Step inside: ${home.title}`} onClick={onClose}>
       <div className="modal-body inside" onClick={(e) => e.stopPropagation()}>
         <div className="inside-media">
-          <video ref={vid} src={home.video} autoPlay muted loop playsInline />
+          <video ref={vid} src={small(home.video)} onError={fallback(home.video)} autoPlay muted loop playsInline />
           <button className="ctl over" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
           <span className="rep">Representative walk-through · not this project</span>
         </div>

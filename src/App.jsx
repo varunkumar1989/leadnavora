@@ -4,7 +4,9 @@ import Story from './components/Story.jsx';
 import Enquire from './components/Enquire.jsx';
 import { HowItWorks, Showroom, Plans, Location, Faq } from './components/Sections.jsx';
 import { useLiteMode, useReveal } from './useMotion.js';
-import { Tower3D, Journey, Proof, LostRevenue, ChatDemo, DashboardPreview, Pilot, useTilt } from './components/Value.jsx';
+import { Tower3D, Journey, Proof, LostRevenue, ChatDemo, DashboardPreview, Pilot, Results, Founder, WhatsAppButton, useTilt } from './components/Value.jsx';
+import { useState } from 'react';
+import { LangCtx, T } from './i18n.jsx';
 import { BRAND, LINKEDIN } from './config.js';
 import { CREDITS } from './data.js';
 
@@ -12,7 +14,10 @@ export default function App() {
   const lite = useLiteMode();
   useReveal();
   useTilt('.tilt, .home-card');
+  const [lang, setLang] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem('ln-lang')) || 'en');
+  const choose = (l) => { setLang(l); try { localStorage.setItem('ln-lang', l); document.documentElement.lang = l; } catch (e) { /* private mode */ } };
   return (
+    <LangCtx.Provider value={{ lang, t: T[lang], setLang: choose }}>
     <>
       <a className="skip" href="#main">Skip to content</a>
       <nav className="nav" aria-label="Main">
@@ -20,9 +25,10 @@ export default function App() {
         <div className="links">
           <a href="#homes">Homes</a><a href="#view3d">3D view</a><a href="#story">Stories</a><a href="#brokers">For brokers</a><a href="#plans">Plans</a><a href="#how">How it works</a>
         </div>
-        <a className="btn gold sm" href="#enquire">Enquire</a>
+        <div className="nav-r"><button className="lang" onClick={() => choose(lang === 'en' ? 'hi' : 'en')} aria-label={lang === 'en' ? 'हिंदी में देखें' : 'View in English'}>{lang === 'en' ? 'हिं' : 'EN'}</button><a className="btn gold sm" href="#enquire">{lang === 'en' ? 'Enquire' : 'Enquiry'}</a></div>
       </nav>
       <Intro lite={lite} />
+      <Results />
       <main id="main">
         <Homes lite={lite} />
         <Tower3D />
@@ -38,6 +44,7 @@ export default function App() {
         <Location />
         <Enquire />
         <Pilot />
+        <Founder />
         <Faq />
         <section className="section why" id="why">
           <div className="wrap narrow">
@@ -57,5 +64,7 @@ export default function App() {
         </div>
       </footer>
     </>
+    <WhatsAppButton />
+    </LangCtx.Provider>
   );
 }

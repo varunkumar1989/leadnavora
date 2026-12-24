@@ -15,3 +15,7 @@ how it works, showroom, plans with EMI calculator, location, enquiry form (posts
 3. In Vercel: Add New > Project > import the repo > Framework: Vite > Deploy.
 
 Media: free Pexels / Unsplash stock, hotlinked and credited in the footer. Voices: Kokoro open model. Music: original.
+
+## Workflows (n8n)
+
+The LeadNavora AI n8n workflows are in `n8n/`, with no credentials. To use them in another n8n account, follow `n8n/IMPORT.md`. The site reads the webhook address from `VITE_WEBHOOK_URL`.

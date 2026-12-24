@@ -1,0 +1,409 @@
+{
+  "name": "LeadNavora AI · Old Lead Revival",
+  "nodes": [
+    {
+      "id": "565f1c9e-fcc2-4b1c-bbe2-8fea72bdacaa",
+      "name": "Upload Old Leads",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "LeadNavora AI: bring old leads back",
+        "formDescription": "Copy your old leads from Excel (with the header row) and paste them below. Columns like Name, Phone, Budget, Location, Timeline and Notes are read automatically. Each lead is scored and a polite follow-up is drafted. Nothing is sent.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your business name",
+              "fieldType": "text",
+              "placeholder": "e.g. Rohan Realty",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Old leads",
+              "fieldType": "textarea",
+              "placeholder": "Name\tPhone\tBudget\tLocation\tTimeline\tNotes",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Score my old leads",
+          "path": "leadnavora-old-leads",
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "Thank you. Your old leads are being scored. A summary will reach your email in about a minute."
+            }
+          }
+        }
+      },
+      "webhookId": "e2cc4942-9b7b-448c-b52c-84d7ee04185e"
+    },
+    {
+      "id": "44add349-981c-4ecb-9b81-0d4117e8c378",
+      "name": "Read Existing Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "cachedResultName": "LeadNavora AI Leads"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "options": {}
+      },
+      "executeOnce": true,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "353466d5-2933-4baf-ab23-7dcc4f583447",
+      "name": "Clean, Score and Draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Parse pasted Excel/CSV rows of old leads, score them like the live workflow, and draft one follow-up each.\nconst form = $('Upload Old Leads').first().json;\nconst raw = String(form['Old leads'] || '').trim();\nconst business = String(form['Your business name'] || 'our team').trim();\nconst existing = new Set($('Read Existing Leads').all().map(i => String(i.json.Phone || '').trim()).filter(Boolean));\nconst MIN_BUDGET = 60, HOT = ['Within 1 month', '1-3 months'];\n\nconst lines = raw.split(/\\r?\\n/).filter(l => l.trim());\nif (!lines.length) return [];\nconst delim = lines[0].includes('\\t') ? '\\t' : ',';\nconst split = (l) => l.split(delim).map(c => c.replace(/^\"|\"$/g, '').trim());\nconst head = split(lines[0]).map(h => h.toLowerCase());\nconst col = (...keys) => head.findIndex(h => keys.some(k => h.includes(k)));\nconst ix = { name: col('name'), phone: col('phone', 'mobile', 'contact', 'number'), budget: col('budget', 'price'), location: col('location', 'area', 'sector', 'city'), timeline: col('timeline', 'when', 'buy', 'time'), notes: col('note', 'remark', 'comment') };\n\nfunction phoneOf(s) {\n  const d = String(s || '').replace(/\\D/g, '');\n  const t = d.length === 12 && d.startsWith('91') ? d.slice(2) : (d.length === 11 && d.startsWith('0') ? d.slice(1) : d);\n  return /^[6-9]\\d{9}$/.test(t) ? '+91' + t : '';\n}\nfunction budgetOf(s) {\n  const t = String(s || '').toLowerCase().replace(/,/g, '');\n  const n = parseFloat(t.replace(/[^0-9.]/g, ''));\n  if (!isFinite(n)) return '';\n  if (/cr/.test(t)) return String(Math.round(n * 100));\n  if (n > 10000) return String(Math.round(n / 100000));\n  return String(Math.round(n));\n}\nfunction timelineOf(s) {\n  const t = String(s || '').toLowerCase().trim();\n  if (!t) return '';\n  if (/(within ?1|1 ?month|immediate|urgent|asap|this month)/.test(t)) return 'Within 1 month';\n  if (/(1 ?- ?3|2 ?month|3 ?month|1 to 3)/.test(t)) return '1-3 months';\n  if (/(3 ?- ?6|4 ?month|5 ?month|6 ?month|3 to 6)/.test(t)) return '3-6 months';\n  if (/(6\\+|6 ?plus|year|later)/.test(t)) return '6+ months';\n  return 'Just exploring';\n}\nfunction scoreOf(b, t) {\n  if (b === '' || t === '') return 'Pending';\n  const fits = Number(b) >= MIN_BUDGET, soon = HOT.includes(t);\n  return fits && soon ? 'Hot' : (fits || soon ? 'Warm' : 'Cold');\n}\nconst order = { Hot: 0, Warm: 1, Pending: 2, Cold: 3 };\nconst seen = new Set(), out = [];\nlet skippedExisting = 0, skippedBad = 0;\nconst stamp = $now.toFormat('yyMMddHHmm');\nfor (const line of lines.slice(1)) {\n  const c = split(line);\n  const get = (k) => (ix[k] >= 0 ? c[ix[k]] || '' : '');\n  const phone = phoneOf(get('phone'));\n  const name = get('name').slice(0, 80);\n  if (!phone || name.length < 2) { skippedBad++; continue; }\n  if (existing.has(phone) || seen.has(phone)) { skippedExisting++; continue; }\n  seen.add(phone);\n  const budget = budgetOf(get('budget')), timeline = timelineOf(get('timeline')), location = get('location');\n  const score = scoreOf(budget, timeline);\n  const first = name.split(' ')[0];\n  const draft = `Hi ${first}, this is ${business}. You asked us about a home${location ? ' in ' + location : ''} some time ago. Are you still looking? Reply YES and we'll share 2-3 options and a visit slot. Reply STOP if you'd rather not hear from us.`;\n  out.push({ json: {\n    'Lead ID': `R-${stamp}-${phone.slice(-4)}`, 'Received At': $now.toFormat('yyyy-MM-dd HH:mm'), 'Source': 'Old lead import', 'Name': name, 'Phone': phone,\n    'Property': '', 'Budget (Lakh)': budget, 'Location': location, 'Timeline': timeline, 'Score': score,\n    'Status': `Revival: ${score} · follow-up drafted, not sent`, 'First Reply Time': 'Not sent (test mode)', 'Broker Notes': get('notes'),\n    'Consent': 'Not recorded (old lead)', 'Consent At': '', 'Follow-up Draft': draft,\n    _meta: { skippedExisting, skippedBad }\n  } });\n}\nout.sort((a, b) => order[a.json.Score] - order[b.json.Score]);\nout.forEach(i => { i.json._meta = { skippedExisting, skippedBad }; });\nreturn out;\n"
+      }
+    },
+    {
+      "id": "5e495552-7690-4352-9b87-275a0445703b",
+      "name": "Add Revived Leads to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "cachedResultName": "LeadNavora AI Leads"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $json['Lead ID'] }}",
+            "Received At": "={{ $json['Received At'] }}",
+            "Source": "={{ $json['Source'] }}",
+            "Name": "={{ $json['Name'] }}",
+            "Phone": "={{ $json['Phone'] }}",
+            "Property": "={{ $json['Property'] }}",
+            "Budget (Lakh)": "={{ $json['Budget (Lakh)'] }}",
+            "Location": "={{ $json['Location'] }}",
+            "Timeline": "={{ $json['Timeline'] }}",
+            "Score": "={{ $json['Score'] }}",
+            "Status": "={{ $json['Status'] }}",
+            "First Reply Time": "={{ $json['First Reply Time'] }}",
+            "Broker Notes": "={{ $json['Broker Notes'] }}",
+            "Consent": "={{ $json['Consent'] }}",
+            "Consent At": "={{ $json['Consent At'] }}",
+            "Follow-up Draft": "={{ $json['Follow-up Draft'] }}"
+          },
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Received At",
+              "displayName": "Received At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property",
+              "displayName": "Property",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget (Lakh)",
+              "displayName": "Budget (Lakh)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Reply Time",
+              "displayName": "First Reply Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Visit Date",
+              "displayName": "Visit Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Broker Notes",
+              "displayName": "Broker Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consent",
+              "displayName": "Consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consent At",
+              "displayName": "Consent At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Follow-up Draft",
+              "displayName": "Follow-up Draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "matchingColumns": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      }
+    },
+    {
+      "id": "a9bc6295-285d-45f7-ac2d-7776c8711700",
+      "name": "Build Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// One summary for the email: counts, and the hot leads to call first.\nconst rows = $('Clean, Score and Draft').all().map(i => i.json);\nconst m = rows[0]?._meta || { skippedExisting: 0, skippedBad: 0 };\nconst count = (s) => rows.filter(r => r.Score === s).length;\nconst hot = rows.filter(r => r.Score === 'Hot').slice(0, 15).map(r => `- ${r.Name} (${r.Phone}), ${r['Budget (Lakh)']} lakh, ${r.Timeline}`).join('\\n') || '- None this time';\nreturn [{ json: {\n  subject: `LeadNavora: ${rows.length} old leads revived, ${count('Hot')} hot`,\n  body: `Your old leads were scored and added to the LeadNavora AI Leads sheet.\\n\\nHot: ${count('Hot')}\\nWarm: ${count('Warm')}\\nCold: ${count('Cold')}\\nPending (budget or timeline missing): ${count('Pending')}\\nSkipped, already in the sheet or repeated: ${m.skippedExisting}\\nSkipped, no valid name or phone: ${m.skippedBad}\\n\\nCall these first:\\n${hot}\\n\\nA polite follow-up is drafted for each lead in the Follow-up Draft column. Nothing was sent. Old leads have no recorded consent, so check before messaging them.`\n} }];\n"
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "85ab2fb2-864d-410b-8638-5c88de99c9ad",
+      "name": "Email Me the Summary",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "webhookId": "e3956a5a-0905-4056-9330-5c96bc86e00f"
+    },
+    {
+      "id": "d292b2b4-7a5f-426a-b69b-313e0d60b411",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        352,
+        192
+      ],
+      "parameters": {
+        "content": "## TEST MODE\nOld leads are scored and saved with a drafted follow-up. Nothing is sent to any lead. Leads already in the sheet are skipped. Only you get the summary email.",
+        "color": 3,
+        "width": 520,
+        "height": 160
+      }
+    }
+  ],
+  "connections": {
+    "Upload Old Leads": {
+      "main": [
+        [
+          {
+            "node": "Read Existing Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Existing Leads": {
+      "main": [
+        [
+          {
+            "node": "Clean, Score and Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean, Score and Draft": {
+      "main": [
+        [
+          {
+            "node": "Add Revived Leads to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Revived Leads to Sheet": {
+      "main": [
+        [
+          {
+            "node": "Build Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Summary": {
+      "main": [
+        [
+          {
+            "node": "Email Me the Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,55 @@
+{
+  "name": "LeadNavora AI · Failure Alert",
+  "nodes": [
+    {
+      "id": "f5ca9a68-0b01-4552-9747-ea074b32433b",
+      "name": "When a Lead Workflow Fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b8bd7f7a-c119-464f-8975-53db3f5a7843",
+      "name": "Email Me the Failure",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "you@example.com",
+        "subject": "=LeadNavora alert: {{ $json.workflow.name }} failed",
+        "emailType": "text",
+        "message": "=A lead workflow stopped with an error, so a lead may not have been saved.\n\nWorkflow: {{ $json.workflow.name }}\nStep: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nTime: {{ $now.setZone(\"Asia/Kolkata\").toFormat(\"dd MMM yyyy, HH:mm\") }} IST\nOpen the run: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "webhookId": "5f030ea0-5b3c-451a-a2e6-81d46d119c3f"
+    }
+  ],
+  "connections": {
+    "When a Lead Workflow Fails": {
+      "main": [
+        [
+          {
+            "node": "Email Me the Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

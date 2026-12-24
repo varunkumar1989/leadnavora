@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { STORY, BUYER } from '../data.js';
+import { small, fallback } from '../useMotion.js';
 
 const fmt = (n) => n.toLocaleString('en-IN');
 
@@ -254,9 +255,9 @@ export default function Story({ lite }) {
         <div className={`player ${s.act}`}>
           <div className="screen">
             {s.photo ? (
-              <img key={s.photo + i} className="clip photo" src={s.photo} alt="" />
+              <img key={s.photo + i} className="clip photo" src={s.photo} alt="" decoding="async" />
             ) : s.clip && !lite ? (
-              <video key={s.clip + i + film} className={`clip ${s.blur ? 'blur' : ''}`} src={s.clip} autoPlay muted loop playsInline preload="auto" />
+              <video key={s.clip + i + film} className={`clip ${s.blur ? 'blur' : ''}`} src={small(s.clip)} onError={fallback(s.clip)} autoPlay muted loop playsInline preload="auto" />
             ) : (<div className="clip-fallback" />)}
             <div className="screen-shade" />
             <div className="act-tag">{s.act === 'before' ? 'Before' : 'After'} · {String(i + 1).padStart(2, '0')} / {LIST.length}</div>

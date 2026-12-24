@@ -1,3 +1,5 @@
+import { useLang } from '../i18n.jsx';
+import { small } from '../useMotion.js';
 import { useEffect, useState } from 'react';
 import { INTRO, POSTER } from '../data.js';
 import { BRAND } from '../config.js';
@@ -23,6 +25,7 @@ function Car() {
 }
 
 export default function Intro({ lite }) {
+  const { t } = useLang();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -36,19 +39,19 @@ export default function Intro({ lite }) {
     <header className="intro" id="home" style={{ backgroundImage: `url(${POSTER})` }}>
       {!lite && (
         <>
-          <video key={i} className={`intro-video ${c.car ? 'night' : ''}`} src={c.src} poster={POSTER} autoPlay muted playsInline preload="auto" onError={() => setI((n) => (n + 1) % INTRO.length)} />
-          <link rel="preload" as="video" href={next.src} />
+          <video key={i} className={`intro-video ${c.car ? 'night' : ''}`} src={small(c.src)} data-full={small(c.src) === c.src ? '1' : '0'} poster={POSTER} autoPlay muted playsInline preload="auto" onError={(e) => { const v = e.currentTarget; if (v.dataset.full !== '1') { v.dataset.full = '1'; v.src = c.src; v.play().catch(() => {}); } else setI((n) => (n + 1) % INTRO.length); }} />
+          <link rel="preload" as="video" href={small(next.src)} />
         </>
       )}
       <div className="intro-shade" />
       {c.car && !lite && <Car />}
       <div className="intro-inner wrap">
-        <p className="kicker">Demo project · New Gurugram</p>
-        <h1 className="display">Luxury homes.<br /><em>Leads that never wait.</em></h1>
-        <p className="lede">LeadNavora Residences is a made-up luxury project, presented by {BRAND}, built to show how a broker can answer every enquiry in under a minute and bring old leads back to life.</p>
+        <p className="kicker">{t.heroK}</p>
+        <h1 className="display">{t.heroA}<br /><em>{t.heroB}</em></h1>
+        <p className="lede">{t.heroP}</p>
         <div className="cta-row">
-          <a className="btn gold" href="#homes">Step inside a home</a>
-          <a className="btn ghost" href="#story">Watch the two stories</a>
+          <a className="btn gold" href="#homes">{t.heroBtn1}</a>
+          <a className="btn ghost" href="#story">{t.heroBtn2}</a>
         </div>
       </div>
       <div className="chapter wrap" aria-live="polite">

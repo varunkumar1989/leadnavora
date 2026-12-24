@@ -1,0 +1,958 @@
+{
+  "name": "LeadNavora AI",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "broker-lead-test",
+        "options": {}
+      },
+      "id": "06e2ef91-8f81-47c6-b0da-ed085d631c69",
+      "name": "New Lead Received",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        304
+      ],
+      "webhookId": "284fd932-1431-43c7-8371-da8362234721"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "min-budget",
+              "name": "minBudgetLakh",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "hot-timelines",
+              "name": "hotTimelines",
+              "value": "={{ [\"Within 1 month\", \"1-3 months\"] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "ecafcdcb-b51d-4a04-89ba-7706cb4c26fa",
+      "name": "Broker Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "lead-id",
+              "name": "leadId",
+              "type": "string",
+              "value": "={{ 'L-' + $now.toFormat('yyMMddHHmmss') + '-' + String($json.body?.phone ?? '').slice(-4) }}"
+            },
+            {
+              "id": "received-at",
+              "name": "receivedAt",
+              "type": "string",
+              "value": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}"
+            },
+            {
+              "id": "source",
+              "name": "source",
+              "type": "string",
+              "value": "={{ $json.body?.source ?? 'Unknown' }}"
+            },
+            {
+              "id": "name",
+              "name": "name",
+              "type": "string",
+              "value": "={{ String($json.body?.name ?? '').trim().slice(0, 80) }}"
+            },
+            {
+              "id": "phone",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ (() => { const raw = String($json.body?.phone ?? ''); const d = raw.replace(/\\D/g, ''); const t = d.length === 12 && d.startsWith('91') ? d.slice(2) : (d.length === 11 && d.startsWith('0') ? d.slice(1) : d); return /^[6-9]\\d{9}$/.test(t) ? '+91' + t : raw; })() }}"
+            },
+            {
+              "id": "property",
+              "name": "property",
+              "type": "string",
+              "value": "={{ $json.body?.property ?? '' }}"
+            },
+            {
+              "id": "budget",
+              "name": "budgetLakh",
+              "type": "string",
+              "value": "={{ $json.body?.budgetLakh ?? '' }}"
+            },
+            {
+              "id": "location",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $json.body?.location ?? '' }}"
+            },
+            {
+              "id": "timeline",
+              "name": "timeline",
+              "type": "string",
+              "value": "={{ $json.body?.timeline ?? '' }}"
+            },
+            {
+              "id": "consent",
+              "name": "consent",
+              "type": "string",
+              "value": "={{ $json.body?.consent ?? '' }}"
+            },
+            {
+              "id": "consent-at",
+              "name": "consentAt",
+              "type": "string",
+              "value": "={{ $json.body?.consentAt ?? '' }}"
+            },
+            {
+              "id": "honeypot",
+              "name": "honeypot",
+              "type": "string",
+              "value": "={{ $json.body?.website ?? '' }}"
+            },
+            {
+              "id": "min-budget-copy",
+              "name": "minBudgetLakh",
+              "type": "number",
+              "value": "={{ $json.minBudgetLakh }}"
+            },
+            {
+              "id": "hot-timelines-copy",
+              "name": "hotTimelines",
+              "type": "array",
+              "value": "={{ $json.hotTimelines }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ba4fc0d7-34cf-4b3e-a842-638ac26b5899",
+      "name": "Prepare Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        304
+      ]
+    },
+    {
+      "id": "96418222-0443-4251-b518-d07e86414f1d",
+      "name": "Valid Lead? (spam check)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        552,
+        480
+      ],
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "phone-ok",
+              "leftValue": "={{ /^\\+91[6-9]\\d{9}$/.test($json.phone) }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "name-ok",
+              "leftValue": "={{ $json.name.length >= 2 }}",
+              "operator": {
+                "operation": "true",
+                "singleValue": true,
+                "type": "boolean"
+              },
+              "rightValue": ""
+            },
+            {
+              "id": "not-bot",
+              "leftValue": "={{ $json.honeypot }}",
+              "operator": {
+                "operation": "empty",
+                "singleValue": true,
+                "type": "string"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "notes": "Passes only leads with a valid Indian mobile, a name, and an empty hidden bot field."
+    },
+    {
+      "id": "998593fb-b045-46bf-be2c-7a1fe81b15f8",
+      "name": "Rejected: Not Saved",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        776,
+        656
+      ],
+      "parameters": {}
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "<__PLACEHOLDER_VALUE__Broker WhatsApp phone number ID from Meta__>",
+        "recipientPhoneNumber": "={{ $json.phone }}",
+        "template": "<__PLACEHOLDER_VALUE__Approved greeting template (name|language)__>"
+      },
+      "id": "28aa4eb0-639f-4585-bd26-7de612ac439c",
+      "name": "WhatsApp: Send Greeting (off)",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        656,
+        304
+      ],
+      "webhookId": "d167f7eb-cd9f-458e-af7c-cd3812654961",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "<__PLACEHOLDER_VALUE__Broker WhatsApp phone number ID from Meta__>",
+        "recipientPhoneNumber": "={{ $('Prepare Lead').item.json.phone }}",
+        "textBody": "=Hi {{ $('Prepare Lead').item.json.name }}, thanks for your interest in {{ $('Prepare Lead').item.json.property }}. 3 quick questions: 1) Your budget? 2) Preferred location? 3) When do you plan to buy?",
+        "additionalFields": {}
+      },
+      "id": "83295d98-4784-472d-936a-4c2425a4977b",
+      "name": "WhatsApp: Ask Budget, Location, Timeline (off)",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        304
+      ],
+      "webhookId": "745581a6-fb56-4051-a5c6-9aa3c373a489",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "copy-leadId",
+              "name": "leadId",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.leadId }}"
+            },
+            {
+              "id": "copy-receivedAt",
+              "name": "receivedAt",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.receivedAt }}"
+            },
+            {
+              "id": "copy-source",
+              "name": "source",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.source }}"
+            },
+            {
+              "id": "copy-name",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.name }}"
+            },
+            {
+              "id": "copy-phone",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.phone }}"
+            },
+            {
+              "id": "copy-property",
+              "name": "property",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.property }}"
+            },
+            {
+              "id": "copy-budgetLakh",
+              "name": "budgetLakh",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.budgetLakh }}"
+            },
+            {
+              "id": "copy-location",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.location }}"
+            },
+            {
+              "id": "copy-timeline",
+              "name": "timeline",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.timeline }}"
+            },
+            {
+              "id": "copy-consent",
+              "name": "consent",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.consent }}"
+            },
+            {
+              "id": "copy-consentAt",
+              "name": "consentAt",
+              "type": "string",
+              "value": "={{ $('Prepare Lead').item.json.consentAt }}"
+            },
+            {
+              "id": "score",
+              "name": "score",
+              "type": "string",
+              "value": "={{ (() => { const L = $('Prepare Lead').item.json; const b = String(L.budgetLakh ?? '').trim(); const t = String(L.timeline ?? '').trim().toLowerCase(); if (b === '' || t === '') return 'Pending'; const fits = Number(b) >= Number(L.minBudgetLakh); const soon = (L.hotTimelines || []).map(x => String(x).toLowerCase()).includes(t); return fits && soon ? 'Hot' : (fits || soon ? 'Warm' : 'Cold'); })() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b42d58ad-57be-470f-8177-fc5fca14e6d4",
+      "name": "Score Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1104,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID",
+          "cachedResultName": "LeadNavora AI Leads"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Phone"
+          ],
+          "value": {
+            "Budget (Lakh)": "={{ $json.budgetLakh }}",
+            "Consent": "={{ $json.consent === 'yes' ? 'Yes' : 'Not recorded' }}",
+            "Consent At": "={{ $json.consentAt }}",
+            "First Reply Time": "Not sent (test mode)",
+            "Lead ID": "={{ $json.leadId }}",
+            "Location": "={{ $json.location }}",
+            "Name": "={{ $json.name }}",
+            "Phone": "={{ $json.phone }}",
+            "Property": "={{ $json.property }}",
+            "Received At": "={{ $json.receivedAt }}",
+            "Score": "={{ $json.score }}",
+            "Source": "={{ $json.source }}",
+            "Status": "={{ ({ Hot: 'Hot: alert broker', Warm: 'Warm: broker to follow up', Cold: 'Cold: nurture', Pending: 'Waiting for answers' })[$json.score] }}",
+            "Timeline": "={{ $json.timeline }}"
+          },
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Received At",
+              "displayName": "Received At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Source",
+              "displayName": "Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property",
+              "displayName": "Property",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget (Lakh)",
+              "displayName": "Budget (Lakh)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timeline",
+              "displayName": "Timeline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Reply Time",
+              "displayName": "First Reply Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Visit Date",
+              "displayName": "Visit Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Broker Notes",
+              "displayName": "Broker Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consent",
+              "displayName": "Consent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consent At",
+              "displayName": "Consent At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "1922d125-a95f-4f52-be87-b808a33ea250",
+      "name": "Save Lead to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        128
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.score }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "Hot"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 1
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.score }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "Pending"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Warm or Cold"
+        }
+      },
+      "id": "2c8653c3-d96e-4249-9453-256d4e280b6b",
+      "name": "Route by Score",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1344,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "alert-text",
+              "name": "brokerAlertText",
+              "value": "=HOT LEAD: {{ $json.name }} ({{ $json.phone }})\nProperty: {{ $json.property }}\nBudget: {{ $json.budgetLakh }} lakh\nLocation: {{ $json.location }}\nBuying: {{ $json.timeline }}\nSource: {{ $json.source }}\nCall them now.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "898f33ae-a872-491d-af5a-e01771d9e704",
+      "name": "Build Broker Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1584,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "<__PLACEHOLDER_VALUE__Broker WhatsApp phone number ID from Meta__>",
+        "recipientPhoneNumber": "<__PLACEHOLDER_VALUE__Broker mobile number with country code__>",
+        "textBody": "={{ $json.brokerAlertText }}",
+        "additionalFields": {}
+      },
+      "id": "b33a96df-067a-4288-921e-92d7c84d2b4c",
+      "name": "WhatsApp: Alert Broker (off)",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1808,
+        304
+      ],
+      "webhookId": "0a9c32ef-9406-4292-93fa-ecd31340e0f3",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "start": "={{ $now.plus(1, 'day') }}",
+        "end": "={{ $now.plus(1, 'day').plus(1, 'hour') }}",
+        "additionalFields": {
+          "description": "=Site visit: {{ $('Build Broker Alert').item.json.name }} ({{ $('Build Broker Alert').item.json.phone }}) for {{ $('Build Broker Alert').item.json.property }}",
+          "location": "={{ $('Build Broker Alert').item.json.property }}"
+        }
+      },
+      "id": "fa86aa5b-c234-4ca3-8643-0c4fb150489c",
+      "name": "Calendar: Book Site Visit (off)",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.4,
+      "position": [
+        2016,
+        304
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "amount": 24,
+        "unit": "hours"
+      },
+      "id": "c1001dc5-6bd9-4eac-9916-49dd3c5f415f",
+      "name": "Wait 24 Hours (off)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [
+        1584,
+        480
+      ],
+      "webhookId": "28cdb43c-575e-4d8f-b2ec-5e4da6305747",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "phoneNumberId": "<__PLACEHOLDER_VALUE__Broker WhatsApp phone number ID from Meta__>",
+        "recipientPhoneNumber": "={{ $('Score Lead').item.json.phone }}",
+        "template": "<__PLACEHOLDER_VALUE__Approved follow-up template (name|language)__>"
+      },
+      "id": "4931448f-ce47-4b90-a91b-33f83adfcfb7",
+      "name": "WhatsApp: Gentle Follow-up (off)",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        1808,
+        480
+      ],
+      "webhookId": "1f0fb911-27cb-448c-8ddd-7f4cf44fbc26",
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "4d177c6d-db87-4760-8afd-20edd27acc23",
+      "name": "Warm or Cold: Logged Only",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        656
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## TEST MODE\nNothing is sent. Every WhatsApp and Calendar step is switched off (greyed out).\n\nHot = budget is at least Broker Settings > minBudgetLakh AND timeline is \"Within 1 month\" or \"1-3 months\".\nWarm = one of the two. Cold = neither. Pending = budget or timeline not answered yet.",
+        "height": 260,
+        "width": 640,
+        "color": 3
+      },
+      "id": "aaa592ad-93e2-4784-93ae-ca2171d1d077",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -32
+      ]
+    },
+    {
+      "id": "df3d53d4-5ff8-425c-b021-c09567088df8",
+      "name": "Save Lead to Supabase (off)",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        -64
+      ],
+      "parameters": {
+        "dataToSend": "defineBelow",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "id",
+              "fieldValue": "={{ $json.leadId }}"
+            },
+            {
+              "fieldId": "broker_id",
+              "fieldValue": "demo"
+            },
+            {
+              "fieldId": "received_at",
+              "fieldValue": "={{ $now.toISO() }}"
+            },
+            {
+              "fieldId": "source",
+              "fieldValue": "={{ $json.source }}"
+            },
+            {
+              "fieldId": "name",
+              "fieldValue": "={{ $json.name }}"
+            },
+            {
+              "fieldId": "phone",
+              "fieldValue": "={{ $json.phone }}"
+            },
+            {
+              "fieldId": "property",
+              "fieldValue": "={{ $json.property }}"
+            },
+            {
+              "fieldId": "budget_lakh",
+              "fieldValue": "={{ String($json.budgetLakh ?? '').trim() === '' ? null : Number($json.budgetLakh) }}"
+            },
+            {
+              "fieldId": "location",
+              "fieldValue": "={{ $json.location }}"
+            },
+            {
+              "fieldId": "timeline",
+              "fieldValue": "={{ $json.timeline }}"
+            },
+            {
+              "fieldId": "score",
+              "fieldValue": "={{ $json.score }}"
+            },
+            {
+              "fieldId": "consent_source",
+              "fieldValue": "={{ 'Enquiry from ' + $json.source }}"
+            }
+          ]
+        },
+        "operation": "create",
+        "resource": "row",
+        "tableId": "broker_leads"
+      },
+      "disabled": true,
+      "notes": "Writes the scored lead to the broker dashboard's broker_leads table. Turn on after adding a Supabase credential in n8n.",
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "New Lead Received": {
+      "main": [
+        [
+          {
+            "node": "Broker Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broker Settings": {
+      "main": [
+        [
+          {
+            "node": "Prepare Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Lead": {
+      "main": [
+        [
+          {
+            "node": "Valid Lead? (spam check)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Lead? (spam check)": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp: Send Greeting (off)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected: Not Saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp: Send Greeting (off)": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp: Ask Budget, Location, Timeline (off)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp: Ask Budget, Location, Timeline (off)": {
+      "main": [
+        [
+          {
+            "node": "Score Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Lead": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Route by Score",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save Lead to Supabase (off)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Score": {
+      "main": [
+        [
+          {
+            "node": "Build Broker Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 24 Hours (off)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Warm or Cold: Logged Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Broker Alert": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp: Alert Broker (off)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp: Alert Broker (off)": {
+      "main": [
+        [
+          {
+            "node": "Calendar: Book Site Visit (off)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 24 Hours (off)": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp: Gentle Follow-up (off)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
