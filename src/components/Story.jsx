@@ -3,6 +3,11 @@ import { STORY } from '../data.js';
 
 const fmt = (n) => n.toLocaleString('en-IN');
 
+const FILMS = [
+  { id: 'broker', kicker: 'Story 1 · the broker', title: "A broker's story", src: '/film.mp4', poster: '/film-poster.jpg', caption: "Rohan's story · 79 seconds · voice and music. Drawn animation, fictional characters, sample figures." },
+  { id: 'buyer', kicker: 'Story 2 · the buyer', title: "A buyer's story", src: '/buyer-film.mp4', poster: '/buyer-film-poster.jpg', caption: "Priya's story · 84 seconds · voice and music. She gets a WhatsApp follow-up with the right homes and the broker's number. Fictional characters, sample homes and prices." },
+];
+
 function Overlay({ kind, t }) {
   switch (kind) {
     case 'car':
@@ -160,17 +165,25 @@ export default function Story({ lite }) {
   function jump(n) { setI(n); setDone(false); }
   function replay() { setI(0); setDone(false); if (music.current) music.current.currentTime = 0; play(); }
 
+  const [film, setFilm] = useState(0);
   return (
     <section className="section story" id="story">
       <div className="wrap">
-        <p className="kicker reveal">Demo story · fictional characters · stock footage</p>
-        <h2 className="title reveal">A broker's story</h2>
-        <p className="sub reveal">Big office. Luxury car. Rising costs and leads that never turn into deals. Then one simple workflow changes the month. Watch it with sound.</p>
+        <p className="kicker reveal">Two demo stories · fictional characters</p>
+        <h2 className="title reveal">One lead, <em>two happy people</em></h2>
+        <p className="sub reveal">The broker who stops losing money on missed leads, and the buyer who finally gets the right home, on time. Watch both with sound.</p>
+        <div className="film-tabs reveal" role="tablist" aria-label="Choose a story">
+          {FILMS.map((f, n) => (
+            <button key={f.id} role="tab" aria-selected={film === n} className={`ftab ${film === n ? 'on' : ''}`} onClick={() => setFilm(n)}>
+              <span className="ftab-k">{f.kicker}</span>{f.title}
+            </button>
+          ))}
+        </div>
         <figure className="film reveal">
-          <video src="/film.mp4" poster="/film-poster.jpg" controls playsInline preload="metadata" />
-          <figcaption>The animated film · 79 seconds · voice and music. Drawn animation, fictional characters, sample figures.</figcaption>
+          <video key={FILMS[film].src} src={FILMS[film].src} poster={FILMS[film].poster} controls playsInline preload="metadata" />
+          <figcaption>{FILMS[film].caption}</figcaption>
         </figure>
-        <p className="kicker alt">Or play the version with live footage</p>
+        <p className="kicker alt">Or play the broker's story with live footage</p>
         <div className={`player ${s.act}`}>
           <div className="screen">
             {s.clip && !lite ? (

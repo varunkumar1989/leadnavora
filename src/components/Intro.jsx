@@ -48,7 +48,7 @@ export default function Intro({ lite }) {
         <p className="lede">LeadNavora Residences is a made-up luxury project, presented by {BRAND}, built to show how a broker can answer every enquiry in under a minute and bring old leads back to life.</p>
         <div className="cta-row">
           <a className="btn gold" href="#homes">Step inside a home</a>
-          <a className="btn ghost" href="#story">Watch the broker's story</a>
+          <a className="btn ghost" href="#story">Watch the two stories</a>
         </div>
       </div>
       <div className="chapter wrap" aria-live="polite">
