@@ -11,14 +11,22 @@ export function useLiteMode() {
   return lite;
 }
 
-// Adds the "in" class when an element scrolls into view.
+// Marks an element with data-in when it scrolls into view. A data attribute (not a class) is used
+// because React rewrites className on re-render (e.g. a card becoming "on"), which used to wipe the
+// "in" class and make cards vanish. New .reveal elements added later are observed too.
 export function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    const show = (el) => el.setAttribute('data-in', '');
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(show); return undefined; }
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    const watch = (root) => { if (root.nodeType !== 1) return; if (root.matches?.('.reveal:not([data-in])')) io.observe(root); root.querySelectorAll?.('.reveal:not([data-in])').forEach((e) => io.observe(e)); };
+    watch(document.body);
+    const mo = new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(watch)));
+    mo.observe(document.body, { childList: true, subtree: true });
+    // Safety net: anything still hidden after a fast jump to the end of the page is shown.
+    const late = () => { if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 40) document.querySelectorAll('.reveal:not([data-in])').forEach(show); };
+    window.addEventListener('scroll', late, { passive: true });
+    return () => { io.disconnect(); mo.disconnect(); window.removeEventListener('scroll', late); };
   }, []);
 }
 

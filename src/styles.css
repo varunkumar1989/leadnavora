@@ -20,7 +20,7 @@ img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color
 .sub,.lede{color:var(--muted);max-width:620px;font-size:17px}.lede{color:var(--text2)}
 .fine{font-size:12px;color:var(--muted);margin:10px 0}
 .section{padding:120px 0;border-top:1px solid var(--line)}@media(max-width:700px){.section{padding:80px 0}}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}.reveal.in,.reveal[data-in]{opacity:1;transform:none}.reveal.tilt{transition:opacity .9s ease,transform .25s ease}
 /* intro */
 .intro{position:relative;min-height:100svh;margin-top:-70px;display:flex;flex-direction:column;justify-content:flex-end;background:#000 center/cover;overflow:hidden}
 .intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadeIn 1.2s ease both}.intro-video.night{filter:brightness(.55) saturate(.8) hue-rotate(-10deg)}
@@ -151,8 +151,8 @@ img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color
 /* journey */
 .jr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}@media(max-width:860px){.jr-grid{grid-template-columns:1fr}}
 .jr-card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.jr-img{height:280px;background-size:auto 104%;background-position:center;background-repeat:no-repeat;transition:background-size 6s ease}
-.jr-card.on .jr-img{background-size:auto 118%}
+.jr-img{height:280px;background-size:cover;background-position:center;background-repeat:no-repeat;transition:transform 6s ease;transform:scale(1.02)}.jr-card{isolation:isolate}
+.jr-card.on .jr-img{transform:scale(1.12)}
 .jr-card figcaption{padding:20px 22px 24px}.jr-card h3{font:400 28px/1.1 var(--serif);margin:10px 0 8px}.jr-card p{color:var(--muted);margin:0 0 12px}.jr-card small{color:var(--faint);font-size:11px}
 .jr-tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:2px;background:#222734}.jr-tag.t1{background:#c8a35a33;color:var(--gold2)}.jr-tag.t2{background:var(--gold);color:#16120a}
 .jr-card.on{border-color:var(--gold)}
