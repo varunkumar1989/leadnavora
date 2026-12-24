@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LOCATIONS, TIMELINES, validate, buildPayload } from '../lead.js';
 import * as cfg from '../config.js';
 
-const INTENTS = ['Book a private visit', 'Request a callback', 'Get the price sheet'];
+const INTENTS = ['Book a private visit', 'Request a callback', 'Get the price sheet', 'Book a LeadNavora demo'];
 const empty = { name: '', phone: '', budgetLakh: '', location: '', timeline: '', consent: false, website: '' };
 
 export default function Enquire() {
@@ -10,6 +10,11 @@ export default function Enquire() {
   const [intent, setIntent] = useState(INTENTS[0]);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle');
+  useEffect(() => {
+    // "Book a demo" buttons from the broker sections pick the demo intent and jump to the form
+    const go = () => { setIntent(INTENTS[3]); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); };
+    window.addEventListener('ln-demo', go); return () => window.removeEventListener('ln-demo', go);
+  }, []);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
   async function submit(e) {

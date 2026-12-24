@@ -1,0 +1,248 @@
+import { useEffect, useRef, useState } from 'react';
+
+const P = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1100`;
+const bookDemo = (e) => { e.preventDefault(); window.dispatchEvent(new Event('ln-demo')); };
+const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+// Pointer tilt for a 3D feel on desktop; does nothing on touch or reduced motion.
+export function useTilt(selector, max = 8) {
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || window.matchMedia?.('(hover: none)').matches) return;
+    const els = [...document.querySelectorAll(selector)];
+    const on = (e) => {
+      const el = e.currentTarget; const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5; const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateY(${x * max}deg) rotateX(${-y * max}deg) translateZ(0)`;
+    };
+    const off = (e) => { e.currentTarget.style.transform = ''; };
+    els.forEach((el) => { el.addEventListener('pointermove', on); el.addEventListener('pointerleave', off); });
+    return () => els.forEach((el) => { el.removeEventListener('pointermove', on); el.removeEventListener('pointerleave', off); });
+  }, [selector, max]);
+}
+
+export function Tower3D() {
+  const [rot, setRot] = useState(-28);
+  const drag = useRef(null);
+  const floors = 18;
+  return (
+    <section className="section tower3d" id="view3d">
+      <div className="wrap two">
+        <div>
+          <p className="kicker reveal">See it in 3D</p>
+          <h2 className="title reveal">Turn the tower.<br /><em>Pick your floor.</em></h2>
+          <p className="sub reveal">Drag the model to turn it, or use the buttons. Tap a floor band to see what a buyer would ask about it. A drawn sample model, not a real building.</p>
+          <div className="t3-ctl reveal">
+            <button className="btn ghost sm" onClick={() => setRot((r) => r - 45)}>◀ Turn left</button>
+            <button className="btn ghost sm" onClick={() => setRot((r) => r + 45)}>Turn right ▶</button>
+          </div>
+        </div>
+        <div className="t3-stage reveal"
+          onPointerDown={(e) => { drag.current = { x: e.clientX, r: rot }; e.currentTarget.setPointerCapture(e.pointerId); }}
+          onPointerMove={(e) => { if (drag.current) setRot(drag.current.r + (e.clientX - drag.current.x) * 0.5); }}
+          onPointerUp={() => { drag.current = null; }}>
+          <div className="t3-ground" />
+          <div className="t3-tower" style={{ transform: `rotateX(-14deg) rotateY(${rot}deg)` }}>
+            {['front', 'back', 'left', 'right'].map((f) => (
+              <div key={f} className={`t3-face ${f}`}>
+                {Array.from({ length: floors }).map((_, i) => (<span key={i} className={`t3-floor ${i < 3 ? 'pent' : ''}`} />))}
+              </div>
+            ))}
+            <div className="t3-face top" />
+          </div>
+          <div className="t3-tags">
+            <span>Penthouse floors · sky deck</span><span>Floors 6 to 15 · 3 BHK</span><span>Floors 1 to 5 · 2 BHK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const JOURNEY = [
+  { img: P(7581021), tag: 'Before', title: 'Stressed and stretched', text: 'Calls all day, leads in a diary, ad money gone and no deals to show for it.', credit: 'RDNE Stock project' },
+  { img: P(4623508), tag: 'The turn', title: 'Meets the LeadNavora team', text: 'One session to connect his forms, portals and old Excel sheet to the workflow.', credit: 'Ketut Subiyanto' },
+  { img: P(7793706), tag: 'After', title: 'Calm, closing deals', text: 'Every enquiry answered in a minute. Hot leads called first. Site visits back on the calendar.', credit: 'Yan Krukau' },
+];
+
+export function Journey() {
+  const [i, setI] = useState(0);
+  useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % JOURNEY.length), 5200); return () => clearInterval(t); }, []);
+  return (
+    <section className="section journey" id="journey">
+      <div className="wrap">
+        <p className="kicker reveal">A broker's month, in three frames</p>
+        <h2 className="title reveal">From stressed <em>to sorted.</em></h2>
+        <div className="jr-grid">
+          {JOURNEY.map((j, n) => (
+            <figure key={j.title} className={`jr-card tilt reveal ${n === i ? 'on' : ''}`} onMouseEnter={() => setI(n)}>
+              <div className="jr-img" style={{ backgroundImage: `url(${j.img})` }} />
+              <figcaption>
+                <span className={`jr-tag t${n}`}>{j.tag}</span>
+                <h3>{j.title}</h3>
+                <p>{j.text}</p>
+                <small>Photo: {j.credit} / Pexels · models, not real brokers</small>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Proof() {
+  const stats = [['under 60 s', 'first reply to a new enquiry'], ['4', 'lead scores: Hot, Warm, Cold, Pending'], ['0', 'repeat entries for the same phone number'], ['24 x 7', 'enquiries answered, nights and Sundays too']];
+  const tools = ['Website forms', 'WhatsApp Business', 'Google Sheets', 'Gmail alerts', 'Google Calendar', 'Portal lead emails', 'Excel imports', 'n8n workflows'];
+  return (
+    <section className="section proof" id="brokers">
+      <div className="wrap">
+        <p className="kicker reveal">For brokers and builders</p>
+        <h2 className="title reveal">Stop losing leads you already paid for.</h2>
+        <div className="stats">
+          {stats.map(([n, l]) => (<div key={l} className="stat reveal tilt"><b>{n}</b><span>{l}</span></div>))}
+        </div>
+        <p className="fine center">What this demo workflow does. Not results from a real customer.</p>
+        <div className="tools reveal" aria-label="Works with">
+          <span className="tools-k">Works with</span>
+          {tools.map((t) => <span key={t} className="tool">{t}</span>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function LostRevenue() {
+  const [leads, setLeads] = useState(200);
+  const [missed, setMissed] = useState(40);
+  const [conv, setConv] = useState(2);
+  const [comm, setComm] = useState(2);
+  const lost = leads * (missed / 100);
+  const deals = lost * (conv / 100);
+  const money = deals * comm * 100000;
+  return (
+    <section className="section calc" id="calculator">
+      <div className="wrap two">
+        <div>
+          <p className="kicker reveal">Lost-revenue calculator</p>
+          <h2 className="title reveal">How much do missed leads <em>cost you?</em></h2>
+          <p className="sub reveal">Move the sliders to match your month. The maths is simple and shown below, so you can check it.</p>
+          <p className="calc-math reveal">{leads} leads × {missed}% not followed up = <b>{Math.round(lost)} lost leads</b>. At {conv}% conversion that is <b>{deals.toFixed(1)} deals</b>, and at {comm} lakh commission each, <b>{fmt(money)}</b> a month.</p>
+        </div>
+        <div className="calc-card reveal tilt">
+          <label>Leads per month<b>{leads}</b><input type="range" min="20" max="1000" step="10" value={leads} onChange={(e) => setLeads(+e.target.value)} /></label>
+          <label>Leads not followed up<b>{missed}%</b><input type="range" min="5" max="80" value={missed} onChange={(e) => setMissed(+e.target.value)} /></label>
+          <label>Conversion when followed up<b>{conv}%</b><input type="range" min="0.5" max="10" step="0.5" value={conv} onChange={(e) => setConv(+e.target.value)} /></label>
+          <label>Average commission per deal<b>{comm} lakh</b><input type="range" min="0.5" max="10" step="0.5" value={comm} onChange={(e) => setComm(+e.target.value)} /></label>
+          <div className="calc-out"><span>Money left on the table each month</span><b>{fmt(money)}</b><small>{fmt(money * 12)} a year · sample maths, not a promise</small></div>
+          <a className="btn gold full" href="#enquire" onClick={bookDemo}>Recover it · book a demo</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const Q = [
+  { q: "Hi! Thanks for your enquiry about LeadNavora Residences. What's your budget?", a: [['Under 60 lakh', 50], ['60 lakh to 1 crore', 80], ['Above 1 crore', 130]] , k: 'budget' },
+  { q: 'Great. When are you planning to buy?', a: [['Within 1 month', 'Within 1 month'], ['1-3 months', '1-3 months'], ['6+ months', '6+ months']], k: 'timeline' },
+  { q: 'And which area do you prefer?', a: [['New Gurugram', 'New Gurugram'], ['Dwarka Expressway', 'Dwarka Expressway'], ['Golf Course Extension Road', 'Golf Course Extension Road']], k: 'area' },
+];
+function score(b, t) {
+  if (b == null || t == null) return 'Pending';
+  const hb = b >= 60; const ht = t === 'Within 1 month' || t === '1-3 months';
+  return hb && ht ? 'Hot' : hb || ht ? 'Warm' : 'Cold';
+}
+export function ChatDemo() {
+  const [ans, setAns] = useState({});
+  const [msgs, setMsgs] = useState([{ me: false, t: Q[0].q }]);
+  const step = Object.keys(ans).length;
+  const s = score(ans.budget, ans.timeline);
+  const box = useRef(null);
+  useEffect(() => { box.current && (box.current.scrollTop = box.current.scrollHeight); }, [msgs]);
+  function pick(label, val) {
+    const k = Q[step].k; const next = { ...ans, [k]: val }; setAns(next);
+    const m = [...msgs, { me: true, t: label }];
+    if (step + 1 < Q.length) m.push({ me: false, t: Q[step + 1].q });
+    else m.push({ me: false, t: `Thank you! Our broker will call you shortly with homes that match ${next.area} and your budget. You can also book a site visit here.` });
+    setMsgs(m);
+  }
+  function reset() { setAns({}); setMsgs([{ me: false, t: Q[0].q }]); }
+  return (
+    <section className="section chatdemo" id="chat-demo">
+      <div className="wrap two">
+        <div>
+          <p className="kicker reveal">Try the WhatsApp flow</p>
+          <h2 className="title reveal">Three questions. <em>One live score.</em></h2>
+          <p className="sub reveal">This is how a buyer is qualified on WhatsApp the moment they enquire. Tap the answers and watch the score change. Nothing is sent anywhere.</p>
+          <div className="live-score reveal"><span>Live lead score</span><b className={`chip ${s.toLowerCase()}`}>{s}</b></div>
+          <p className="fine">Hot = 60 lakh or more and buying within 3 months. Warm = one of the two. Cold = neither.</p>
+        </div>
+        <div className="phone-ui reveal tilt">
+          <div className="phone-top"><b>LeadNavora Residences</b><span>demo chat · not sent</span></div>
+          <div className="phone-msgs" ref={box}>
+            {msgs.map((m, n) => (<p key={n} className={m.me ? 'me' : 'them'}>{m.t}</p>))}
+          </div>
+          <div className="phone-ans">
+            {step < Q.length ? Q[step].a.map(([l, v]) => (<button key={l} onClick={() => pick(l, v)}>{l}</button>)) : (<><a className="book" href="#enquire" onClick={bookDemo}>Book a site visit</a><button onClick={reset}>Start again</button></>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const LEADS = [
+  ['Sameer K.', '1.5 cr', 'Within 1 month', 'Hot', 'Call now · asked for 4 BHK'],
+  ['Priya S.', '1.25 cr', '1-3 months', 'Hot', 'Site visit Sat 11 AM'],
+  ['Amit R.', '1.2 cr', '3-6 months', 'Warm', 'Send price sheet'],
+  ['Neha M.', '45 lakh', 'Within 1 month', 'Warm', 'Suggest 2 BHK options'],
+  ['Karan P.', '40 lakh', '6+ months', 'Cold', 'Monthly newsletter'],
+  ['Pooja T.', '—', '1-3 months', 'Pending', 'Ask budget on WhatsApp'],
+];
+export function DashboardPreview() {
+  const [f, setF] = useState('All');
+  const rows = LEADS.filter((r) => f === 'All' || r[3] === f);
+  const count = (k) => LEADS.filter((r) => r[3] === k).length;
+  return (
+    <section className="section dash" id="dashboard">
+      <div className="wrap">
+        <p className="kicker reveal">The broker dashboard</p>
+        <h2 className="title reveal">Who to call first, <em>every morning.</em></h2>
+        <div className="dash-ui reveal tilt">
+          <div className="dash-head">
+            <b>Today's leads</b><span>sample data · fictional buyers</span>
+          </div>
+          <div className="dash-filters">
+            {['All', 'Hot', 'Warm', 'Cold', 'Pending'].map((k) => (
+              <button key={k} className={`df ${f === k ? 'on' : ''} ${k.toLowerCase()}`} onClick={() => setF(k)}>{k}{k !== 'All' && <i>{count(k)}</i>}</button>
+            ))}
+          </div>
+          <div className="dash-table" role="table">
+            <div className="dr dh" role="row"><span>Buyer</span><span>Budget</span><span>Timeline</span><span>Score</span><span>Next step</span></div>
+            {rows.map((r) => (
+              <div className="dr" role="row" key={r[0]}><span>{r[0]}</span><span>{r[1]}</span><span>{r[2]}</span><span><b className={`chip ${r[3].toLowerCase()}`}>{r[3]}</b></span><span>{r[4]}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Pilot() {
+  return (
+    <section className="section pilot" id="pilot">
+      <div className="wrap narrow center">
+        <p className="kicker reveal">Free 2-week pilot</p>
+        <h2 className="title reveal">Try LeadNavora AI on <em>your own leads.</em></h2>
+        <ul className="pilot-list reveal">
+          <li>Your website form, portal emails and old Excel sheet connected</li>
+          <li>Every new lead scored and answered in under a minute</li>
+          <li>A daily list of who to call first, in your inbox</li>
+          <li>No card, no lock-in. Your data stays yours</li>
+        </ul>
+        <a className="btn gold reveal" href="#enquire" onClick={bookDemo}>Book a demo</a>
+        <p className="fine">A demo offer for this portfolio project. Built by Varun Kumar.</p>
+      </div>
+    </section>
+  );
+}

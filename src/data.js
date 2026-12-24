@@ -86,6 +86,6 @@ export const FAQ = [
 ];
 
 export const CREDITS = {
-  photos: 'hrishikesh chhatre, Omkar Jadhav, Ishaan Sen, POOJAN THANEKAR, Puscas Adryan, Collov Home Design, Danilo Rios / Unsplash',
+  photos: 'hrishikesh chhatre, Omkar Jadhav, Ishaan Sen, POOJAN THANEKAR, Puscas Adryan, Collov Home Design, Danilo Rios / Unsplash; RDNE Stock project, Ketut Subiyanto, Yan Krukau / Pexels',
   videos: 'Altaf Shah, Sururi Ballıdağ Director, Nothing Ahead, Djimmer Koster, Hamza Awan, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev / Pexels',
 };

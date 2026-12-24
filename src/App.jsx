@@ -4,12 +4,14 @@ import Story from './components/Story.jsx';
 import Enquire from './components/Enquire.jsx';
 import { HowItWorks, Showroom, Plans, Location, Faq } from './components/Sections.jsx';
 import { useLiteMode, useReveal } from './useMotion.js';
+import { Tower3D, Journey, Proof, LostRevenue, ChatDemo, DashboardPreview, Pilot, useTilt } from './components/Value.jsx';
 import { BRAND, LINKEDIN } from './config.js';
 import { CREDITS } from './data.js';
 
 export default function App() {
   const lite = useLiteMode();
   useReveal();
+  useTilt('.tilt, .home-card');
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -17,19 +19,26 @@ export default function App() {
       <nav className="nav" aria-label="Main">
         <a className="logo" href="#home">LeadNavora <em>AI</em></a>
         <div className="links">
-          <a href="#homes">Homes</a><a href="#story">The story</a><a href="#showroom">Showroom</a><a href="#plans">Plans</a><a href="#how">How it works</a>
+          <a href="#homes">Homes</a><a href="#view3d">3D view</a><a href="#story">Stories</a><a href="#brokers">For brokers</a><a href="#plans">Plans</a><a href="#how">How it works</a>
         </div>
         <a className="btn gold sm" href="#enquire">Enquire</a>
       </nav>
       <Intro lite={lite} />
       <main id="main">
         <Homes lite={lite} />
+        <Tower3D />
         <Story lite={lite} />
+        <Journey />
+        <Proof />
+        <LostRevenue />
+        <ChatDemo />
+        <DashboardPreview />
         <HowItWorks />
         <Showroom />
         <Plans />
         <Location />
         <Enquire />
+        <Pilot />
         <Faq />
         <section className="section why" id="why">
           <div className="wrap narrow">
@@ -44,7 +53,7 @@ export default function App() {
       <footer className="footer">
         <div className="wrap">
           <div className="logo">LeadNavora <em>AI</em></div>
-          <p>LeadNavora Residences is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan and his team are fictional characters.</p>
+          <p>LeadNavora Residences is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan, Priya and the broker team are fictional characters.</p>
           <p className="credits">Photos: {CREDITS.photos}. Videos: {CREDITS.videos}. Voices: Kokoro (open model). Music: original.</p>
         </div>
       </footer>
