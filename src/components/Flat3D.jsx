@@ -218,13 +218,13 @@ function PhotoScene({ onClose, title, onFail, onMode }) {
     const geo = new THREE.CylinderGeometry(R, R, Hh, 96, 1, true, Math.PI - L / 2, L);
     const frame = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.02, R + 0.02, Hh + 0.12, 96, 1, true, Math.PI - L / 2 - 0.012, L + 0.024), new THREE.MeshBasicMaterial({ color: '#c9a45c', side: THREE.BackSide }));
     scene.add(frame);
-    const mk = () => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, opacity: 0, color: '#ffffff' })); m.position.z = 0.001; scene.add(m); return m; };
+    const mk = () => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, opacity: 0, color: '#ffffff', depthWrite: false })); scene.add(m); return m; };
     let cur = mk(), nxt = mk();
     const cam = { yaw: 0, pitch: 0, fov: 55 }; let fade = null; let idle = 0; let curId = 'living';
     const limits = () => { const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * camera.aspect); const y = Math.max(0, (L - hf) / 2 - 0.02); const vf = THREE.MathUtils.degToRad(cam.fov); const p = Math.max(0, Math.atan(Hh / 2 / R) - vf / 2 - 0.01); return [y, p]; };
     const show = async (id, first) => {
       const t = await tex(id); setLoading(false);
-      nxt.material.map = t; nxt.material.color.set(t ? '#ffffff' : '#2a2f38'); nxt.material.needsUpdate = true; nxt.material.opacity = 0;
+      nxt.material.map = t; nxt.material.color.set(t ? '#ffffff' : '#2a2f38'); nxt.material.needsUpdate = true; nxt.material.opacity = 0; nxt.renderOrder = 2; cur.renderOrder = 1;
       fade = { t: 0, first }; curId = id;
       const i = STOPS.findIndex((s) => s.id === id); tex(STOPS[(i + 1) % STOPS.length].id);
     };

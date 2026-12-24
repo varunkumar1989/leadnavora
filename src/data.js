@@ -66,7 +66,7 @@ export const BUYER = [
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: 'The right homes, in a minute', act: 'after', overlay: 'wa', speakers: [['Narrator', 'Within a minute, a WhatsApp message arrives, with two homes that match her budget and area.']] },
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: "The broker's details", act: 'after', overlay: 'brokercard', speakers: [['Narrator', "The message has the broker's name, his number, and a button to book a site visit."]] },
   { clip: V + '4993132/4993132-uhd_2560_1440_30fps.mp4', title: 'A broker who calls back', act: 'after', overlay: 'call', speakers: [['Rohan', "Hi Priya, this is Rohan. I've shortlisted two 3 BHK homes under 1.3 crore. Shall we visit on Saturday?"], ['Priya', 'Yes, Saturday at eleven works for me.']] },
-  { photo: P(8292816), title: 'The site visit', act: 'after', overlay: 'reminder', speakers: [['Narrator', 'A reminder comes the evening before. On Saturday, she walks through both homes.']] },
+  { clip: V + '29466047/12684305_1920_1080_30fps.mp4', title: 'The site visit', act: 'after', overlay: 'reminder', speakers: [['Narrator', 'A reminder comes the evening before. On Saturday, she walks through both homes.']] },
   { clip: V + '8061365/uhd_25fps.mp4', title: 'A happy buyer', act: 'after', overlay: 'happy', speakers: [['Priya', 'Thank you, LeadNavora! One message, the right home, and a broker who actually called back.']] },
   { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'The right home, on time', act: 'after', overlay: 'end2', speakers: [['Narrator', "The right home. The right broker. At the right time. That's LeadNavora AI."]] },
 ].map((s, i) => ({ ...s, audio: `/audio/buyer-${i + 1}.mp3` }));
