@@ -15,7 +15,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <div className="demo-bar" role="note">Demo project: LeadNavora Residences is made up to show {BRAND}, a real estate lead automation. It is not a real property and nothing is for sale.</div>
+      <div className="demo-bar" role="note"><span className="db-long">Demo project: LeadNavora Residences is made up to show {BRAND}, a real estate lead automation. It is not a real property and nothing is for sale.</span><span className="db-short">Demo site · not a real property · nothing for sale</span></div>
       <nav className="nav" aria-label="Main">
         <a className="logo" href="#home">LeadNavora <em>AI</em></a>
         <div className="links">

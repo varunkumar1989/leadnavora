@@ -30,10 +30,13 @@ export function Tower3D() {
         <div>
           <p className="kicker reveal">See it in 3D</p>
           <h2 className="title reveal">Turn the tower.<br /><em>Pick your floor.</em></h2>
-          <p className="sub reveal">Drag the model to turn it, or use the buttons. Tap a floor band to see what a buyer would ask about it. A drawn sample model, not a real building.</p>
+          <p className="sub reveal">Drag the model to turn it, or use the buttons. Penthouses sit on top, 3 BHK homes in the middle and 2 BHK homes lower down. A drawn sample model, not a real building.</p>
           <div className="t3-ctl reveal">
             <button className="btn ghost sm" onClick={() => setRot((r) => r - 45)}>◀ Turn left</button>
             <button className="btn ghost sm" onClick={() => setRot((r) => r + 45)}>Turn right ▶</button>
+          </div>
+          <div className="t3-tags">
+            <span>Penthouse floors · sky deck</span><span>Floors 6 to 15 · 3 BHK</span><span>Floors 1 to 5 · 2 BHK</span>
           </div>
         </div>
         <div className="t3-stage reveal"
@@ -48,9 +51,6 @@ export function Tower3D() {
               </div>
             ))}
             <div className="t3-face top" />
-          </div>
-          <div className="t3-tags">
-            <span>Penthouse floors · sky deck</span><span>Floors 6 to 15 · 3 BHK</span><span>Floors 1 to 5 · 2 BHK</span>
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function Journey() {
 }
 
 export function Proof() {
-  const stats = [['under 60 s', 'first reply to a new enquiry'], ['4', 'lead scores: Hot, Warm, Cold, Pending'], ['0', 'repeat entries for the same phone number'], ['24 x 7', 'enquiries answered, nights and Sundays too']];
+  const stats = [['< 60 sec', 'first reply to a new enquiry'], ['4', 'lead scores: Hot, Warm, Cold, Pending'], ['0', 'repeat entries for the same phone number'], ['24 x 7', 'enquiries answered, nights and Sundays too']];
   const tools = ['Website forms', 'WhatsApp Business', 'Google Sheets', 'Gmail alerts', 'Google Calendar', 'Portal lead emails', 'Excel imports', 'n8n workflows'];
   return (
     <section className="section proof" id="brokers">
