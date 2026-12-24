@@ -45,7 +45,7 @@ export default function Intro({ lite }) {
       <div className="intro-inner wrap">
         <p className="kicker">Demo project · New Gurugram</p>
         <h1 className="display">Luxury homes.<br /><em>Leads that never wait.</em></h1>
-        <p className="lede">Neelgiri Greens is a made-up luxury project, presented by {BRAND}, built to show how a broker can answer every enquiry in under a minute and bring old leads back to life.</p>
+        <p className="lede">LeadNavora Residences is a made-up luxury project, presented by {BRAND}, built to show how a broker can answer every enquiry in under a minute and bring old leads back to life.</p>
         <div className="cta-row">
           <a className="btn gold" href="#homes">Step inside a home</a>
           <a className="btn ghost" href="#story">Watch the broker's story</a>

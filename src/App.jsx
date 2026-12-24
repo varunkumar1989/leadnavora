@@ -13,7 +13,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <div className="demo-bar" role="note">Demo project: Neelgiri Greens is made up to show {BRAND}, a real estate lead automation. It is not a real property and nothing is for sale.</div>
+      <div className="demo-bar" role="note">Demo project: LeadNavora Residences is made up to show {BRAND}, a real estate lead automation. It is not a real property and nothing is for sale.</div>
       <nav className="nav" aria-label="Main">
         <a className="logo" href="#home">LeadNavora <em>AI</em></a>
         <div className="links">
@@ -44,7 +44,7 @@ export default function App() {
       <footer className="footer">
         <div className="wrap">
           <div className="logo">LeadNavora <em>AI</em></div>
-          <p>Neelgiri Greens is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan and his team are fictional characters.</p>
+          <p>LeadNavora Residences is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan and his team are fictional characters.</p>
           <p className="credits">Photos: {CREDITS.photos}. Videos: {CREDITS.videos}. Voices: Kokoro (open model). Music: original.</p>
         </div>
       </footer>

@@ -77,7 +77,7 @@ export const NEARBY = [
 ];
 
 export const FAQ = [
-  ['Is Neelgiri Greens a real project?', 'No. Neelgiri Greens is a made-up project built to show how a real estate lead automation works. Nothing here is for sale.'],
+  ['Is LeadNavora Residences a real project?', "No. It's a sample project made to show how LeadNavora AI's lead automation works. Nothing here is for sale."],
   ['What happens after I send the form?', 'Your enquiry goes to a test n8n workflow. It reads your budget and timeline and scores the lead Hot, Warm, Cold or Pending in about a second. In a real setup the broker would get an alert and you would get a WhatsApp reply. Those messages are switched off in this demo.'],
   ['How is a lead scored?', 'Hot means a budget of 60 lakh or more and buying within 3 months. Warm means one of the two. Cold means neither. Pending means the budget or timeline is missing.'],
   ['What happens to my details?', 'They are used only for this test, are not shared or sold, and are deleted within 90 days.'],
