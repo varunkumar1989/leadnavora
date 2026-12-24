@@ -52,7 +52,7 @@ export function Tower3D() {
           </div>
         </div>
       </div>
-      {tour && <TowerTour floor={tour} onClose={() => setTour(null)} />}
+      {tour !== null && <TowerTour floor={tour} onClose={() => setTour(null)} />}
     </section>
   );
 }
