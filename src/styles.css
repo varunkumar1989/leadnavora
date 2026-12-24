@@ -212,3 +212,6 @@ img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color
 html[lang="hi"] .kicker,html[lang="hi"] .btn,html[lang="hi"] .res,html[lang="hi"] .wa-fab,html[lang="hi"] .lang{letter-spacing:0;text-transform:none}
 html[lang="hi"] .display{line-height:1.15}
 @media(max-width:820px){.founder-pic{max-width:200px;margin:0 auto 10px}}
+.wa-btn{background:#25D366;border-color:#25D366;color:#0b2a17}.wa-btn:hover{background:#1ebe5a;border-color:#1ebe5a;color:#0b2a17}.wa-btn svg{flex:none}
+.founder-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.why .founder-cta{justify-content:center}
+.footer-wa{margin:10px 0 14px}.footer-wa .wa-btn{padding:10px 16px;font-size:12px;letter-spacing:.06em;text-transform:none}

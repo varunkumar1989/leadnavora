@@ -16,7 +16,7 @@ export const T = {
     pilot: ['Your website form, portal emails and old Excel sheet connected', 'Every new lead scored and answered in under a minute', 'A daily list of who to call first, in your inbox', 'No card, no lock-in. Your data stays yours'],
     fK: 'The founder', fA: 'Built by someone who', fB: 'checks every detail.',
     fP: "I'm Varun Kumar. I've spent 18 years in operations, much of it in fraud checks and time-sensitive verification, where a missed follow-up costs real money. LeadNavora AI brings that same discipline to real estate leads, with simple AI workflows a broker can trust.",
-    fBtn: 'Connect on LinkedIn', wa: 'Chat with us',
+    fBtn: 'Connect on LinkedIn', wa: 'Chat with us', waTalk: 'Chat on WhatsApp',
   },
   hi: {
     heroK: 'डेमो प्रोजेक्ट · न्यू गुरुग्राम', heroA: 'लग्ज़री घर।', heroB: 'लीड्स जो कभी इंतज़ार नहीं करतीं।',
@@ -32,7 +32,7 @@ export const T = {
     pilot: ['आपका वेबसाइट फ़ॉर्म, पोर्टल ईमेल और पुरानी Excel शीट जुड़ जाती है', 'हर नई लीड एक मिनट में स्कोर होकर जवाब पाती है', 'रोज़ की लिस्ट कि पहले किसे कॉल करना है, आपके इनबॉक्स में', 'कोई कार्ड नहीं, कोई लॉक-इन नहीं। आपका डेटा आपका'],
     fK: 'फ़ाउंडर', fA: 'उसने बनाया जो', fB: 'हर डिटेल चेक करता है।',
     fP: 'मैं वरुण कुमार हूँ। मैंने 18 साल ऑपरेशंस में बिताए हैं, ज़्यादातर फ़्रॉड चेक और समय-सीमा वाले वेरिफ़िकेशन में, जहाँ एक छूटा हुआ फ़ॉलो-अप असली पैसे का नुकसान करता है। LeadNavora AI वही अनुशासन रियल एस्टेट लीड्स में लाता है, आसान AI वर्कफ़्लो के साथ जिन पर ब्रोकर भरोसा कर सके।',
-    fBtn: 'LinkedIn पर जुड़ें', wa: 'हमसे चैट करें',
+    fBtn: 'LinkedIn पर जुड़ें', wa: 'हमसे चैट करें', waTalk: 'WhatsApp पर बात करें',
   },
 };
 export const LangCtx = createContext({ lang: 'en', t: T.en, setLang: () => {} });
