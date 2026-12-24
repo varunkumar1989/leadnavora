@@ -6,7 +6,7 @@ const fmt = (n) => n.toLocaleString('en-IN');
 
 const TABS = [
   { id: 'broker', kicker: 'Story 1 · the broker', title: "A broker's story", list: STORY, fine: 'Rohan and his team are fictional. Real stock video of models, not real brokers. Figures are samples.' },
-  { id: 'buyer', kicker: 'Story 2 · the buyer', title: "A buyer's story", list: BUYER, fine: 'Priya and Rohan are fictional. Real stock footage and photos of models. Homes and prices are samples.' },
+  { id: 'buyer', kicker: 'Story 2 · the buyer', title: "A buyer's story", list: BUYER, fine: 'Priya and Rohan are fictional. Real stock video of models. Homes and prices are samples.' },
 ];
 
 function Overlay({ kind, t }) {
