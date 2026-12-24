@@ -58,6 +58,11 @@ export function Tower3D() {
   );
 }
 
+const FLOOR_PICS = {
+  pent: ['1776363116182-51694a04a1d5', '1772797583328-f83bc3f94f80', '1765862835193-3c37388a409e'],
+  three: ['1745429523617-0d837856ca35', '1600493505873-cddd69453072', '1665249934445-1de680641f50', '1559998852-f8ab898d889e', '1775582336464-7a5311bf6848'],
+  two: ['1502005097973-6a7082348e28', '1742134131017-44d377a611b1', '1663811397007-010e535ffcd7'],
+};
 function TowerTour({ floor: start, onClose }) {
   const [floor, setFloor] = useState(start || 0);
   const [at, setAt] = useState(start ? -1 : -2);
@@ -87,9 +92,12 @@ function TowerTour({ floor: start, onClose }) {
               <p className="kicker">LeadNavora Residences · Tower A</p>
               <h3>Which floor?</h3>
               <div className="floor-pick" role="listbox" aria-label="Choose a floor">
-                {Array.from({ length: 18 }).map((_, i) => { const n = 18 - i; const k = n >= 16 ? 'pent' : n >= 6 ? 'three' : 'two'; return (
-                  <button key={n} role="option" aria-selected={n === floor} className={`fp ${k} ${n === floor ? 'on' : ''}`} onClick={() => pick(n)}>
-                    <b>{n}</b><span>{n >= 16 ? 'Penthouse' : n >= 6 ? '3 BHK' : '2 BHK'}</span>
+                {Array.from({ length: 18 }).map((_, i) => { const n = 18 - i; const k = n >= 16 ? 'pent' : n >= 6 ? 'three' : 'two'; const set = FLOOR_PICS[k]; return (
+                  <button key={n} role="option" aria-selected={n === floor} className={`fp ${k} ${n === floor ? 'on' : ''}`} onClick={() => pick(n)} aria-label={`Floor ${n}, ${k === 'pent' ? 'penthouse' : k === 'three' ? '3 BHK' : '2 BHK'}`}>
+                    <img src={`https://images.unsplash.com/photo-${set[n % set.length]}?auto=format&fit=crop&w=360&h=220&q=60`} alt="" loading="lazy" decoding="async" />
+                    <span className="fp-k">Floor</span><b>{String(n).padStart(2, '0')}</b>
+                    <span className="fp-t">{k === 'pent' ? 'Penthouse' : k === 'three' ? '3 BHK' : '2 BHK'}</span>
+                    <span className="fp-v">{n >= 16 ? 'Sky view' : n >= 10 ? 'City view' : n >= 6 ? 'Park view' : 'Garden view'}</span>
                   </button>); })}
               </div>
               <p className="fp-note">Tap a floor to go straight there.</p>

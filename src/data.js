@@ -10,10 +10,11 @@ export const POSTER = U('1787055482226-8544df1e754a', 1800);
 export const INTRO = [
   { src: V + '33011643/14068626_2560_1440_60fps.mp4', kicker: 'Chapter 01', line: 'It begins with open land.' },
   { src: V + '18563093/18563093-hd_1920_1080_25fps.mp4', kicker: 'Chapter 02', line: 'Built with patience, floor by floor.' },
-  { src: V + '35082942/14862655_1920_1080_60fps.mp4', kicker: 'Chapter 03', line: 'A modern tower with glass balconies.' },
-  { src: V + '28947949/12525639_1440_2560_30fps.mp4', kicker: 'Chapter 04', line: 'Private villas around a resort-style pool.' },
-  { src: V + '34874523/14777095_2560_1440_25fps.mp4', kicker: 'Chapter 05', line: 'Step into a furnished luxury home.' },
-  { src: V + '8344926/8344926-uhd_2560_1440_25fps.mp4', kicker: 'Chapter 06', line: 'Drive in. You are home.' },
+  { src: V + '31383775/13391495_2560_1440_60fps.mp4', kicker: 'Chapter 03', line: 'From the sky: towers of glass and light.' },
+  { src: V + '35126536/14880687_1920_1080_30fps.mp4', kicker: 'Chapter 04', line: 'Close to the whole city, high above it.' },
+  { src: V + '28947949/12525639_1440_2560_30fps.mp4', kicker: 'Chapter 05', line: 'Private villas around a resort-style pool.' },
+  { src: V + '34874523/14777095_2560_1440_25fps.mp4', kicker: 'Chapter 06', line: 'Step into a furnished luxury home.' },
+  { src: V + '8344926/8344926-uhd_2560_1440_25fps.mp4', kicker: 'Chapter 07', line: 'Drive in. You are home.' },
 ];
 
 export const HOMES = [
@@ -40,17 +41,17 @@ export const HOMES = [
 // The broker's story: fictional characters, real stock footage and photos of models.
 // Narration files are public/audio/story-N.mp3 (Kokoro open voices).
 export const STORY = [
-  { photo: P(4964951), title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
+  { clip: V + '4992976/4992976-uhd_2560_1440_30fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
   { clip: V + '7640684/7640684-hd_1920_1080_25fps.mp4', title: 'The bills keep climbing', act: 'before', overlay: 'spend', speakers: [['Narrator', 'But every month, the bills keep climbing. Portal fees, ads, salaries, and office rent.']] },
   { clip: V + '8052442/8052442-hd_1080_1920_30fps.mp4', title: 'Calls that go nowhere', act: 'before', overlay: 'missed', speakers: [['Narrator', 'His team makes dozens of calls a day. Many buyers never pick up, and the missed calls pile up.']] },
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Lost in the diary', act: 'before', overlay: 'diary', speakers: [['Narrator', 'The buyers who did show interest end up in a diary, or an Excel sheet nobody opens again.']] },
   { clip: V + '7983982/7983982-hd_1920_1080_25fps.mp4', title: 'A hard talk at the office', act: 'before', overlay: 'talk', speakers: [['Rohan', "What happened to last month's leads?"], ['Sales agent', "Sir, there were too many calls. I couldn't follow up with everyone."]] },
-  { photo: P(4964910), title: 'Where did the money go?', act: 'before', overlay: 'drive', speakers: [['Narrator', 'He drives home late, wondering where all that money went.']] },
+  { clip: V + '4992974/4992974-uhd_2560_1440_30fps.mp4', title: 'Where did the money go?', act: 'before', overlay: 'drive', speakers: [['Narrator', 'He drives home late, wondering where all that money went.']] },
   { clip: null, title: 'The turn', act: 'after', overlay: 'workflow', speakers: [['Narrator', 'Then he finds LeadNavora AI, a simple lead workflow.']] },
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', title: 'Answered in under a minute', act: 'after', blur: true, overlay: 'reply', speakers: [['Narrator', 'Every new enquiry gets a WhatsApp reply in under a minute, and each lead is scored: hot, warm, cold, or pending.']] },
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Old leads, back to life', act: 'after', blur: true, overlay: 'import', speakers: [['Narrator', 'Old leads from the diary and the sheet are loaded in, and the hot ones are called first.']] },
   { clip: V + '7414129/7414129-hd_1920_1080_24fps.mp4', title: 'Visits and deals', act: 'after', overlay: 'deals', speakers: [['Narrator', 'Site visits fill up. Deals start closing.']] },
-  { photo: P(4963382), title: 'A happy broker', act: 'after', overlay: 'thanks', speakers: [['Rohan', 'Thank you, LeadNavora! My team finally calls the right buyers first, and the ad money is working again.']] },
+  { clip: V + '4992567/4992567-uhd_2560_1440_30fps.mp4', title: 'A happy broker', act: 'after', overlay: 'thanks', speakers: [['Rohan', 'Thank you, LeadNavora! My team finally calls the right buyers first, and the ad money is working again.']] },
   { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'No lead forgotten', act: 'after', overlay: 'end', speakers: [['Narrator', "Every enquiry answered. Every old lead followed up. That's LeadNavora AI."]] },
 ].map((s, i) => ({ ...s, audio: `/audio/story-${i + 1}.mp3` }));
 
@@ -64,7 +65,7 @@ export const BUYER = [
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: 'One short form', act: 'after', overlay: 'form', speakers: [['Narrator', 'Then she enquires on a LeadNavora site. Budget, area and timeline, in one short form.']] },
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: 'The right homes, in a minute', act: 'after', overlay: 'wa', speakers: [['Narrator', 'Within a minute, a WhatsApp message arrives, with two homes that match her budget and area.']] },
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: "The broker's details", act: 'after', overlay: 'brokercard', speakers: [['Narrator', "The message has the broker's name, his number, and a button to book a site visit."]] },
-  { photo: P(4964961), title: 'A broker who calls back', act: 'after', overlay: 'call', speakers: [['Rohan', "Hi Priya, this is Rohan. I've shortlisted two 3 BHK homes under 1.3 crore. Shall we visit on Saturday?"], ['Priya', 'Yes, Saturday at eleven works for me.']] },
+  { clip: V + '4993132/4993132-uhd_2560_1440_30fps.mp4', title: 'A broker who calls back', act: 'after', overlay: 'call', speakers: [['Rohan', "Hi Priya, this is Rohan. I've shortlisted two 3 BHK homes under 1.3 crore. Shall we visit on Saturday?"], ['Priya', 'Yes, Saturday at eleven works for me.']] },
   { photo: P(8292816), title: 'The site visit', act: 'after', overlay: 'reminder', speakers: [['Narrator', 'A reminder comes the evening before. On Saturday, she walks through both homes.']] },
   { clip: V + '8061365/uhd_25fps.mp4', title: 'A happy buyer', act: 'after', overlay: 'happy', speakers: [['Priya', 'Thank you, LeadNavora! One message, the right home, and a broker who actually called back.']] },
   { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'The right home, on time', act: 'after', overlay: 'end2', speakers: [['Narrator', "The right home. The right broker. At the right time. That's LeadNavora AI."]] },

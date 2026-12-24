@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 // A drawn sample flat, built in code. No outside models or textures.
+const PH = (id, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+const PHOTO = { living: '1745429523617-0d837856ca35', balcony: '1776363116182-51694a04a1d5', kitchen: '1502005097973-6a7082348e28', bedroom: '1765862835193-3c37388a409e', bath: '1742134131017-44d377a611b1' };
 const STOPS = [
   { id: 'living', name: 'Living room', pos: [2.2, 1.6, 1.6], yaw: -2.35, text: 'Double-height feel, full windows on two sides.' },
   { id: 'balcony', name: 'Balcony', pos: [9.1, 1.6, 3], yaw: -1.57, text: 'A wide balcony that looks over the city.' },
@@ -37,7 +39,7 @@ const skyline = () => canvasTex(2048, 512, (g, w, h) => {
   for (let x = 0; x < w;) { const bw = 30 + Math.random() * 80, bh = 60 + Math.random() * 230; g.fillStyle = `rgba(30,32,45,${0.75 + Math.random() * 0.25})`; g.fillRect(x, h - bh, bw, bh); g.fillStyle = 'rgba(255,214,140,.7)'; for (let yy = h - bh + 8; yy < h - 6; yy += 12) for (let xx = x + 5; xx < x + bw - 6; xx += 10) if (Math.random() > 0.55) g.fillRect(xx, yy, 4, 5); x += bw + 4; }
 });
 
-function Flat3DScene({ onClose, title, onFail }) {
+function ModelScene({ onClose, title, onFail, onMode }) {
   const box = useRef(null);
   const api = useRef({});
   const [at, setAt] = useState('living');
@@ -183,13 +185,98 @@ function Flat3DScene({ onClose, title, onFail }) {
       <div className="f3d-stage" ref={box} />
       <div className="f3d-top">
         <div><p className="kicker">Walk in 3D · {title}</p><h3>{stop.name}</h3><p className="f3d-text">{stop.text}</p></div>
-        <button className="close" onClick={onClose} aria-label="Close 3D view">×</button>
+        <div className="f3d-acts"><div className="f3d-mode" role="group" aria-label="View"><button onClick={() => onMode('photo')}>Real photos</button><button className="on">3D model</button></div><button className="close" onClick={onClose} aria-label="Close 3D view">×</button></div>
       </div>
       {hint && <p className="f3d-hint">Drag to look around. Tap a gold ring to walk.</p>}
       <div className="f3d-rooms" role="tablist" aria-label="Rooms">
         {STOPS.map((s) => <button key={s.id} role="tab" aria-selected={s.id === at} className={s.id === at ? 'on' : ''} disabled={moving} onClick={() => api.current.go?.(s.id)}>{s.name}</button>)}
       </div>
       <p className="f3d-fine">A drawn sample flat, built in code. Not this project's real layout.</p>
+    </div>
+  );
+}
+
+// Real furnished rooms: each photo is wrapped on a curved screen around you, so you can look left and right.
+function PhotoScene({ onClose, title, onFail, onMode }) {
+  const box = useRef(null);
+  const api = useRef({});
+  const [at, setAt] = useState('living');
+  const [hint, setHint] = useState(true);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const el = box.current;
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (err) { onFail(); return undefined; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75)); renderer.setSize(el.clientWidth, el.clientHeight); renderer.outputColorSpace = THREE.SRGBColorSpace;
+    el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene(); scene.background = new THREE.Color('#07080b');
+    const camera = new THREE.PerspectiveCamera(55, el.clientWidth / el.clientHeight, 0.1, 50);
+    const R = 5, L = 2.2, Hh = (R * L * 9) / 16;
+    const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
+    const cache = {};
+    const tex = (id) => cache[id] || (cache[id] = new Promise((res) => loader.load(PH(PHOTO[id]), (t) => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.anisotropy = 4; res(t); }, undefined, () => res(null))));
+    const geo = new THREE.CylinderGeometry(R, R, Hh, 96, 1, true, Math.PI - L / 2, L);
+    const frame = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.02, R + 0.02, Hh + 0.12, 96, 1, true, Math.PI - L / 2 - 0.012, L + 0.024), new THREE.MeshBasicMaterial({ color: '#c9a45c', side: THREE.BackSide }));
+    scene.add(frame);
+    const mk = () => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.BackSide, transparent: true, opacity: 0, color: '#ffffff' })); m.position.z = 0.001; scene.add(m); return m; };
+    let cur = mk(), nxt = mk();
+    const cam = { yaw: 0, pitch: 0, fov: 55 }; let fade = null; let idle = 0; let curId = 'living';
+    const limits = () => { const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * camera.aspect); const y = Math.max(0, (L - hf) / 2 - 0.02); const vf = THREE.MathUtils.degToRad(cam.fov); const p = Math.max(0, Math.atan(Hh / 2 / R) - vf / 2 - 0.01); return [y, p]; };
+    const show = async (id, first) => {
+      const t = await tex(id); setLoading(false);
+      nxt.material.map = t; nxt.material.color.set(t ? '#ffffff' : '#2a2f38'); nxt.material.needsUpdate = true; nxt.material.opacity = 0;
+      fade = { t: 0, first }; curId = id;
+      const i = STOPS.findIndex((s) => s.id === id); tex(STOPS[(i + 1) % STOPS.length].id);
+    };
+    show('living', true);
+    api.current.go = (id) => { if (id === curId || fade) return; setAt(id); setHint(false); show(id); };
+    let drag = null;
+    const down = (e) => { drag = { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch }; el.setPointerCapture(e.pointerId); idle = 0; };
+    const move = (e) => { if (!drag) return; const [ly, lp] = limits(); cam.yaw = Math.max(-ly, Math.min(ly, drag.yaw + (e.clientX - drag.x) * 0.004)); cam.pitch = Math.max(-lp, Math.min(lp, drag.pitch + (e.clientY - drag.y) * 0.003)); if (Math.abs(e.clientX - drag.x) > 6) setHint(false); };
+    const up = () => { drag = null; idle = 0; };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up);
+    const key = (e) => { const i = STOPS.findIndex((s) => s.id === curId); if (e.key === 'ArrowRight') api.current.go(STOPS[(i + 1) % STOPS.length].id); if (e.key === 'ArrowLeft') api.current.go(STOPS[(i - 1 + STOPS.length) % STOPS.length].id); };
+    document.addEventListener('keydown', key);
+    const resize = () => { renderer.setSize(el.clientWidth, el.clientHeight); camera.aspect = el.clientWidth / el.clientHeight; camera.updateProjectionMatrix(); };
+    window.addEventListener('resize', resize);
+    const clock = new THREE.Clock(); let raf;
+    const loop = () => {
+      const dt = Math.min(clock.getDelta(), 0.05); idle += dt;
+      if (fade) {
+        fade.t += dt / (fade.first ? 0.6 : 0.9); const k = Math.min(fade.t, 1);
+        nxt.material.opacity = k; cur.material.opacity = 1 - k; cam.fov = 55 - Math.sin(k * Math.PI) * 6;
+        if (k >= 1) { const o = cur; cur = nxt; nxt = o; nxt.material.opacity = 0; fade = null; cam.fov = 55; }
+      }
+      const [ly] = limits();
+      if (!drag && idle > 2.5 && ly > 0) cam.yaw = Math.sin(clock.elapsedTime * 0.12) * ly;
+      camera.fov = cam.fov; camera.updateProjectionMatrix();
+      camera.rotation.order = 'YXZ'; camera.rotation.y = cam.yaw; camera.rotation.x = cam.pitch;
+      renderer.render(scene, camera); raf = requestAnimationFrame(loop);
+    };
+    loop();
+    return () => {
+      cancelAnimationFrame(raf); document.removeEventListener('keydown', key); window.removeEventListener('resize', resize);
+      Object.values(cache).forEach((p) => p.then((t) => t && t.dispose()));
+      geo.dispose(); frame.geometry.dispose(); frame.material.dispose(); cur.material.dispose(); nxt.material.dispose(); renderer.dispose(); el.removeChild(renderer.domElement);
+    };
+  }, []);
+  useEffect(() => { const k = (e) => { if (e.key === 'Escape') onClose(); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [onClose]);
+  const stop = STOPS.find((s) => s.id === at);
+  return (
+    <div className="f3d" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div className="f3d-stage" ref={box} />
+      <div className="f3d-top">
+        <div><p className="kicker">Walk in 3D · {title}</p><h3>{stop.name}</h3><p className="f3d-text">{stop.text}</p></div>
+        <div className="f3d-acts"><div className="f3d-mode" role="group" aria-label="View"><button className="on">Real photos</button><button onClick={() => onMode('model')}>3D model</button></div><button className="close" onClick={onClose} aria-label="Close 3D view">×</button></div>
+      </div>
+      {loading && <p className="f3d-hint">Loading the room…</p>}
+      {!loading && hint && <p className="f3d-hint">Drag to look around. Use the rooms below to walk through.</p>}
+      <button className="f3d-arrow l" aria-label="Previous room" onClick={() => { const i = STOPS.findIndex((s) => s.id === at); api.current.go?.(STOPS[(i - 1 + STOPS.length) % STOPS.length].id); }}>‹</button>
+      <button className="f3d-arrow r" aria-label="Next room" onClick={() => { const i = STOPS.findIndex((s) => s.id === at); api.current.go?.(STOPS[(i + 1) % STOPS.length].id); }}>›</button>
+      <div className="f3d-rooms" role="tablist" aria-label="Rooms">
+        {STOPS.map((s) => <button key={s.id} role="tab" aria-selected={s.id === at} className={s.id === at ? 'on' : ''} onClick={() => api.current.go?.(s.id)}>{s.name}</button>)}
+      </div>
+      <p className="f3d-fine">Representative photos of furnished homes, not this project.</p>
     </div>
   );
 }
@@ -206,14 +293,15 @@ function PlanView({ onClose, title }) {
         <div><p className="kicker">Floor plan · {title}</p><h3>{stop.name}</h3><p className="f3d-text">{stop.text}</p></div>
         <button className="close" onClick={onClose} aria-label="Close plan">×</button>
       </div>
-      <svg className="plan-svg" viewBox="-4 -14 168 132" role="group" aria-label="Flat plan. Tap a room.">
+      <div className="plan-wrap"><svg className="plan-svg" viewBox="-4 -14 168 132" role="group" aria-label="Flat plan. Tap a room.">
         <text x="80" y="-5" className="plan-n">City view ↑</text>
         {STOPS.map((s) => { const [x, y, w, h] = PLAN[s.id]; const on = s.id === at; return (
           <g key={s.id} className={`plan-room ${on ? 'on' : ''}`} role="button" tabIndex={0} aria-label={s.name} onClick={() => setAt(s.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setAt(s.id); }}>
             <rect x={x} y={y} width={w} height={h} rx="1.5" /><text x={x + w / 2} y={y + h / 2 + 2}>{s.name.replace(' and dining', '')}</text>
           </g>); })}
       </svg>
-      <p className="f3d-note">Your device has 3D graphics turned off, so here is the plan instead. On most phones and laptops this opens as a walk-through in 3D.</p>
+      <img className="plan-photo" key={at} src={PH(PHOTO[at], 1200)} alt={`Representative ${stop.name.toLowerCase()}, not this project`} /></div>
+      <p className="f3d-note">Your device has 3D graphics turned off, so here is the plan with real room photos. On most phones and laptops this opens as a walk-through in 3D.</p>
       <div className="f3d-rooms" role="tablist" aria-label="Rooms">
         {STOPS.map((s) => <button key={s.id} role="tab" aria-selected={s.id === at} className={s.id === at ? 'on' : ''} onClick={() => setAt(s.id)}>{s.name}</button>)}
       </div>
@@ -222,6 +310,10 @@ function PlanView({ onClose, title }) {
   );
 }
 
+function Scenes(props) {
+  const [mode, setMode] = useState('photo');
+  return mode === 'photo' ? <PhotoScene key="p" {...props} onMode={setMode} /> : <ModelScene key="m" {...props} onMode={setMode} />;
+}
 const canWebGL = () => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch { return false; } };
 class Guard extends Component {
   constructor(p) { super(p); this.state = { failed: false }; }
@@ -232,5 +324,5 @@ export default function Flat3D({ onClose, title = 'Sample flat in 3D' }) {
   const [ok, setOk] = useState(canWebGL);
   const plan = <PlanView onClose={onClose} title={title} />;
   if (!ok) return plan;
-  return <Guard fallback={plan}><Flat3DScene onClose={onClose} title={title} onFail={() => setOk(false)} /></Guard>;
+  return <Guard fallback={plan}><Scenes onClose={onClose} title={title} onFail={() => setOk(false)} /></Guard>;
 }
