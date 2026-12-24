@@ -49,7 +49,6 @@ export default function App() {
           </div>
         </section>
       </main>
-      <a className="float-cta" href="#enquire">Enquire</a>
       <footer className="footer">
         <div className="wrap">
           <div className="logo">LeadNavora <em>AI</em></div>

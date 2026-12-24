@@ -193,3 +193,5 @@ img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color
 .db-short{display:none}@media(max-width:700px){.db-long{display:none}.db-short{display:inline}}
 @media(max-width:700px){.stat b{font-size:34px}.t3-stage{height:460px}}
 .t3-tags{position:static;display:flex!important;flex-wrap:wrap;gap:10px;margin-top:18px;text-align:left}.t3-tags span{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:11px}
+.intro .kicker{color:var(--gold2);text-shadow:0 1px 12px #000c,0 0 2px #000}
+@media(max-width:860px){.nav{flex-wrap:wrap;row-gap:8px}.links{display:flex;order:3;width:100%;overflow-x:auto;gap:20px;font-size:11px;padding:2px 0 4px;scrollbar-width:none;white-space:nowrap}.links::-webkit-scrollbar{display:none}}
