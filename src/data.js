@@ -12,7 +12,7 @@ export const INTRO = [
   { src: V + '35082942/14862655_1920_1080_60fps.mp4', kicker: 'Chapter 03', line: 'A modern tower with glass balconies.' },
   { src: V + '28947949/12525639_1440_2560_30fps.mp4', kicker: 'Chapter 04', line: 'Private villas around a resort-style pool.' },
   { src: V + '34874523/14777095_2560_1440_25fps.mp4', kicker: 'Chapter 05', line: 'Step into a furnished luxury home.' },
-  { src: V + '17224719/17224719-uhd_2560_1440_30fps.mp4', kicker: 'Chapter 06', line: 'Drive in. You are home.', car: true },
+  { src: V + '8344926/8344926-uhd_2560_1440_25fps.mp4', kicker: 'Chapter 06', line: 'Drive in. You are home.' },
 ];
 
 export const HOMES = [
@@ -39,7 +39,7 @@ export const HOMES = [
 // The broker's story: fictional characters, stock footage and drawn animation.
 // Narration files are public/audio/story-N.mp3 (Kokoro open voices).
 export const STORY = [
-  { clip: V + '17224719/17224719-uhd_2560_1440_30fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
+  { clip: V + '8344926/8344926-uhd_2560_1440_25fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
   { clip: V + '7640684/7640684-hd_1920_1080_25fps.mp4', title: 'The bills keep climbing', act: 'before', overlay: 'spend', speakers: [['Narrator', 'But every month, the bills keep climbing. Portal fees, ads, salaries, and office rent.']] },
   { clip: V + '8052442/8052442-hd_1080_1920_30fps.mp4', title: 'Calls that go nowhere', act: 'before', overlay: 'missed', speakers: [['Narrator', 'His team makes dozens of calls a day. Many buyers never pick up, and the missed calls pile up.']] },
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Lost in the diary', act: 'before', overlay: 'diary', speakers: [['Narrator', 'The buyers who did show interest end up in a diary, or an Excel sheet nobody opens again.']] },
