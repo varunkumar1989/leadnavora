@@ -10,7 +10,7 @@ export const INTRO = [
   { src: V + '33011643/14068626_2560_1440_60fps.mp4', kicker: 'Chapter 01', line: 'It begins with open land.' },
   { src: V + '18563093/18563093-hd_1920_1080_25fps.mp4', kicker: 'Chapter 02', line: 'Built with patience, floor by floor.' },
   { src: V + '35082942/14862655_1920_1080_60fps.mp4', kicker: 'Chapter 03', line: 'A modern tower with glass balconies.' },
-  { src: V + '36869063/15619931_2560_1440_60fps.mp4', kicker: 'Chapter 04', line: 'Sky decks, light and open water views.' },
+  { src: V + '28947949/12525639_1440_2560_30fps.mp4', kicker: 'Chapter 04', line: 'Private villas around a resort-style pool.' },
   { src: V + '34874523/14777095_2560_1440_25fps.mp4', kicker: 'Chapter 05', line: 'Step into a furnished luxury home.' },
   { src: V + '17224719/17224719-uhd_2560_1440_30fps.mp4', kicker: 'Chapter 06', line: 'Drive in. You are home.', car: true },
 ];
@@ -87,5 +87,5 @@ export const FAQ = [
 
 export const CREDITS = {
   photos: 'hrishikesh chhatre, Omkar Jadhav, Ishaan Sen, POOJAN THANEKAR, Puscas Adryan, Collov Home Design, Danilo Rios / Unsplash',
-  videos: 'Altaf Shah, Sururi Ballıdağ Director, Nothing Ahead, David Pickup, Hamza Awan, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev / Pexels',
+  videos: 'Altaf Shah, Sururi Ballıdağ Director, Nothing Ahead, Djimmer Koster, Hamza Awan, Rene Strgar, yali chen, Sajjad Hossen, RDNE Stock project, Marcus Aurelius, Tima Miroshnichenko, Yan Krukau, Pavel Danilyuk, Thirdman, Yaroslav Shuraev / Pexels',
 };
