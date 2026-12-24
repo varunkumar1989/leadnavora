@@ -1,6 +1,7 @@
 import { useLang } from '../i18n.jsx';
 import { WHATSAPP, FOUNDER_PHOTO, LINKEDIN, SHOW_LINKEDIN } from '../config.js';
 import { useEffect, useRef, useState } from 'react';
+import { TOUR } from '../data.js';
 
 const P = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1100`;
 const bookDemo = (e) => { e.preventDefault(); window.dispatchEvent(new Event('ln-demo')); };
@@ -23,40 +24,87 @@ export function useTilt(selector, max = 8) {
 }
 
 export function Tower3D() {
-  const [rot, setRot] = useState(-28);
-  const drag = useRef(null);
+  
   const floors = 18;
+  const [tour, setTour] = useState(null);
   return (
     <section className="section tower3d" id="view3d">
       <div className="wrap two">
         <div>
           <p className="kicker reveal">See it in 3D</p>
-          <h2 className="title reveal">Turn the tower.<br /><em>Pick your floor.</em></h2>
-          <p className="sub reveal">Drag the model to turn it, or use the buttons. Penthouses sit on top, 3 BHK homes in the middle and 2 BHK homes lower down. A drawn sample model, not a real building.</p>
-          <div className="t3-ctl reveal">
-            <button className="btn ghost sm" onClick={() => setRot((r) => r - 45)}>◀ Turn left</button>
-            <button className="btn ghost sm" onClick={() => setRot((r) => r + 45)}>Turn right ▶</button>
-          </div>
+          <h2 className="title reveal">Pick your floor.<br /><em>Walk right in.</em></h2>
+          <p className="sub reveal">Tap the tower, choose your floor, take the lift up and walk through the complete flat, room by room. A drawn sample model with representative footage, not a real building.</p>
+          <button className="btn gold t3-go reveal" onClick={() => setTour(0)}>Choose a floor and step inside →</button>
           <div className="t3-tags">
-            <span>Penthouse floors · sky deck</span><span>Floors 6 to 15 · 3 BHK</span><span>Floors 1 to 5 · 2 BHK</span>
+            <span>Floors 16 to 18 · penthouse</span><span>Floors 6 to 15 · 3 BHK</span><span>Floors 1 to 5 · 2 BHK</span>
           </div>
         </div>
-        <div className="t3-stage reveal"
-          onPointerDown={(e) => { drag.current = { x: e.clientX, r: rot }; e.currentTarget.setPointerCapture(e.pointerId); }}
-          onPointerMove={(e) => { if (drag.current) setRot(drag.current.r + (e.clientX - drag.current.x) * 0.5); }}
-          onPointerUp={() => { drag.current = null; }}>
+        <div className="t3-stage reveal" role="button" tabIndex={0} aria-label="Open the floor picker" onClick={() => setTour(0)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTour(0); } }}>
+          <span className="t3-hint">Tap the tower to step inside</span>
           <div className="t3-ground" />
-          <div className="t3-tower" style={{ transform: `rotateX(-14deg) rotateY(${rot}deg)` }}>
+          <div className="t3-tower spin">
             {['front', 'back', 'left', 'right'].map((f) => (
               <div key={f} className={`t3-face ${f}`}>
-                {Array.from({ length: floors }).map((_, i) => (<span key={i} className={`t3-floor ${i < 3 ? 'pent' : ''}`} />))}
+                {Array.from({ length: floors }).map((_, i) => (<span key={i} className={`t3-floor ${i < 3 ? 'pent' : ''}`} title={`Floor ${floors - i}`} onClick={(e) => { e.stopPropagation(); setTour(floors - i); }} />))}
               </div>
             ))}
             <div className="t3-face top" />
           </div>
         </div>
       </div>
+      {tour && <TowerTour floor={tour} onClose={() => setTour(null)} />}
     </section>
+  );
+}
+
+function TowerTour({ floor: start, onClose }) {
+  const [floor, setFloor] = useState(start);
+  const [at, setAt] = useState(-1);
+  const type = floor >= 16 ? 'Penthouse' : floor >= 6 ? '3 BHK' : '2 BHK';
+  const pick = (n) => { setFloor(n); setAt(0); };
+  useEffect(() => {
+    const k = (e) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setAt((a) => Math.min(a + 1, TOUR.length - 1)); if (e.key === 'ArrowLeft') setAt((a) => Math.max(a - 1, -1)); };
+    document.addEventListener('keydown', k); document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
+  }, [onClose]);
+  const step = at >= 0 ? TOUR[at] : null;
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-label={`Tour of floor ${floor}`} onClick={onClose}>
+      <div className="modal-body tour" onClick={(e) => e.stopPropagation()}>
+        <div className="tour-media">
+          {step ? <video key={step.clip} src={step.clip} autoPlay muted loop playsInline /> : (
+            <div className="tour-start">
+              <p className="kicker">LeadNavora Residences · Tower A</p>
+              <h3>Which floor?</h3>
+              <div className="floor-pick" role="listbox" aria-label="Choose a floor">
+                {Array.from({ length: 18 }).map((_, i) => { const n = 18 - i; const k = n >= 16 ? 'pent' : n >= 6 ? 'three' : 'two'; return (
+                  <button key={n} role="option" aria-selected={n === floor} className={`fp ${k} ${n === floor ? 'on' : ''}`} onClick={() => pick(n)}>
+                    <b>{n}</b><span>{n >= 16 ? 'Penthouse' : n >= 6 ? '3 BHK' : '2 BHK'}</span>
+                  </button>); })}
+              </div>
+              <p className="fp-note">Tap a floor to take the lift up.</p>
+            </div>
+          )}
+          {step && <span className="rep">{step.name} · representative footage, not this project</span>}
+        </div>
+        <aside className="inside-panel">
+          <button className="close" onClick={onClose} aria-label="Close">×</button>
+          <p className="kicker">Tower A · {floor ? `floor ${floor} · ${type}` : 'choose a floor'}</p>
+          <ol className="crumbs">
+            <li className={at === -1 ? 'on' : 'done'}><button onClick={() => setAt(-1)}>Choose floor</button></li>
+            {floor > 0 && TOUR.map((t, i) => (<li key={t.name} className={i === at ? 'on' : i < at ? 'done' : ''}><button onClick={() => setAt(i)}>{t.name === 'Your floor' ? `Floor ${floor}` : t.name}</button></li>))}
+          </ol>
+          <h3>{step ? (step.name === 'Your floor' ? `Floor ${floor}` : step.name) : 'Choose your floor'}</h3>
+          <p className="meta">{step ? step.text : 'Pick a floor. You will see the lift lobby, your floor and then the complete flat: living, dining, kitchen, both bedrooms, bath and balcony.'}</p>
+          <div className="tour-nav">
+            <button className="btn ghost" disabled={at < 0} onClick={() => setAt(at - 1)}>← Back</button>
+            {at < 0 && !floor ? null : at < TOUR.length - 1 ? <button className="btn gold" onClick={() => setAt(at + 1)}>{at < 0 ? `Go to floor ${floor} →` : `Next: ${TOUR[at + 1].name === 'Your floor' ? `Floor ${floor}` : TOUR[at + 1].name} →`}</button>
+              : <a className="btn gold" href="#enquire" onClick={onClose}>Book a private visit</a>}
+          </div>
+          <p className="fine">Sample tour with representative stock footage. Not this project.</p>
+        </aside>
+      </div>
+    </div>
   );
 }
 

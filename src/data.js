@@ -101,3 +101,39 @@ export const FAQ = [
   ['Where is the RERA number?', 'A real project page must show its RERA registration number. This demo has none, because it is not a real project.'],
   ['Can a broker use this for their own leads?', 'Yes. The same workflow can score new enquiries and old leads from a diary or an Excel sheet, so the team calls the right buyers first.'],
 ];
+
+// Room-by-room clips for each home (free Pexels stock, representative, not this project).
+const R = {
+  hall: V + '29466047/12684305_1920_1080_30fps.mp4',
+  livingGarden: V + '37634863/15952011_1920_1080_30fps.mp4',
+  livingPool: V + '39590037/16874393_1440_2560_30fps.mp4',
+  livingSky: V + '34874524/14777098_2560_1440_25fps.mp4',
+  livingOpen: V + '31617692/13470975_1920_1080_24fps.mp4',
+  kitchenIsland: V + '41352477/17729572_1440_2560_30fps.mp4',
+  kitchenMarble: V + '38231065/16231773_2560_1440_60fps.mp4',
+  kitchenApt: V + '37674129/15971313_1080_1920_60fps.mp4',
+  kitchenWhite: V + '29466032/12684261_1920_1080_60fps.mp4',
+  bedLake: V + '39576512/16868088_1440_2560_30fps.mp4',
+  bedClassic: V + '29466040/12684301_1920_1080_60fps.mp4',
+  bath: V + '34955077/14807069_2560_1440_50fps.mp4',
+  liftLobby: V + '37410329/15844565_1080_1920_24fps.mp4',
+  corridor: V + '31751335/13528197_1920_1080_25fps.mp4',
+};
+export const HOME_ROOMS = {
+  villa: [['Entrance', R.hall], ['Living room', R.livingGarden], ['Pool lounge', R.livingPool], ['Kitchen', R.kitchenIsland], ['Master suite', R.bedLake], ['Bathroom', R.bath]],
+  flat: [['Living room', R.livingSky], ['Kitchen', R.kitchenMarble], ['Bedroom', R.bedClassic], ['Bathroom', R.bath]],
+  apartment: [['Living room', R.livingOpen], ['Kitchen', R.kitchenApt], ['Bedroom', R.bedLake], ['Bathroom', R.bath]],
+};
+// The 3D tower tour: building, lift lobby, floor corridor, then the flat room by room.
+export const TOUR = [
+  { name: 'Lift lobby', text: 'Marble lobby with two high-speed lifts and a concierge desk.', clip: R.liftLobby },
+  { name: 'Your floor', text: 'A quiet corridor with only four homes on each floor.', clip: R.corridor },
+  { name: 'Entrance foyer', text: 'Step through a wide double door into the foyer.', clip: R.hall },
+  { name: 'Living room', text: 'Full-height windows, light on two sides and city views.', clip: R.livingSky },
+  { name: 'Dining and family', text: 'Open dining that flows into the family lounge.', clip: R.livingOpen },
+  { name: 'Kitchen', text: 'Modular kitchen with stone counters and built-in appliances.', clip: R.kitchenWhite },
+  { name: 'Master bedroom', text: 'King-size master bedroom with a walk-in wardrobe.', clip: R.bedClassic },
+  { name: 'Master bath', text: 'Attached bath with twin basins and warm lighting.', clip: R.bath },
+  { name: 'Second bedroom', text: 'A bright second bedroom with a view.', clip: R.bedLake },
+  { name: 'Balcony view', text: 'A wide balcony that opens onto the skyline.', clip: R.livingGarden },
+];

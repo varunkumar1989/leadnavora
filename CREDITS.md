@@ -19,3 +19,5 @@ Pexels video IDs: 4872863, 6786343, 7414129, 7640684, 7983982, 8052442, 8061365,
 Unsplash photo IDs: 1559998852-f8ab898d889e, 1600493505873-cddd69453072, 1665249934445-1de680641f50, 1745429523617-0d837856ca35, 1772797583328-f83bc3f94f80, 1775582336464-7a5311bf6848, 1787055482226-8544df1e754a.
 
 No photos or videos come from builder websites, brand sites or sources that need attribution (such as CC-BY).
+
+Room tour and tower tour videos (Pexels): 29466047, 29466032, 29466040 (TR Studio), 37634863 (vdk musik), 39590037, 39576512 (Alef Morais), 34874524 (Rene Strgar), 31617692 (Ethan Raven), 41352477 (Cá Bảo), 38231065 (yali chen), 37674129 (Sajjad Hossen), 34955077 (Owen Mathias), 37410329 (Airam Dato-on), 31751335 (Dominik Zítka). Background pattern: original SVG made for this project.

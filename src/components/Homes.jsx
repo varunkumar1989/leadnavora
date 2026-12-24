@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { HOMES } from '../data.js';
+import { HOMES, HOME_ROOMS } from '../data.js';
 import { small, fallback } from '../useMotion.js';
 
 function Preview({ src, lite }) {
@@ -16,6 +16,10 @@ function Preview({ src, lite }) {
 function StepInside({ home, onClose }) {
   const vid = useRef(null);
   const [playing, setPlaying] = useState(true);
+  const stops = [['Outside', home.video], ...(HOME_ROOMS[home.id] || [])];
+  const [at, setAt] = useState(0);
+  const src = stops[at][1];
+  const go = (n) => { setAt((n + stops.length) % stops.length); setPlaying(true); };
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', k); document.body.style.overflow = 'hidden';
@@ -26,9 +30,14 @@ function StepInside({ home, onClose }) {
     <div className="modal" role="dialog" aria-modal="true" aria-label={`Step inside: ${home.title}`} onClick={onClose}>
       <div className="modal-body inside" onClick={(e) => e.stopPropagation()}>
         <div className="inside-media">
-          <video ref={vid} src={small(home.video)} onError={fallback(home.video)} autoPlay muted loop playsInline />
+          <video key={src} ref={vid} src={small(src)} onError={fallback(src)} autoPlay muted loop playsInline />
           <button className="ctl over" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
-          <span className="rep">Representative walk-through · not this project</span>
+          <div className="room-nav">
+            <button className="rn-arrow" onClick={() => go(at - 1)} aria-label="Previous room">‹</button>
+            <div className="rn-tabs" role="tablist" aria-label="Rooms">{stops.map(([n], i) => (<button key={n} role="tab" aria-selected={i === at} className={i === at ? 'on' : ''} onClick={() => go(i)}>{n}</button>))}</div>
+            <button className="rn-arrow" onClick={() => go(at + 1)} aria-label="Next room">›</button>
+          </div>
+          <span className="rep">{stops[at][0]} · representative footage, not this project</span>
         </div>
         <aside className="inside-panel">
           <button className="close" onClick={onClose} aria-label="Close">×</button>
