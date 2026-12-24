@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Component, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -37,7 +37,7 @@ const skyline = () => canvasTex(2048, 512, (g, w, h) => {
   for (let x = 0; x < w;) { const bw = 30 + Math.random() * 80, bh = 60 + Math.random() * 230; g.fillStyle = `rgba(30,32,45,${0.75 + Math.random() * 0.25})`; g.fillRect(x, h - bh, bw, bh); g.fillStyle = 'rgba(255,214,140,.7)'; for (let yy = h - bh + 8; yy < h - 6; yy += 12) for (let xx = x + 5; xx < x + bw - 6; xx += 10) if (Math.random() > 0.55) g.fillRect(xx, yy, 4, 5); x += bw + 4; }
 });
 
-export default function Flat3D({ onClose, title = 'Sample flat in 3D' }) {
+function Flat3DScene({ onClose, title, onFail }) {
   const box = useRef(null);
   const api = useRef({});
   const [at, setAt] = useState('living');
@@ -46,7 +46,8 @@ export default function Flat3D({ onClose, title = 'Sample flat in 3D' }) {
 
   useEffect(() => {
     const el = box.current;
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true }); } catch (err) { onFail(); return undefined; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
     renderer.setSize(el.clientWidth, el.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -178,7 +179,7 @@ export default function Flat3D({ onClose, title = 'Sample flat in 3D' }) {
   useEffect(() => { const k = (e) => { if (e.key === 'Escape') onClose(); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [onClose]);
   const stop = STOPS.find((s) => s.id === at);
   return (
-    <div className="f3d" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="f3d" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
       <div className="f3d-stage" ref={box} />
       <div className="f3d-top">
         <div><p className="kicker">Walk in 3D · {title}</p><h3>{stop.name}</h3><p className="f3d-text">{stop.text}</p></div>
@@ -191,4 +192,45 @@ export default function Flat3D({ onClose, title = 'Sample flat in 3D' }) {
       <p className="f3d-fine">A drawn sample flat, built in code. Not this project's real layout.</p>
     </div>
   );
+}
+
+// Shown when the device has 3D graphics switched off, or the 3D view fails.
+const PLAN = { living: [60, 0, 80, 60], balcony: [140, 0, 20, 60], kitchen: [60, 60, 80, 50], bedroom: [0, 0, 60, 60], bath: [0, 60, 60, 50] };
+function PlanView({ onClose, title }) {
+  const [at, setAt] = useState('living');
+  useEffect(() => { const k = (e) => { if (e.key === 'Escape') onClose(); }; document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, [onClose]);
+  const stop = STOPS.find((s) => s.id === at);
+  return (
+    <div className="f3d f3d-plan" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div className="f3d-top">
+        <div><p className="kicker">Floor plan · {title}</p><h3>{stop.name}</h3><p className="f3d-text">{stop.text}</p></div>
+        <button className="close" onClick={onClose} aria-label="Close plan">×</button>
+      </div>
+      <svg className="plan-svg" viewBox="-4 -14 168 132" role="group" aria-label="Flat plan. Tap a room.">
+        <text x="80" y="-5" className="plan-n">City view ↑</text>
+        {STOPS.map((s) => { const [x, y, w, h] = PLAN[s.id]; const on = s.id === at; return (
+          <g key={s.id} className={`plan-room ${on ? 'on' : ''}`} role="button" tabIndex={0} aria-label={s.name} onClick={() => setAt(s.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setAt(s.id); }}>
+            <rect x={x} y={y} width={w} height={h} rx="1.5" /><text x={x + w / 2} y={y + h / 2 + 2}>{s.name.replace(' and dining', '')}</text>
+          </g>); })}
+      </svg>
+      <p className="f3d-note">Your device has 3D graphics turned off, so here is the plan instead. On most phones and laptops this opens as a walk-through in 3D.</p>
+      <div className="f3d-rooms" role="tablist" aria-label="Rooms">
+        {STOPS.map((s) => <button key={s.id} role="tab" aria-selected={s.id === at} className={s.id === at ? 'on' : ''} onClick={() => setAt(s.id)}>{s.name}</button>)}
+      </div>
+      <p className="f3d-fine">A drawn sample layout. Not this project's real plan.</p>
+    </div>
+  );
+}
+
+const canWebGL = () => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch { return false; } };
+class Guard extends Component {
+  constructor(p) { super(p); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+}
+export default function Flat3D({ onClose, title = 'Sample flat in 3D' }) {
+  const [ok, setOk] = useState(canWebGL);
+  const plan = <PlanView onClose={onClose} title={title} />;
+  if (!ok) return plan;
+  return <Guard fallback={plan}><Flat3DScene onClose={onClose} title={title} onFail={() => setOk(false)} /></Guard>;
 }

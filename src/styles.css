@@ -314,3 +314,13 @@ video.preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:no
 .f3d-rooms button.on{background:var(--gold);border-color:var(--gold);color:#16120a;font-weight:700}.f3d-rooms button:disabled{opacity:.7}
 .f3d-fine{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#a1a4ad;margin:0}
 @media(max-width:600px){.floor-view{flex-direction:column;gap:12px;padding:14px}.fv-tower{display:none}.fv-plan{width:92%}.f3d-top{padding:14px 14px 30px}.f3d-top h3{font-size:24px}.f3d-text{font-size:12px}.f3d-rooms{justify-content:flex-start}}
+
+.f3d-plan{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#151a24,#06070a 75%)}
+.plan-svg{width:min(760px,92vw);max-height:56vh;margin-top:70px}
+.plan-room rect{fill:rgb(255 255 255/.04);stroke:rgb(231 207 152/.55);stroke-width:.6;cursor:pointer;transition:fill .2s}
+.plan-room text{fill:#d8d2c6;font:500 4.2px var(--sans);text-anchor:middle;pointer-events:none}
+.plan-room:hover rect,.plan-room:focus rect{fill:rgb(201 164 92/.25);outline:none}
+.plan-room.on rect{fill:rgb(201 164 92/.85);stroke:#e9d29e}.plan-room.on text{fill:#16120a;font-weight:700}
+.plan-n{fill:#a1a4ad;font:500 4px var(--sans);text-anchor:middle}
+.f3d-note{max-width:560px;text-align:center;font-size:13px;color:#a1a4ad;margin:14px 20px 90px}
+@media(max-width:600px){.plan-svg{margin-top:120px}.plan-room text{font-size:5px}}
