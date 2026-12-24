@@ -285,3 +285,4 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 80% 50%
 .fp-note{font-size:12px;color:#a1a4ad;margin:6px 0 0}
 @media(max-width:600px){.floor-pick{grid-template-columns:repeat(2,1fr);max-height:70%}.tour-start{justify-content:flex-start;padding-top:24px}.tour-media{aspect-ratio:auto;min-height:440px}}
 .t3-tower.spin{transform:rotateX(-14deg) rotateY(-28deg);animation:tspin 36s linear infinite}@keyframes tspin{to{transform:rotateX(-14deg) rotateY(332deg)}}@media(prefers-reduced-motion:reduce){.t3-tower.spin{animation:none}}
+@media(min-width:901px){.tour-media{height:min(78vh,720px)}.tour-media video{height:100%}}
