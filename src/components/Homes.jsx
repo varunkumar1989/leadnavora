@@ -1,0 +1,73 @@
+import { useEffect, useRef, useState } from 'react';
+import { HOMES } from '../data.js';
+
+function Preview({ src, lite }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current; if (!v || lite || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.3 });
+    io.observe(v); return () => io.disconnect();
+  }, [lite]);
+  if (lite) return <div className="preview-still" />;
+  return <video ref={ref} className="preview" src={src} muted loop playsInline preload="metadata" />;
+}
+
+function StepInside({ home, onClose }) {
+  const vid = useRef(null);
+  const [playing, setPlaying] = useState(true);
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', k); document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
+  }, [onClose]);
+  const toggle = () => { const v = vid.current; if (!v) return; if (v.paused) { v.play(); setPlaying(true); } else { v.pause(); setPlaying(false); } };
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-label={`Step inside: ${home.title}`} onClick={onClose}>
+      <div className="modal-body inside" onClick={(e) => e.stopPropagation()}>
+        <div className="inside-media">
+          <video ref={vid} src={home.video} autoPlay muted loop playsInline />
+          <button className="ctl over" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
+          <span className="rep">Representative walk-through · not this project</span>
+        </div>
+        <aside className="inside-panel">
+          <button className="close" onClick={onClose} aria-label="Close">×</button>
+          <p className="kicker">Step inside · {home.label}</p>
+          <h3>{home.title}</h3>
+          <p className="meta">{home.size} · sample price {home.price}</p>
+          <ul className="ticks">{home.features.map((f) => <li key={f}>{f}</li>)}</ul>
+          <h4>Sample furnishing ideas</h4>
+          <dl className="furnish">{home.furnishing.map(([r, d]) => (<div key={r}><dt>{r}</dt><dd>{d}</dd></div>))}</dl>
+          <p className="fine">Furnishing is a sample idea, not included in any price.</p>
+          <a className="btn gold full" href="#enquire" onClick={onClose}>Book a private visit</a>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+export default function Homes({ lite }) {
+  const [open, setOpen] = useState(null);
+  return (
+    <section className="section homes" id="homes">
+      <div className="wrap">
+        <p className="kicker reveal">Choose your home</p>
+        <h2 className="title reveal">Villa, flat or apartment.<br /><em>Step inside.</em></h2>
+        <div className="home-grid">
+          {HOMES.map((h) => (
+            <button key={h.id} className="home-card reveal" onClick={() => setOpen(h)} aria-label={`Step inside the ${h.title}`}>
+              <Preview src={h.video} lite={lite} />
+              <span className="home-shade" />
+              <span className="home-text">
+                <span className="kicker">{h.tag}</span>
+                <span className="home-name">{h.label}</span>
+                <span className="home-meta">{h.size} · {h.price} <small>(sample)</small></span>
+                <span className="home-go">Step inside →</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {open && <StepInside home={open} onClose={() => setOpen(null)} />}
+    </section>
+  );
+}

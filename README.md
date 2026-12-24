@@ -1,0 +1,17 @@
+# LeadNavora AI · luxury demo site
+
+A demo luxury housing site (made-up project "Neelgiri Greens") that shows LeadNavora AI, a real estate lead automation.
+Sections: opening film (land to luxury home), villa / flat / apartment walk-throughs, the broker's story (animated film + live-footage player),
+how it works, showroom, plans with EMI calculator, location, enquiry form (posts to the n8n webhook), FAQ, why I built this.
+
+## Run on your laptop (PowerShell)
+    cd $HOME\Projects\leadnavora
+    npm install
+    npm run dev        # opens http://localhost:5173
+
+## Put it online with Vercel
+1. Create an empty GitHub repo named leadnavora (private or public).
+2. Push this folder to it, or let Claude push it once the repo is shared with the Claude GitHub app.
+3. In Vercel: Add New > Project > import the repo > Framework: Vite > Deploy.
+
+Media: free Pexels / Unsplash stock, hotlinked and credited in the footer. Voices: Kokoro open model. Music: original.
