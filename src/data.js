@@ -126,8 +126,8 @@ export const HOME_ROOMS = {
 };
 // The 3D tower tour: building, lift lobby, floor corridor, then the flat room by room.
 export const TOUR = [
-  { name: 'Lift lobby', text: 'Marble lobby with two high-speed lifts and a concierge desk.', clip: R.liftLobby },
-  { name: 'Your floor', text: 'A quiet corridor with only four homes on each floor.', clip: R.corridor },
+  { name: 'Lift lobby', text: 'Step out of the lift into a marble lobby shared by only four homes.', clip: R.liftLobby },
+  { name: 'Corridor', text: 'A short, quiet corridor to your front door.', clip: R.corridor },
   { name: 'Entrance foyer', text: 'Step through a wide double door into the foyer.', clip: R.hall },
   { name: 'Living room', text: 'Full-height windows, light on two sides and city views.', clip: R.livingSky },
   { name: 'Dining and family', text: 'Open dining that flows into the family lounge.', clip: R.livingOpen },

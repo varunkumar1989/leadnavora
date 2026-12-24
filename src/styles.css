@@ -287,3 +287,30 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 80% 50%
 .t3-tower.spin{transform:rotateX(-14deg) rotateY(-28deg);animation:tspin 36s linear infinite}@keyframes tspin{to{transform:rotateX(-14deg) rotateY(332deg)}}@media(prefers-reduced-motion:reduce){.t3-tower.spin{animation:none}}
 @media(min-width:901px){.tour-media{height:min(78vh,720px)}.tour-media video{height:100%}}
 @media(max-width:600px){.tour-media{min-height:0;height:46vh;aspect-ratio:auto}.tour-media video{height:100%;max-height:none}.tour-start{padding-top:16px;gap:6px}.tour-start h3{font-size:26px;margin:0 0 4px}.floor-pick{max-height:calc(46vh - 110px)}.modal-body.tour aside{padding:20px 20px 24px}.crumbs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px 0 12px}.crumbs li{flex:none}.tour-nav{margin:14px 0 8px}}
+
+/* floor view */
+.floor-view{flex-direction:row;gap:34px;padding:24px}
+.fv-tower{display:grid;gap:3px;width:70px;padding:7px;border:1px solid rgb(231 207 152/.4);background:linear-gradient(#2b3a44,#1a2329)}
+.fv-tower span{height:10px;background:repeating-linear-gradient(90deg,rgb(231 207 152/.45) 0 9px,rgb(120 160 180/.3) 9px 12px)}.fv-tower span.on{background:var(--gold);box-shadow:0 0 16px #e9d29e;animation:pulse 2s infinite}
+.fv-plan{width:min(380px,60%);text-align:left}.fv-plan svg{width:100%;height:auto;margin-top:10px}
+.fv-out{fill:none;stroke:rgb(231 207 152/.5);stroke-width:1}.fv-core{fill:rgb(255 255 255/.06);stroke:rgb(231 207 152/.3)}
+.fv-flat{fill:rgb(255 255 255/.04);stroke:rgb(231 207 152/.3)}.fv-me{fill:rgb(201 164 92/.85);stroke:#e9d29e;stroke-width:1.5}
+.fv-t{fill:#a1a4ad;font:500 7px var(--sans);text-anchor:middle}.fv-t.me{fill:#16120a;font-weight:700}
+.fv-cap{font-size:13px;color:#d8d2c6;margin:10px 0 0}
+.tour-count{position:absolute;left:14px;bottom:14px;background:#000a;color:#e9d29e;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:14px}
+video.preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.three-btn{margin-top:6px;background:transparent;border:1px solid var(--gold);color:var(--gold-text);display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.three-btn:hover{background:rgb(201 164 92/.12)}.three-btn.full{width:100%;margin:0 0 10px}
+/* 3D viewer */
+.f3d{position:fixed;inset:0;z-index:300;background:#07080b;color:#f4efe6}
+.f3d-loading{display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#e9d29e}
+.f3d-stage{position:absolute;inset:0;cursor:grab;touch-action:none}.f3d-stage:active{cursor:grabbing}.f3d-stage canvas{display:block}
+.f3d-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:16px;padding:22px 26px 40px;background:linear-gradient(#000c,transparent);pointer-events:none}
+.f3d-top>*{pointer-events:auto}.f3d-top h3{font:400 34px/1.1 var(--serif);margin:4px 0}.f3d-text{margin:0;color:#d8d2c6;font-size:14px;max-width:460px}
+.f3d-top .close{position:static;font-size:30px;color:#f4efe6;background:#0008;border:1px solid #ffffff33;width:44px;height:44px;border-radius:50%}
+.f3d-hint{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);background:#000a;border:1px solid rgb(201 164 92/.6);padding:10px 16px;border-radius:22px;font-size:13px;color:#e9d29e;pointer-events:none;animation:pulse 2.4s infinite}
+.f3d-rooms{position:absolute;left:0;right:0;bottom:34px;display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.f3d-rooms button{flex:none;background:#000b;border:1px solid #ffffff3a;color:#f4efe6;padding:9px 15px;border-radius:22px;font-size:13px}
+.f3d-rooms button.on{background:var(--gold);border-color:var(--gold);color:#16120a;font-weight:700}.f3d-rooms button:disabled{opacity:.7}
+.f3d-fine{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#a1a4ad;margin:0}
+@media(max-width:600px){.floor-view{flex-direction:column;gap:12px;padding:14px}.fv-tower{display:none}.fv-plan{width:92%}.f3d-top{padding:14px 14px 30px}.f3d-top h3{font-size:24px}.f3d-text{font-size:12px}.f3d-rooms{justify-content:flex-start}}

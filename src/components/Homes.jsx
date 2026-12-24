@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+const Flat3D = lazy(() => import('./Flat3D.jsx'));
 import { HOMES, HOME_ROOMS } from '../data.js';
 import { small, fallback } from '../useMotion.js';
 
@@ -18,18 +19,20 @@ function StepInside({ home, onClose }) {
   const [playing, setPlaying] = useState(true);
   const stops = [['Outside', home.video], ...(HOME_ROOMS[home.id] || [])];
   const [at, setAt] = useState(0);
+  const [three, setThree] = useState(false);
+  const sx = useRef(null);
   const src = stops[at][1];
   const go = (n) => { setAt((n + stops.length) % stops.length); setPlaying(true); };
   useEffect(() => {
-    const k = (e) => e.key === 'Escape' && onClose();
+    const k = (e) => { if (three) return; if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); };
     document.addEventListener('keydown', k); document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
-  }, [onClose]);
+  }, [onClose, three, at]);
   const toggle = () => { const v = vid.current; if (!v) return; if (v.paused) { v.play(); setPlaying(true); } else { v.pause(); setPlaying(false); } };
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-label={`Step inside: ${home.title}`} onClick={onClose}>
       <div className="modal-body inside" onClick={(e) => e.stopPropagation()}>
-        <div className="inside-media">
+        <div className="inside-media" onTouchStart={(e) => { sx.current = e.touches[0].clientX; }} onTouchEnd={(e) => { if (sx.current == null) return; const dx = e.changedTouches[0].clientX - sx.current; sx.current = null; if (dx < -50) go(at + 1); if (dx > 50) go(at - 1); }}>
           <video key={src} ref={vid} src={small(src)} onError={fallback(src)} autoPlay muted loop playsInline />
           <button className="ctl over" onClick={toggle}>{playing ? 'Pause' : 'Play'}</button>
           <div className="room-nav">
@@ -37,6 +40,7 @@ function StepInside({ home, onClose }) {
             <div className="rn-tabs" role="tablist" aria-label="Rooms">{stops.map(([n], i) => (<button key={n} role="tab" aria-selected={i === at} className={i === at ? 'on' : ''} onClick={() => go(i)}>{n}</button>))}</div>
             <button className="rn-arrow" onClick={() => go(at + 1)} aria-label="Next room">›</button>
           </div>
+          <video key={'pre' + stops[(at + 1) % stops.length][1]} className="preload" src={small(stops[(at + 1) % stops.length][1])} preload="auto" muted playsInline aria-hidden="true" />
           <span className="rep">{stops[at][0]} · representative footage, not this project</span>
         </div>
         <aside className="inside-panel">
@@ -48,9 +52,11 @@ function StepInside({ home, onClose }) {
           <h4>Sample furnishing ideas</h4>
           <dl className="furnish">{home.furnishing.map(([r, d]) => (<div key={r}><dt>{r}</dt><dd>{d}</dd></div>))}</dl>
           <p className="fine">Furnishing is a sample idea, not included in any price.</p>
+          <button className="btn three-btn full" onClick={() => setThree(true)}><span aria-hidden="true">◈</span> Walk through in 3D</button>
           <a className="btn gold full" href="#enquire" onClick={onClose}>Book a private visit</a>
         </aside>
       </div>
+      {three && <Suspense fallback={<div className="f3d f3d-loading">Loading 3D view…</div>}><Flat3D title={`${home.label} · sample layout`} onClose={() => setThree(false)} /></Suspense>}
     </div>
   );
 }

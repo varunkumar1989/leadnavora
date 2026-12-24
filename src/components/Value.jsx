@@ -1,6 +1,7 @@
 import { useLang } from '../i18n.jsx';
 import { WHATSAPP, FOUNDER_PHOTO, LINKEDIN, SHOW_LINKEDIN } from '../config.js';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+const Flat3D = lazy(() => import('./Flat3D.jsx'));
 import { TOUR } from '../data.js';
 
 const P = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1100`;
@@ -58,21 +59,30 @@ export function Tower3D() {
 }
 
 function TowerTour({ floor: start, onClose }) {
-  const [floor, setFloor] = useState(start);
-  const [at, setAt] = useState(-1);
+  const [floor, setFloor] = useState(start || 0);
+  const [at, setAt] = useState(start ? -1 : -2);
+  const [three, setThree] = useState(false);
   const type = floor >= 16 ? 'Penthouse' : floor >= 6 ? '3 BHK' : '2 BHK';
-  const pick = (n) => { setFloor(n); setAt(0); };
+  const unit = `${floor}${floor >= 16 ? 'A' : 'B'}`;
+  const last = TOUR.length - 1;
+  const pick = (n) => { setFloor(n); setAt(-1); };
+  const touch = useRef(null);
   useEffect(() => {
-    const k = (e) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setAt((a) => Math.min(a + 1, TOUR.length - 1)); if (e.key === 'ArrowLeft') setAt((a) => Math.max(a - 1, -1)); };
+    const k = (e) => { if (three) return; if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setAt((a) => (a < -1 ? a : Math.min(a + 1, last))); if (e.key === 'ArrowLeft') setAt((a) => Math.max(a - 1, -2)); };
     document.addEventListener('keydown', k); document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', k); document.body.style.overflow = ''; };
-  }, [onClose]);
+  }, [onClose, three, last]);
   const step = at >= 0 ? TOUR[at] : null;
+  const next = at >= 0 && at < last ? TOUR[at + 1] : null;
+  const swipeStart = (e) => { touch.current = e.touches[0].clientX; };
+  const swipeEnd = (e) => { if (touch.current == null || at < -1) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (dx < -50 && at < last) setAt(at + 1); if (dx > 50) setAt(at - 1); };
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label={floor ? `Tour of floor ${floor}` : "Choose a floor"} onClick={onClose}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label={floor ? `Tour of floor ${floor}` : 'Choose a floor'} onClick={onClose}>
       <div className="modal-body tour" onClick={(e) => e.stopPropagation()}>
-        <div className="tour-media">
-          {step ? <video key={step.clip} src={step.clip} autoPlay muted loop playsInline /> : (
+        <div className="tour-media" onTouchStart={swipeStart} onTouchEnd={swipeEnd}>
+          {step && <video key={step.clip} src={step.clip} autoPlay muted loop playsInline />}
+          {next && <video key={'pre' + next.clip} className="preload" src={next.clip} preload="auto" muted playsInline aria-hidden="true" />}
+          {at === -2 && (
             <div className="tour-start">
               <p className="kicker">LeadNavora Residences · Tower A</p>
               <h3>Which floor?</h3>
@@ -82,28 +92,47 @@ function TowerTour({ floor: start, onClose }) {
                     <b>{n}</b><span>{n >= 16 ? 'Penthouse' : n >= 6 ? '3 BHK' : '2 BHK'}</span>
                   </button>); })}
               </div>
-              <p className="fp-note">Tap a floor to take the lift up.</p>
+              <p className="fp-note">Tap a floor to go straight there.</p>
+            </div>
+          )}
+          {at === -1 && (
+            <div className="tour-start floor-view">
+              <div className="fv-tower" aria-hidden="true">{Array.from({ length: 18 }).map((_, i) => <span key={i} className={18 - i === floor ? 'on' : ''} />)}</div>
+              <div className="fv-plan">
+                <p className="kicker">Tower A · floor {floor}</p>
+                <svg viewBox="0 0 200 130" role="img" aria-label={`Floor ${floor} plan, home ${unit} highlighted`}>
+                  <rect x="2" y="2" width="196" height="126" rx="4" className="fv-out" />
+                  <rect x="82" y="44" width="36" height="42" className="fv-core" /><text x="100" y="69" className="fv-t">Lifts</text>
+                  {[[8, 8, 'A'], [124, 8, 'B'], [8, 72, 'C'], [124, 72, 'D']].map(([x, y, l]) => { const me = `${floor}${l}` === unit; return (
+                    <g key={l}><rect x={x} y={y} width="68" height="50" rx="3" className={me ? 'fv-me' : 'fv-flat'} /><text x={x + 34} y={y + 29} className={me ? 'fv-t me' : 'fv-t'}>{me ? `Your home ${floor}${l}` : `${floor}${l}`}</text></g>); })}
+                </svg>
+                <p className="fv-cap">{type} · 4 homes on this floor · yours is {unit}</p>
+              </div>
             </div>
           )}
           {step && <span className="rep">{step.name} · representative footage, not this project</span>}
+          {at >= 0 && <span className="tour-count">{at + 1} / {TOUR.length}</span>}
         </div>
         <aside className="inside-panel">
-          <button className="close" onClick={onClose} aria-label="Close">×</button>
-          <p className="kicker">Tower A · {floor ? `floor ${floor} · ${type}` : 'choose a floor'}</p>
-          <ol className="crumbs">
-            <li className={at === -1 ? 'on' : 'done'}><button onClick={() => setAt(-1)}>Choose floor</button></li>
-            {floor > 0 && TOUR.map((t, i) => (<li key={t.name} className={i === at ? 'on' : i < at ? 'done' : ''}><button onClick={() => setAt(i)}>{t.name === 'Your floor' ? `Floor ${floor}` : t.name}</button></li>))}
-          </ol>
-          <h3>{step ? (step.name === 'Your floor' ? `Floor ${floor}` : step.name) : 'Choose your floor'}</h3>
-          <p className="meta">{step ? step.text : 'Pick a floor. You will see the lift lobby, your floor and then the complete flat: living, dining, kitchen, both bedrooms, bath and balcony.'}</p>
+          <button className="close" onClick={onClose} aria-label="Close" autoFocus>×</button>
+          <p className="kicker">Tower A · {floor ? `floor ${floor} · ${type} · home ${unit}` : 'choose a floor'}</p>
+          {floor > 0 && <ol className="crumbs">
+            <li className={at === -1 ? 'on' : at > -1 ? 'done' : ''}><button onClick={() => setAt(-1)}>Floor {floor}</button></li>
+            {TOUR.map((t, i) => (<li key={t.name} className={i === at ? 'on' : i < at ? 'done' : ''}><button onClick={() => setAt(i)}>{t.name}</button></li>))}
+          </ol>}
+          <h3>{step ? step.name : at === -1 ? `Floor ${floor}` : 'Choose your floor'}</h3>
+          <p className="meta">{step ? step.text : at === -1 ? `You're on floor ${floor}. Take the lift lobby next, then walk through every room of home ${unit}, or jump straight into the 3D walkthrough.` : 'Pick a floor. You will go straight to it, then the lift lobby and the complete flat.'}</p>
           <div className="tour-nav">
-            <button className="btn ghost" disabled={at < 0} onClick={() => setAt(at - 1)}>← Back</button>
-            {at < 0 && !floor ? null : at < TOUR.length - 1 ? <button className="btn gold" onClick={() => setAt(at + 1)}>{at < 0 ? `Go to floor ${floor} →` : `Next: ${TOUR[at + 1].name === 'Your floor' ? `Floor ${floor}` : TOUR[at + 1].name} →`}</button>
-              : <a className="btn gold" href="#enquire" onClick={onClose}>Book a private visit</a>}
+            {at > -2 && <button className="btn ghost" onClick={() => setAt(at - 1)}>{at === -1 ? '← Change floor' : '← Back'}</button>}
+            {at === -1 && <button className="btn gold" onClick={() => setAt(0)}>Take the lift →</button>}
+            {at >= 0 && at < last && <button className="btn gold" onClick={() => setAt(at + 1)}>Next: {TOUR[at + 1].name} →</button>}
+            {at === last && <a className="btn gold" href="#enquire" onClick={onClose}>Book a private visit</a>}
           </div>
+          {floor > 0 && <button className="btn three-btn" onClick={() => setThree(true)}><span aria-hidden="true">◈</span> Enter in 3D</button>}
           <p className="fine">Sample tour with representative stock footage. Not this project.</p>
         </aside>
       </div>
+      {three && <Suspense fallback={<div className="f3d f3d-loading">Loading 3D view…</div>}><Flat3D title={`Home ${unit} · ${type}`} onClose={() => setThree(false)} /></Suspense>}
     </div>
   );
 }
