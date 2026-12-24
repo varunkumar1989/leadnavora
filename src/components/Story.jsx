@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { STORY } from '../data.js';
+import { STORY, BUYER } from '../data.js';
 
 const fmt = (n) => n.toLocaleString('en-IN');
 
-const FILMS = [
-  { id: 'broker', kicker: 'Story 1 · the broker', title: "A broker's story", src: '/film.mp4', poster: '/film-poster.jpg', caption: "Rohan's story · 79 seconds · voice and music. Drawn animation, fictional characters, sample figures." },
-  { id: 'buyer', kicker: 'Story 2 · the buyer', title: "A buyer's story", src: '/buyer-film.mp4', poster: '/buyer-film-poster.jpg', caption: "Priya's story · 84 seconds · voice and music. She gets a WhatsApp follow-up with the right homes and the broker's number. Fictional characters, sample homes and prices." },
+const TABS = [
+  { id: 'broker', kicker: 'Story 1 · the broker', title: "A broker's story", list: STORY, fine: 'Rohan and his team are fictional. Real stock footage and photos of models, not real brokers. Figures are samples. Voices: Kokoro open model. Music: original.' },
+  { id: 'buyer', kicker: 'Story 2 · the buyer', title: "A buyer's story", list: BUYER, fine: 'Priya and Rohan are fictional. Real stock footage and photos of models. Homes and prices are samples. Voices: Kokoro open model. Music: original.' },
 ];
 
 function Overlay({ kind, t }) {
@@ -102,6 +102,76 @@ function Overlay({ kind, t }) {
           <div className="ov-tag">Fictional character in a demo story</div>
         </div>
       );
+    case 'priya':
+      return (
+        <div className="ov ov-card">
+          <div className="ov-tag">Priya · fictional buyer</div>
+          <h4>What she wants</h4>
+          <div className="big-row"><span>Home</span><b>3 BHK</b></div>
+          <div className="big-row"><span>Budget</span><b>under 1.3 cr</b></div>
+          <div className="big-row"><span>Area</span><b>near her office, Gurugram</b></div>
+        </div>
+      );
+    case 'calls':
+      return (
+        <div className="ov ov-stack">
+          <div className="counter">Enquiry forms filled <b>5</b></div>
+          {['11:40 PM · 2 BHK, 40 km away', '7:05 AM · plot in another city', '10:15 PM · 2 BHK, over budget', '6:50 AM · commercial shop'].map((r, n) => (<div className="missed" key={r} style={{ '--d': `${0.5 + n * 0.55}s` }}>Call · {r} (sample)</div>))}
+        </div>
+      );
+    case 'complain':
+      return (<div className="ov ov-talk"><div className="bubble left" style={{ '--d': '0.3s' }}><b>Priya</b>I asked for a 3 BHK under 1.3 crore. Why do I keep getting 2 BHK offers far away?</div></div>);
+    case 'waiting':
+      return (
+        <div className="ov ov-card">
+          <h4>Her enquiries <small>(sample)</small></h4>
+          <div className="big-row"><span>Sent</span><b>21 days ago</b></div>
+          <div className="big-row"><span>Right homes shown</span><b className="red">0</b></div>
+          <div className="big-row"><span>Call backs</span><b className="red">0</b></div>
+        </div>
+      );
+    case 'form':
+      return (
+        <div className="ov ov-phone">
+          <div className="msg out" style={{ '--d': '0.3s' }}>Budget: 1.3 crore</div>
+          <div className="msg out" style={{ '--d': '1.1s' }}>Area: near Golf Course Extension Road</div>
+          <div className="msg out" style={{ '--d': '1.9s' }}>Timeline: 1-3 months</div>
+          <div className="chips"><span className="chip hot" style={{ '--d': '3s' }}>Hot</span></div>
+          <small>Demo form, not sent</small>
+        </div>
+      );
+    case 'wa':
+      return (
+        <div className="ov ov-phone">
+          <div className="timer">0:48</div>
+          <div className="msg in" style={{ '--d': '0.3s' }}>Hi Priya! Two 3 BHK homes match your budget and area:</div>
+          <div className="msg in" style={{ '--d': '1.3s' }}>1. 3 BHK · 1,650 sq ft · 1.15 cr (sample)</div>
+          <div className="msg in" style={{ '--d': '2.1s' }}>2. 3 BHK + study · 1,900 sq ft · 1.28 cr (sample)</div>
+          <small>Demo chat, not sent</small>
+        </div>
+      );
+    case 'brokercard':
+      return (
+        <div className="ov ov-phone">
+          <div className="msg in" style={{ '--d': '0.3s' }}>Your broker: Rohan (fictional)</div>
+          <div className="msg in" style={{ '--d': '1.1s' }}>Call: +91 90000 00000 (sample)</div>
+          <div className="chips"><span className="chip warm" style={{ '--d': '2s' }}>Book a site visit</span></div>
+          <small>Demo chat, not sent</small>
+        </div>
+      );
+    case 'call':
+      return (
+        <div className="ov ov-talk">
+          <div className="bubble left" style={{ '--d': '0.3s' }}><b>Rohan</b>I've shortlisted two 3 BHK homes under 1.3 crore. Shall we visit on Saturday?</div>
+          <div className="bubble right" style={{ '--d': '4.5s' }}><b>Priya</b>Yes, Saturday at eleven works for me.</div>
+        </div>
+      );
+    case 'reminder':
+      return (<div className="ov ov-card"><h4>Reminder</h4><div className="visit fade" style={{ '--d': '0.4s' }}>Site visit tomorrow · Sat 11 AM · 2 homes</div><p className="note">Sent the evening before (sample)</p></div>);
+    case 'happy':
+      return (<div className="ov ov-talk"><div className="bubble left big" style={{ '--d': '0.3s' }}><b>Priya</b>One message, the right home, and a broker who actually called back.</div><div className="ov-tag">Fictional character in a demo story</div></div>);
+    case 'end2':
+      return (<div className="ov ov-end"><p>The right home.</p><p>The right broker. On time.</p><a className="btn gold" href="#enquire">Try the enquiry</a></div>);
     case 'end':
       return (<div className="ov ov-end"><p>Every enquiry answered.</p><p>Every old lead followed up.</p><a className="btn gold" href="#enquire">Try the enquiry</a></div>);
     default:
@@ -110,6 +180,8 @@ function Overlay({ kind, t }) {
 }
 
 export default function Story({ lite }) {
+  const [film, setFilm] = useState(0);
+  const LIST = TABS[film].list;
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [sound, setSound] = useState(true);
@@ -117,7 +189,7 @@ export default function Story({ lite }) {
   const voice = useRef(null);
   const music = useRef(null);
   const timer = useRef(null);
-  const s = STORY[i];
+  const s = LIST[i] || LIST[0];
 
   useEffect(() => {
     music.current = new Audio('/audio/music.mp3');
@@ -137,7 +209,7 @@ export default function Story({ lite }) {
     if (!playing) return;
     const next = () => {
       timer.current = setTimeout(() => {
-        if (i < STORY.length - 1) setI(i + 1);
+        if (i < LIST.length - 1) setI(i + 1);
         else { setPlaying(false); setDone(true); fade(); }
       }, 700);
     };
@@ -148,7 +220,7 @@ export default function Story({ lite }) {
     a.onended = () => { if (music.current) music.current.volume = 0.3; next(); };
     a.play().catch(() => { timer.current = setTimeout(next, 4500); });
     return () => { a.pause(); };
-  }, [i, playing]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [i, playing, film]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function fade() {
     const m = music.current; if (!m) return;
@@ -165,7 +237,7 @@ export default function Story({ lite }) {
   function jump(n) { setI(n); setDone(false); }
   function replay() { setI(0); setDone(false); if (music.current) music.current.currentTime = 0; play(); }
 
-  const [film, setFilm] = useState(0);
+  function pick(n) { setPlaying(false); voice.current?.pause(); music.current?.pause(); if (music.current) music.current.currentTime = 0; setDone(false); setI(0); setFilm(n); }
   return (
     <section className="section story" id="story">
       <div className="wrap">
@@ -173,24 +245,21 @@ export default function Story({ lite }) {
         <h2 className="title reveal">One lead, <em>two happy people</em></h2>
         <p className="sub reveal">The broker who stops losing money on missed leads, and the buyer who finally gets the right home, on time. Watch both with sound.</p>
         <div className="film-tabs reveal" role="tablist" aria-label="Choose a story">
-          {FILMS.map((f, n) => (
-            <button key={f.id} role="tab" aria-selected={film === n} className={`ftab ${film === n ? 'on' : ''}`} onClick={() => setFilm(n)}>
+          {TABS.map((f, n) => (
+            <button key={f.id} role="tab" aria-selected={film === n} className={`ftab ${film === n ? 'on' : ''}`} onClick={() => pick(n)}>
               <span className="ftab-k">{f.kicker}</span>{f.title}
             </button>
           ))}
         </div>
-        <figure className="film reveal">
-          <video key={FILMS[film].src} src={FILMS[film].src} poster={FILMS[film].poster} controls playsInline preload="metadata" />
-          <figcaption>{FILMS[film].caption}</figcaption>
-        </figure>
-        <p className="kicker alt">Or play the broker's story with live footage</p>
         <div className={`player ${s.act}`}>
           <div className="screen">
-            {s.clip && !lite ? (
-              <video key={s.clip + i} className={`clip ${s.blur ? 'blur' : ''}`} src={s.clip} autoPlay muted loop playsInline preload="auto" />
+            {s.photo ? (
+              <img key={s.photo + i} className="clip photo" src={s.photo} alt="" />
+            ) : s.clip && !lite ? (
+              <video key={s.clip + i + film} className={`clip ${s.blur ? 'blur' : ''}`} src={s.clip} autoPlay muted loop playsInline preload="auto" />
             ) : (<div className="clip-fallback" />)}
             <div className="screen-shade" />
-            <div className="act-tag">{s.act === 'before' ? 'Before' : 'After'} · {String(i + 1).padStart(2, '0')} / {STORY.length}</div>
+            <div className="act-tag">{s.act === 'before' ? 'Before' : 'After'} · {String(i + 1).padStart(2, '0')} / {LIST.length}</div>
             <h3 className="scene-title" key={'t' + i}>{s.title}</h3>
             <div key={'o' + i} className="ov-wrap"><Overlay kind={s.overlay} /></div>
             <div className="captions" aria-live="polite">
@@ -205,12 +274,12 @@ export default function Story({ lite }) {
           <div className="controls">
             <button className="ctl" onClick={playing ? pause : play}>{playing ? 'Pause' : 'Play'}</button>
             <div className="segments">
-              {STORY.map((x, n) => (<button key={n} className={`seg ${n < i ? 'past' : ''} ${n === i ? 'now' : ''} ${x.act}`} onClick={() => jump(n)} aria-label={`Jump to scene ${n + 1}: ${x.title}`} />))}
+              {LIST.map((x, n) => (<button key={n} className={`seg ${n < i ? 'past' : ''} ${n === i ? 'now' : ''} ${x.act}`} onClick={() => jump(n)} aria-label={`Jump to scene ${n + 1}: ${x.title}`} />))}
             </div>
             <button className="ctl" onClick={replay}>Replay</button>
             <button className="ctl" onClick={() => setSound((v) => !v)} aria-pressed={!sound}>{sound ? 'Sound on' : 'Sound off'}</button>
           </div>
-          <p className="fine">Rohan and his team are fictional. Figures are samples. Voices: Kokoro open model. Music: original.</p>
+          <p className="fine">{TABS[film].fine}</p>
         </div>
       </div>
     </section>
