@@ -17,7 +17,11 @@ export default function Enquire() {
     const go = () => { setIntent(INTENTS[3]); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); };
     window.addEventListener('ln-demo', go); return () => window.removeEventListener('ln-demo', go);
   }, []);
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+  const set = (k) => (e) => {
+    setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+    if (errors[k]) setErrors((x) => { const n = { ...x }; delete n[k]; return n; }); // the message goes away once the field is fixed
+    if (state !== 'idle' && state !== 'sending') setState('idle');
+  };
 
   async function submit(e) {
     e.preventDefault();
