@@ -3,7 +3,7 @@
 export const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL || 'https://airtribe.app.n8n.cloud/webhook/broker-lead-test';
 export const BRAND = 'LeadNavora AI';
 export const SOURCE = 'LeadNavora AI demo site';
-export const PROPERTY = 'LeadNavora Residences (demo)';
+export const PROPERTY = 'LeadNavora AI Residences (demo)';
 export const LINKEDIN = 'https://www.linkedin.com/in/varun-pm01';
 // LinkedIn links are hidden for now. Set to true to show them again (founder and "Why I built this" sections).
 export const SHOW_LINKEDIN = false;

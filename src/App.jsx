@@ -66,7 +66,7 @@ export default function App() {
           <div className="logo">LeadNavora <em>AI</em></div>
           <p className="footer-sample">Sample listing to demo LeadNavora AI.</p>
           {WHATSAPP && <p className="footer-wa"><WhatsAppLink className="sm" label={lang === 'en' ? 'WhatsApp +91 92113 15006' : 'WhatsApp +91 92113 15006'} /></p>}
-          <p>LeadNavora Residences is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan, Priya and the consultant team are fictional characters.</p>
+          <p>LeadNavora AI Residences is a made-up project for a product demo. No real builder, brand, RERA registration or listing is involved, and all prices, figures and dates are samples. Rohan, Priya and the consultant team are fictional characters.</p>
         </div>
       </footer>
     </>

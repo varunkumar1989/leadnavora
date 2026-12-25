@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { LOCATIONS, TIMELINES, validate, buildPayload } from '../lead.js';
 import * as cfg from '../config.js';
 
-const INTENTS = ['Book a private visit', 'Request a callback', 'Get the price sheet', 'Book a LeadNavora demo'];
+const INTENTS = ['Book a private visit', 'Request a callback', 'Get the price sheet', 'Book a LeadNavora AI demo'];
 const empty = { name: '', phone: '', budgetLakh: '', location: '', timeline: '', consent: false, website: '' };
 
 export default function Enquire() {
@@ -57,13 +57,12 @@ export default function Enquire() {
           <label>{t.fLoc}<select value={f.location} onChange={set('location')}><option value="">Choose a location</option>{LOCATIONS.map((l) => <option key={l}>{l}</option>)}</select>{err('location')}</label>
           <label>{t.fTime}<select value={f.timeline} onChange={set('timeline')}><option value="">Choose your timeline</option>{TIMELINES.map((t) => <option key={t}>{t}</option>)}</select>{err('timeline')}</label>
           <input className="hp" tabIndex={-1} autoComplete="off" name="website" value={f.website} onChange={set('website')} aria-hidden="true" />
-          <label className="check"><input type="checkbox" checked={f.consent} onChange={set('consent')} /><span>I agree to be contacted by phone or WhatsApp about this demo project. My details are used only for this test, are not shared or sold, and are deleted within 90 days. I can reply STOP at any time to stop messages.</span></label>
+          <label className="check"><input type="checkbox" checked={f.consent} onChange={set('consent')} /><span>I agree to be contacted by phone or WhatsApp about my enquiry. Reply STOP anytime.</span></label>
           {err('consent')}
-          <p className="fine">Demo enquiry form. Use your own details only. Nothing is for sale.</p>
           <button className="btn gold full" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : intent}</button>
           <p className="status" role="status">
             {state === 'done' && 'Thank you. Your enquiry reached the LeadNavora AI demo workflow and was scored in seconds.'}
-            {state === 'error' && 'Sorry, this did not go through. Please try again in a minute.'}
+            {state === 'error' && <>Sorry, this did not go through. Please try again, or <a href={`https://wa.me/${cfg.WHATSAPP}?text=${encodeURIComponent('Hi, I tried the LeadNavora AI enquiry form.')}`} target="_blank" rel="noreferrer">message us on WhatsApp</a>.</>}
           </p>
         </form>
       </div>

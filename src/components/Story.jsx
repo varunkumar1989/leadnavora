@@ -99,7 +99,7 @@ function Overlay({ kind, t }) {
     case 'thanks':
       return (
         <div className="ov ov-talk">
-          <div className="bubble left big" style={{ '--d': '0.3s' }}><b>Rohan</b>Thank you, LeadNavora! My team finally calls the right buyers first.</div>
+          <div className="bubble left big" style={{ '--d': '0.3s' }}><b>Rohan</b>Thank you, LeadNavora AI! My team finally calls the right buyers first.</div>
           <div className="ov-tag">Fictional character in a demo story</div>
         </div>
       );

@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react';
 export const T = {
   en: {
     heroK: 'Demo project · New Gurugram', heroA: 'Luxury homes.', heroB: 'Leads that never wait.',
-    heroP: 'LeadNavora Residences is a made-up luxury project, presented by LeadNavora AI, built to show how a real estate consultant can answer every enquiry in under a minute and bring old leads back to life.',
+    heroP: 'LeadNavora AI Residences is a made-up luxury project, presented by LeadNavora AI, built to show how a real estate consultant can answer every enquiry in under a minute and bring old leads back to life.',
     heroBtn1: 'Step inside a home', heroBtn2: 'Watch the two stories',
     resK: 'A sample month with LeadNavora AI', resNote: 'Sample figures from a demo month, not results from a real customer.',
     res: [['< 60 sec', 'first reply to every new enquiry'], ['214', 'old leads loaded, scored and followed up'], ['18', 'site visits booked, up from 2']],
@@ -20,7 +20,7 @@ export const T = {
   },
   hi: {
     heroK: 'डेमो प्रोजेक्ट · न्यू गुरुग्राम', heroA: 'लग्ज़री घर।', heroB: 'लीड्स जो कभी इंतज़ार नहीं करतीं।',
-    heroP: 'LeadNavora Residences एक काल्पनिक लग्ज़री प्रोजेक्ट है, जिसे LeadNavora AI ने यह दिखाने के लिए बनाया है कि रियल एस्टेट कंसल्टेंट हर enquiry का जवाब एक मिनट के अंदर कैसे दे सकता है और पुरानी लीड्स को फिर से ज़िंदा कैसे कर सकता है।',
+    heroP: 'LeadNavora AI Residences एक काल्पनिक लग्ज़री प्रोजेक्ट है, जिसे LeadNavora AI ने यह दिखाने के लिए बनाया है कि रियल एस्टेट कंसल्टेंट हर enquiry का जवाब एक मिनट के अंदर कैसे दे सकता है और पुरानी लीड्स को फिर से ज़िंदा कैसे कर सकता है।',
     heroBtn1: 'घर के अंदर देखें', heroBtn2: 'दोनों कहानियाँ देखें',
     resK: 'LeadNavora AI के साथ एक सैंपल महीना', resNote: 'डेमो महीने के सैंपल आँकड़े, किसी असली ग्राहक के नतीजे नहीं।',
     res: [['< 60 सेकंड', 'हर नई enquiry का पहला जवाब'], ['214', 'पुरानी लीड्स लोड, स्कोर और फ़ॉलो-अप हुईं'], ['18', 'साइट विज़िट बुक हुईं, पहले सिर्फ़ 2']],

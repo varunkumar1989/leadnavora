@@ -31,7 +31,7 @@ export function buildPayload(f, cfg) {
     location: f.location,
     timeline: f.timeline,
     consent: 'yes',
-    consentText: 'Agreed on LeadNavora AI demo site to be contacted by phone or WhatsApp about this demo project',
+    consentText: 'Agreed on LeadNavora AI site to be contacted by phone or WhatsApp about this enquiry (reply STOP anytime)',
     consentAt: new Date().toISOString(),
   };
 }
