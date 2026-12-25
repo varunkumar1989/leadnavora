@@ -190,13 +190,17 @@ export default function Story({ lite }) {
   const voice = useRef(null);
   const music = useRef(null);
   const timer = useRef(null);
+  const ramp = useRef(null);
+  // Music sits well under the voice: the file itself is quiet (so phones that ignore volume, like iPhones, stay soft), and volume changes glide instead of jumping.
+  const BED = 0.55, DUCK = 0.25;
+  const glide = (to, ms = 900, then) => { const m = music.current; if (!m) return; clearInterval(ramp.current); const from = m.volume, steps = Math.max(1, Math.round(ms / 40)); let k = 0; ramp.current = setInterval(() => { k++; m.volume = Math.min(1, Math.max(0, from + (to - from) * (k / steps))); if (k >= steps) { clearInterval(ramp.current); then?.(); } }, 40); };
   const s = LIST[i] || LIST[0];
 
   useEffect(() => {
     music.current = new Audio('/audio/music.mp3');
     music.current.loop = true;
-    music.current.volume = 0.35;
-    return () => { music.current?.pause(); voice.current?.pause(); clearTimeout(timer.current); };
+    music.current.volume = 0;
+    return () => { music.current?.pause(); voice.current?.pause(); clearTimeout(timer.current); clearInterval(ramp.current); };
   }, []);
 
   useEffect(() => {
@@ -217,24 +221,24 @@ export default function Story({ lite }) {
     const a = new Audio(s.audio);
     voice.current = a;
     a.muted = !sound;
-    if (music.current) music.current.volume = 0.12;
-    a.onended = () => { if (music.current) music.current.volume = 0.3; next(); };
+    glide(DUCK, 500);
+    a.onended = () => { glide(BED, 900); next(); };
     a.play().catch(() => { timer.current = setTimeout(next, 4500); });
     return () => { a.pause(); };
   }, [i, playing, film]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function fade() {
-    const m = music.current; if (!m) return;
-    const t = setInterval(() => { m.volume = Math.max(0, m.volume - 0.03); if (m.volume <= 0.01) { m.pause(); clearInterval(t); } }, 120);
+    glide(0, 2500, () => music.current?.pause());
   }
   function play() {
     if (done) { setI(0); setDone(false); }
     setPlaying(true);
     music.current.currentTime = done ? 0 : music.current.currentTime;
-    music.current.volume = 0.3;
+    music.current.volume = 0;
     music.current.play().catch(() => {});
+    glide(DUCK, 1500);
   }
-  function pause() { setPlaying(false); music.current?.pause(); }
+  function pause() { setPlaying(false); glide(0, 400, () => music.current?.pause()); }
   function jump(n) { setI(n); setDone(false); }
   function replay() { setI(0); setDone(false); if (music.current) music.current.currentTime = 0; play(); }
 

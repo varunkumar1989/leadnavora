@@ -1,6 +1,6 @@
 import { useLang } from '../i18n.jsx';
 import { small } from '../useMotion.js';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { INTRO, POSTER } from '../data.js';
 import { BRAND } from '../config.js';
 
@@ -24,25 +24,74 @@ function Car() {
   );
 }
 
+const PHONE = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 820px)').matches;
+// Phones get only the clips that have a light version (or are already 1080p / portrait), so the film starts fast on mobile data.
+const LIST = PHONE ? INTRO.filter((c) => small(c.src) !== c.src || /_(1920_1080|1080_1920|1440_2560)_\d+fps/.test(c.src)) : INTRO;
+
 export default function Intro({ lite }) {
   const { t } = useLang();
-  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(0); // chapter on screen
+  const [front, setFront] = useState(0); // which of the two video layers is visible
+  const [src, setSrc] = useState([small(LIST[0].src), '']);
+  const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
+  const v0 = useRef(null), v1 = useRef(null);
+  const layers = [v0, v1];
+  const pending = useRef(null);
+  const tries = useRef(0);
+
+  // Load the next chapter in the hidden layer and cross-fade only once it is really playing, so the screen never goes black.
+  const go = (n) => {
+    if (lite) { setShown(n); return; }
+    const back = 1 - front;
+    clearTimeout(pending.current?.timer);
+    const timer = setTimeout(() => { // too slow or blocked: show the chapter text over the still image and move on
+      if (pending.current?.n !== n) return;
+      pending.current = null; setShown(n);
+    }, 6000);
+    pending.current = { n, layer: back, timer };
+    setSrc((p) => { const c = [...p]; c[back] = small(LIST[n].src); return c; });
+  };
+  const onPlaying = (layer) => {
+    if (!ready && layer === 0) { setReady(true); return; }
+    const p = pending.current;
+    if (!p || p.layer !== layer) return;
+    clearTimeout(p.timer); pending.current = null; tries.current = 0;
+    setFront(layer); setShown(p.n);
+    setTimeout(() => layers[1 - layer].current?.pause(), 1500);
+  };
+  const onLoaded = (e) => { e.currentTarget.play?.().catch(() => {}); };
+  const onError = (layer) => (e) => {
+    const v = e.currentTarget; const n = pending.current?.layer === layer ? pending.current.n : shown; const full = LIST[n].src;
+    if (v.dataset.full !== '1' && v.src !== full) { v.dataset.full = '1'; v.src = full; v.play?.().catch(() => {}); return; }
+    if (pending.current?.layer === layer && tries.current < LIST.length) { tries.current++; go((n + 1) % LIST.length); }
+  };
+  // Phones in low-power mode block autoplay until the first touch; try again then.
   useEffect(() => {
-    if (paused) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % INTRO.length), INTRO[i].car ? 6000 : 4200);
+    // iPhones only autoplay when the muted attribute is really on the element (React sets just the property).
+    layers.forEach((r) => { const v = r.current; if (v) { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); } });
+    layers[0].current?.play?.().catch(() => {});
+    const kick = () => layers.forEach((r) => r.current?.paused && r.current.src && r.current.play?.().catch(() => {}));
+    window.addEventListener('touchstart', kick, { once: true, passive: true });
+    return () => window.removeEventListener('touchstart', kick);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (paused) { layers.forEach((r) => r.current?.pause()); return undefined; }
+    layers[front].current?.play?.().catch(() => {});
+    const t = setTimeout(() => go((shown + 1) % LIST.length), LIST[shown].car ? 6500 : 5200);
     return () => clearTimeout(t);
-  }, [i, paused]);
-  const c = INTRO[i];
-  const next = INTRO[(i + 1) % INTRO.length];
+  }, [shown, paused]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => clearTimeout(pending.current?.timer), []);
+
+  const c = LIST[shown];
   return (
-    <header className="intro" id="home" style={{ backgroundImage: `url(${POSTER})` }}>
-      {!lite && (
-        <>
-          <video key={i} className={`intro-video ${c.car ? 'night' : ''}`} src={small(c.src)} data-full={small(c.src) === c.src ? '1' : '0'} poster={POSTER} autoPlay muted playsInline preload="auto" onError={(e) => { const v = e.currentTarget; if (v.dataset.full !== '1') { v.dataset.full = '1'; v.src = c.src; v.play().catch(() => {}); } else setI((n) => (n + 1) % INTRO.length); }} />
-          <link rel="preload" as="video" href={small(next.src)} />
-        </>
-      )}
+    <header className="intro" id="home">
+      <div className="intro-still" style={{ backgroundImage: `url(${POSTER})` }} />
+      {!lite && [0, 1].map((L) => (
+        <video key={L} ref={layers[L]} className={`intro-video ${front === L && (ready || L === 1) ? 'on' : ''} ${LIST[shown].car && front === L ? 'night' : ''}`}
+          src={src[L] || undefined} muted playsInline autoPlay preload={L === front ? 'auto' : 'metadata'} disablePictureInPicture
+          onLoadedData={onLoaded} onPlaying={() => onPlaying(L)} onError={onError(L)} aria-hidden="true" />
+      ))}
       <div className="intro-shade" />
       {c.car && !lite && <Car />}
       <div className="intro-inner wrap">
@@ -55,12 +104,12 @@ export default function Intro({ lite }) {
         </div>
       </div>
       <div className="chapter wrap" aria-live="polite">
-        <span className="chapter-k">{c.kicker}</span>
-        <span key={'l' + i} className="chapter-line">{c.line}</span>
+        <span className="chapter-k">Chapter {String(shown + 1).padStart(2, '0')}</span>
+        <span key={'l' + shown} className="chapter-line">{c.line}</span>
       </div>
       <div className="intro-dots wrap">
-        {INTRO.map((x, n) => (
-          <button key={n} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={`Show chapter ${n + 1}: ${x.line}`} />
+        {LIST.map((x, n) => (
+          <button key={n} className={n === shown ? 'on' : ''} onClick={() => go(n)} aria-label={`Show chapter ${n + 1}: ${x.line}`} />
         ))}
         <button className="pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play opening film' : 'Pause opening film'}>{paused ? 'Play' : 'Pause'}</button>
         <span className="rep">Representative footage · not this project</span>
