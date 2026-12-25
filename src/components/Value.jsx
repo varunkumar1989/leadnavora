@@ -157,7 +157,7 @@ export function Journey() {
   return (
     <section className="section journey" id="journey">
       <div className="wrap">
-        <p className="kicker reveal">A broker's month, in three frames</p>
+        <p className="kicker reveal">A real estate consultant's month, in three frames</p>
         <h2 className="title reveal">From stressed <em>to sorted.</em></h2>
         <div className="jr-grid">
           {JOURNEY.map((j, n) => (
@@ -167,7 +167,7 @@ export function Journey() {
                 <span className={`jr-tag t${n}`}>{j.tag}</span>
                 <h3>{j.title}</h3>
                 <p>{j.text}</p>
-                <small>Models, not real brokers</small>
+                <small>Models, not real consultants</small>
               </figcaption>
             </figure>
           ))}
@@ -183,7 +183,7 @@ export function Proof() {
   return (
     <section className="section proof" id="brokers">
       <div className="wrap">
-        <p className="kicker reveal">For brokers and builders</p>
+        <p className="kicker reveal">For real estate consultants and builders</p>
         <h2 className="title reveal">Stop losing leads you already paid for.</h2>
         <div className="stats">
           {stats.map(([n, l]) => (<div key={l} className="stat reveal tilt"><b>{n}</b><span>{l}</span></div>))}
@@ -249,7 +249,7 @@ export function ChatDemo() {
     const k = Q[step].k; const next = { ...ans, [k]: val }; setAns(next);
     const m = [...msgs, { me: true, t: label }];
     if (step + 1 < Q.length) m.push({ me: false, t: Q[step + 1].q });
-    else m.push({ me: false, t: `Thank you! Our broker will call you shortly with homes that match ${next.area} and your budget. You can also book a site visit here.` });
+    else m.push({ me: false, t: `Thank you! Our real estate consultant will call you shortly with homes that match ${next.area} and your budget. You can also book a site visit here.` });
     setMsgs(m);
   }
   function reset() { setAns({}); setMsgs([{ me: false, t: Q[0].q }]); }
@@ -292,7 +292,7 @@ export function DashboardPreview() {
   return (
     <section className="section dash" id="dashboard">
       <div className="wrap">
-        <p className="kicker reveal">The broker dashboard</p>
+        <p className="kicker reveal">The consultant dashboard</p>
         <h2 className="title reveal">Who to call first, <em>every morning.</em></h2>
         <div className="dash-ui reveal tilt">
           <div className="dash-head">

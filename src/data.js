@@ -38,10 +38,10 @@ export const HOMES = [
   },
 ];
 
-// The broker's story: fictional characters, real stock footage and photos of models.
+// The real estate consultant's story: fictional characters, real stock footage and photos of models.
 // Narration files are public/audio/story-N.mp3 (Kokoro open voices).
 export const STORY = [
-  { clip: V + '4992976/4992976-uhd_2560_1440_30fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful broker in Gurugram, with a busy office and a luxury car.']] },
+  { clip: V + '4992976/4992976-uhd_2560_1440_30fps.mp4', title: 'Meet Rohan', act: 'before', overlay: 'car', speakers: [['Narrator', 'Meet Rohan. A successful real estate consultant in Gurugram, with a busy office and a luxury car.']] },
   { clip: V + '7640684/7640684-hd_1920_1080_25fps.mp4', title: 'The bills keep climbing', act: 'before', overlay: 'spend', speakers: [['Narrator', 'But every month, the bills keep climbing. Portal fees, ads, salaries, and office rent.']] },
   { clip: V + '8052442/8052442-hd_1080_1920_30fps.mp4', title: 'Calls that go nowhere', act: 'before', overlay: 'missed', speakers: [['Narrator', 'His team makes dozens of calls a day. Many buyers never pick up, and the missed calls pile up.']] },
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Lost in the diary', act: 'before', overlay: 'diary', speakers: [['Narrator', 'The buyers who did show interest end up in a diary, or an Excel sheet nobody opens again.']] },
@@ -51,7 +51,7 @@ export const STORY = [
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', title: 'Answered in under a minute', act: 'after', blur: true, overlay: 'reply', speakers: [['Narrator', 'Every new enquiry gets a WhatsApp reply in under a minute, and each lead is scored: hot, warm, cold, or pending.']] },
   { clip: V + '4872863/4872863-hd_1920_1080_25fps.mp4', title: 'Old leads, back to life', act: 'after', blur: true, overlay: 'import', speakers: [['Narrator', 'Old leads from the diary and the sheet are loaded in, and the hot ones are called first.']] },
   { clip: V + '7414129/7414129-hd_1920_1080_24fps.mp4', title: 'Visits and deals', act: 'after', overlay: 'deals', speakers: [['Narrator', 'Site visits fill up. Deals start closing.']] },
-  { clip: V + '4992567/4992567-uhd_2560_1440_30fps.mp4', title: 'A happy broker', act: 'after', overlay: 'thanks', speakers: [['Rohan', 'Thank you, LeadNavora! My team finally calls the right buyers first, and the ad money is working again.']] },
+  { clip: V + '4992567/4992567-uhd_2560_1440_30fps.mp4', title: 'A happy consultant', act: 'after', overlay: 'thanks', speakers: [['Rohan', 'Thank you, LeadNavora! My team finally calls the right buyers first, and the ad money is working again.']] },
   { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'No lead forgotten', act: 'after', overlay: 'end', speakers: [['Narrator', "Every enquiry answered. Every old lead followed up. That's LeadNavora AI."]] },
 ].map((s, i) => ({ ...s, audio: `/audio/story-${i + 1}.mp3` }));
 
@@ -64,11 +64,11 @@ export const BUYER = [
   { clip: V + '8061375/8061375-uhd_2560_1440_25fps.mp4', title: 'Nobody calls back', act: 'before', overlay: 'waiting', speakers: [['Narrator', "Weeks pass. Her enquiry sits in someone's sheet, and nobody calls back. She almost gives up."]] },
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: 'One short form', act: 'after', overlay: 'form', speakers: [['Narrator', 'Then she enquires on a LeadNavora site. Budget, area and timeline, in one short form.']] },
   { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: 'The right homes, in a minute', act: 'after', overlay: 'wa', speakers: [['Narrator', 'Within a minute, a WhatsApp message arrives, with two homes that match her budget and area.']] },
-  { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: "The broker's details", act: 'after', overlay: 'brokercard', speakers: [['Narrator', "The message has the broker's name, his number, and a button to book a site visit."]] },
-  { clip: V + '4993132/4993132-uhd_2560_1440_30fps.mp4', title: 'A broker who calls back', act: 'after', overlay: 'call', speakers: [['Rohan', "Hi Priya, this is Rohan. I've shortlisted two 3 BHK homes under 1.3 crore. Shall we visit on Saturday?"], ['Priya', 'Yes, Saturday at eleven works for me.']] },
+  { clip: V + '6786343/6786343-uhd_2560_1440_25fps.mp4', blur: true, title: "The consultant's details", act: 'after', overlay: 'brokercard', speakers: [['Narrator', "The message has the real estate consultant's name, his number, and a button to book a site visit."]] },
+  { clip: V + '4993132/4993132-uhd_2560_1440_30fps.mp4', title: 'A consultant who calls back', act: 'after', overlay: 'call', speakers: [['Rohan', "Hi Priya, this is Rohan. I've shortlisted two 3 BHK homes under 1.3 crore. Shall we visit on Saturday?"], ['Priya', 'Yes, Saturday at eleven works for me.']] },
   { clip: V + '29466047/12684305_1920_1080_30fps.mp4', title: 'The site visit', act: 'after', overlay: 'reminder', speakers: [['Narrator', 'A reminder comes the evening before. On Saturday, she walks through both homes.']] },
-  { clip: V + '8061365/uhd_25fps.mp4', title: 'A happy buyer', act: 'after', overlay: 'happy', speakers: [['Priya', 'Thank you, LeadNavora! One message, the right home, and a broker who actually called back.']] },
-  { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'The right home, on time', act: 'after', overlay: 'end2', speakers: [['Narrator', "The right home. The right broker. At the right time. That's LeadNavora AI."]] },
+  { clip: V + '8061365/uhd_25fps.mp4', title: 'A happy buyer', act: 'after', overlay: 'happy', speakers: [['Priya', 'Thank you, LeadNavora! One message, the right home, and a real estate consultant who actually called back.']] },
+  { clip: V + '35082942/14862655_1920_1080_60fps.mp4', title: 'The right home, on time', act: 'after', overlay: 'end2', speakers: [['Narrator', "The right home. The right real estate consultant. At the right time. That's LeadNavora AI."]] },
 ].map((s, i) => ({ ...s, audio: `/audio/buyer-${i + 1}.mp3` }));
 
 export const ROOMS = [
@@ -96,11 +96,11 @@ export const NEARBY = [
 
 export const FAQ = [
   ['Is LeadNavora Residences a real project?', "No. It's a sample project made to show how LeadNavora AI's lead automation works. Nothing here is for sale."],
-  ['What happens after I send the form?', 'Your enquiry goes to a test n8n workflow. It reads your budget and timeline and scores the lead Hot, Warm, Cold or Pending in about a second. In a real setup the broker would get an alert and you would get a WhatsApp reply. Those messages are switched off in this demo.'],
+  ['What happens after I send the form?', 'Your enquiry goes to a test n8n workflow. It reads your budget and timeline and scores the lead Hot, Warm, Cold or Pending in about a second. In a real setup the real estate consultant would get an alert and you would get a WhatsApp reply. Those messages are switched off in this demo.'],
   ['How is a lead scored?', 'Hot means a budget of 60 lakh or more and buying within 3 months. Warm means one of the two. Cold means neither. Pending means the budget or timeline is missing.'],
   ['What happens to my details?', 'They are used only for this test, are not shared or sold, and are deleted within 90 days.'],
   ['Where is the RERA number?', 'A real project page must show its RERA registration number. This demo has none, because it is not a real project.'],
-  ['Can a broker use this for their own leads?', 'Yes. The same workflow can score new enquiries and old leads from a diary or an Excel sheet, so the team calls the right buyers first.'],
+  ['Can a real estate consultant use this for their own leads?', 'Yes. The same workflow can score new enquiries and old leads from a diary or an Excel sheet, so the team calls the right buyers first.'],
 ];
 
 // Room-by-room clips for each home (free Pexels stock, representative, not this project).

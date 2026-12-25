@@ -5,7 +5,7 @@ import { small, fallback } from '../useMotion.js';
 const fmt = (n) => n.toLocaleString('en-IN');
 
 const TABS = [
-  { id: 'broker', kicker: 'Story 1 · the broker', title: "A broker's story", list: STORY, fine: 'Rohan and his team are fictional. Real stock video of models, not real brokers. Figures are samples.' },
+  { id: 'broker', kicker: 'Story 1 · the consultant', title: "A real estate consultant's story", list: STORY, fine: 'Rohan and his team are fictional. Real stock video of models, not real consultants. Figures are samples.' },
   { id: 'buyer', kicker: 'Story 2 · the buyer', title: "A buyer's story", list: BUYER, fine: 'Priya and Rohan are fictional. Real stock video of models. Homes and prices are samples.' },
 ];
 
@@ -14,7 +14,7 @@ function Overlay({ kind, t }) {
     case 'car':
       return (
         <div className="ov ov-car">
-          <div className="ov-tag">Rohan · fictional broker</div>
+          <div className="ov-tag">Rohan · fictional real estate consultant</div>
         </div>
       );
     case 'spend': {
@@ -64,7 +64,7 @@ function Overlay({ kind, t }) {
       return (
         <div className="ov ov-flow">
           <div className="brand-pop">LeadNavora <em>AI</em></div>
-          {['Enquiry', 'Score', 'Reply', 'Broker alert', 'Site visit'].map((s, i) => (<div className="node" key={s} style={{ '--d': `${i * 0.3}s` }}><span>{i + 1}</span>{s}</div>))}
+          {['Enquiry', 'Score', 'Reply', 'Consultant alert', 'Site visit'].map((s, i) => (<div className="node" key={s} style={{ '--d': `${i * 0.3}s` }}><span>{i + 1}</span>{s}</div>))}
         </div>
       );
     case 'reply':
@@ -154,7 +154,7 @@ function Overlay({ kind, t }) {
     case 'brokercard':
       return (
         <div className="ov ov-phone">
-          <div className="msg in" style={{ '--d': '0.3s' }}>Your broker: Rohan (fictional)</div>
+          <div className="msg in" style={{ '--d': '0.3s' }}>Your real estate consultant: Rohan (fictional)</div>
           <div className="msg in" style={{ '--d': '1.1s' }}>Call: +91 90000 00000 (sample)</div>
           <div className="chips"><span className="chip warm" style={{ '--d': '2s' }}>Book a site visit</span></div>
           <small>Demo chat, not sent</small>
@@ -170,9 +170,9 @@ function Overlay({ kind, t }) {
     case 'reminder':
       return (<div className="ov ov-card"><h4>Reminder</h4><div className="visit fade" style={{ '--d': '0.4s' }}>Site visit tomorrow · Sat 11 AM · 2 homes</div><p className="note">Sent the evening before (sample)</p></div>);
     case 'happy':
-      return (<div className="ov ov-talk"><div className="bubble left big" style={{ '--d': '0.3s' }}><b>Priya</b>One message, the right home, and a broker who actually called back.</div><div className="ov-tag">Fictional character in a demo story</div></div>);
+      return (<div className="ov ov-talk"><div className="bubble left big" style={{ '--d': '0.3s' }}><b>Priya</b>One message, the right home, and a real estate consultant who actually called back.</div><div className="ov-tag">Fictional character in a demo story</div></div>);
     case 'end2':
-      return (<div className="ov ov-end"><p>The right home.</p><p>The right broker. On time.</p><a className="btn gold" href="#enquire">Try the enquiry</a></div>);
+      return (<div className="ov ov-end"><p>The right home.</p><p>The right consultant. On time.</p><a className="btn gold" href="#enquire">Try the enquiry</a></div>);
     case 'end':
       return (<div className="ov ov-end"><p>Every enquiry answered.</p><p>Every old lead followed up.</p><a className="btn gold" href="#enquire">Try the enquiry</a></div>);
     default:
@@ -248,7 +248,7 @@ export default function Story({ lite }) {
       <div className="wrap">
         <p className="kicker reveal">Two demo stories · fictional characters</p>
         <h2 className="title reveal">One lead, <em>two happy people</em></h2>
-        <p className="sub reveal">The broker who stops losing money on missed leads, and the buyer who finally gets the right home, on time. Watch both with sound.</p>
+        <p className="sub reveal">The real estate consultant who stops losing money on missed leads, and the buyer who finally gets the right home, on time. Watch both with sound.</p>
         <div className="film-tabs reveal" role="tablist" aria-label="Choose a story">
           {TABS.map((f, n) => (
             <button key={f.id} role="tab" aria-selected={film === n} className={`ftab ${film === n ? 'on' : ''}`} onClick={() => pick(n)}>

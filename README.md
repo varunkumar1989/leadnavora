@@ -1,7 +1,7 @@
 # LeadNavora AI · luxury demo site
 
 A demo luxury housing site (made-up project "LeadNavora Residences") that shows LeadNavora AI, a real estate lead automation.
-Sections: opening film (land to luxury home), villa / flat / apartment walk-throughs, the broker's story (animated film + live-footage player),
+Sections: opening film (land to luxury home), villa / flat / apartment walk-throughs, the real estate consultant's story (animated film + live-footage player),
 how it works, showroom, plans with EMI calculator, location, enquiry form (posts to the n8n webhook), FAQ, why I built this.
 
 ## Run on your laptop (PowerShell)
