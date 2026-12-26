@@ -1,99 +1,48 @@
 import { useLang } from '../i18n.jsx';
-import { small } from '../useMotion.js';
-import { useEffect, useRef, useState } from 'react';
-import { INTRO, POSTER } from '../data.js';
-import { BRAND } from '../config.js';
+import { useEffect, useState } from 'react';
+import { U } from '../data.js';
 
-function Car() {
-  return (
-    <svg className="car" viewBox="0 0 600 160" aria-hidden="true">
-      <defs>
-        <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stopColor="#fff6d8" stopOpacity=".75" /><stop offset="1" stopColor="#fff6d8" stopOpacity="0" /></linearGradient>
-        <linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#2a2723" /><stop offset="1" stopColor="#0d0c0b" /></linearGradient>
-      </defs>
-      <polygon className="beam" points="560,96 600,70 600,135" fill="url(#beam)" />
-      <path d="M40 112 C40 96 60 88 92 84 L170 76 C200 54 240 42 300 42 C360 42 400 56 432 76 L520 84 C548 88 566 98 566 112 L566 120 L40 120 Z" fill="url(#body)" stroke="#c8a35a" strokeWidth="1.2" />
-      <path d="M190 76 C215 58 250 50 300 50 C345 50 378 60 404 76 Z" fill="#3a352e" opacity=".85" />
-      <line x1="300" y1="50" x2="300" y2="76" stroke="#0d0c0b" strokeWidth="3" />
-      <rect x="548" y="94" width="16" height="6" rx="3" fill="#fff6d8" />
-      <rect x="42" y="96" width="12" height="6" rx="3" fill="#b3261e" />
-      <circle cx="150" cy="120" r="24" fill="#0a0a0a" stroke="#555" strokeWidth="4" /><circle cx="150" cy="120" r="9" fill="#c8a35a" />
-      <circle cx="460" cy="120" r="24" fill="#0a0a0a" stroke="#555" strokeWidth="4" /><circle cx="460" cy="120" r="9" fill="#c8a35a" />
-      <rect x="20" y="144" width="560" height="4" rx="2" fill="#c8a35a" opacity=".25" />
-    </svg>
-  );
-}
+// Opening slideshow: eight different pictures, each one step of the automation.
+// Every slide is a still image, so it works the same on phones, slow data and low-power mode.
+const SLIDES = [
+  { img: '/slides/rise-1.jpg', k: 'Step 01', line: 'It starts with one enquiry.', chip: ['New lead · 11:40 PM', 'Priya S. · website form · 3 BHK'], tone: 'gold' },
+  { img: U('1775582336464-7a5311bf6848', 1600), k: 'Step 02', line: 'Scored in one second.', chip: ['Hot lead', 'Budget fits · buying within 30 days'], tone: 'red' },
+  { img: '/slides/hub.jpg', k: 'Step 03', line: 'Answered on WhatsApp in 38 seconds.', chip: ['WhatsApp reply sent', '"Hi Priya, here are 2 homes that fit…"'], tone: 'green' },
+  { img: U('1559998852-f8ab898d889e', 1600), k: 'Step 04', line: 'Your consultant gets a hot-lead alert.', chip: ['Alert to Rohan', 'Call Priya now · she is ready'], tone: 'red' },
+  { img: '/slides/rise-2.jpg', k: 'Step 05', line: 'At 9 AM, who to call first.', chip: ['Morning call list', '3 Hot · 4 Warm · 3 Cold'], tone: 'gold' },
+  { img: U('1665249934445-1de680641f50', 1600), k: 'Step 06', line: 'Old leads come back to life.', chip: ['Old leads revived', '214 re-scored · 31 replied'], tone: 'green' },
+  { img: '/slides/rise-3.jpg', k: 'Step 07', line: 'Site visits booked on autopilot.', chip: ['Site visit booked', 'Saturday 11 AM · reminder sent'], tone: 'gold' },
+  { img: '/slides/dusk.jpg', k: 'Step 08', line: 'Every lead answered. Nights and Sundays too.', chip: ['24 x 7', 'No enquiry waits till morning'], tone: 'gold' },
+];
+const HOLD = 5200;
 
-const PHONE = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 820px)').matches;
-// Phones get only the clips that have a light version (or are already 1080p / portrait), so the film starts fast on mobile data.
-const LIST = PHONE ? INTRO.filter((c) => small(c.src) !== c.src || /_(1920_1080|1080_1920|1440_2560)_\d+fps/.test(c.src)) : INTRO;
-
-export default function Intro({ lite }) {
+export default function Intro() {
   const { t } = useLang();
-  const [shown, setShown] = useState(0); // chapter on screen
-  const [front, setFront] = useState(0); // which of the two video layers is visible
-  const [src, setSrc] = useState([small(LIST[0].src), '']);
-  const [ready, setReady] = useState(false);
+  const [shown, setShown] = useState(0);
   const [paused, setPaused] = useState(false);
-  const v0 = useRef(null), v1 = useRef(null);
-  const layers = [v0, v1];
-  const pending = useRef(null);
-  const tries = useRef(0);
+  const [loaded, setLoaded] = useState({ 0: true });
 
-  // Load the next chapter in the hidden layer and cross-fade only once it is really playing, so the screen never goes black.
-  const go = (n) => {
-    if (lite) { setShown(n); return; }
-    const back = 1 - front;
-    clearTimeout(pending.current?.timer);
-    const timer = setTimeout(() => { // too slow or blocked: show the chapter text over the still image and move on
-      if (pending.current?.n !== n) return;
-      pending.current = null; setShown(n);
-    }, 6000);
-    pending.current = { n, layer: back, timer };
-    setSrc((p) => { const c = [...p]; c[back] = small(LIST[n].src); return c; });
-  };
-  const onPlaying = (layer) => {
-    if (!ready && layer === 0) { setReady(true); return; }
-    const p = pending.current;
-    if (!p || p.layer !== layer) return;
-    clearTimeout(p.timer); pending.current = null; tries.current = 0;
-    setFront(layer); setShown(p.n);
-    setTimeout(() => layers[1 - layer].current?.pause(), 1500);
-  };
-  const onLoaded = (e) => { e.currentTarget.play?.().catch(() => {}); };
-  const onError = (layer) => (e) => {
-    const v = e.currentTarget; const n = pending.current?.layer === layer ? pending.current.n : shown; const full = LIST[n].src;
-    if (v.dataset.full !== '1' && v.src !== full) { v.dataset.full = '1'; v.src = full; v.play?.().catch(() => {}); return; }
-    if (pending.current?.layer === layer && tries.current < LIST.length) { tries.current++; go((n + 1) % LIST.length); }
-  };
-  // Phones in low-power mode block autoplay until the first touch; try again then.
+  // Load each picture before its turn so the change is a clean cross-fade.
   useEffect(() => {
-    // iPhones only autoplay when the muted attribute is really on the element (React sets just the property).
-    layers.forEach((r) => { const v = r.current; if (v) { v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); } });
-    layers[0].current?.play?.().catch(() => {});
-    const kick = () => layers.forEach((r) => r.current?.paused && r.current.src && r.current.play?.().catch(() => {}));
-    window.addEventListener('touchstart', kick, { once: true, passive: true });
-    return () => window.removeEventListener('touchstart', kick);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    SLIDES.forEach((s, n) => { const im = new Image(); im.onload = () => setLoaded((p) => ({ ...p, [n]: true })); im.src = s.img; });
+  }, []);
   useEffect(() => {
-    if (paused) { layers.forEach((r) => r.current?.pause()); return undefined; }
-    layers[front].current?.play?.().catch(() => {});
-    const t = setTimeout(() => go((shown + 1) % LIST.length), LIST[shown].car ? 6500 : 5200);
-    return () => clearTimeout(t);
-  }, [shown, paused]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => clearTimeout(pending.current?.timer), []);
+    if (paused) return undefined;
+    const id = setTimeout(() => {
+      let n = (shown + 1) % SLIDES.length;
+      for (let i = 0; i < SLIDES.length && !loaded[n]; i++) n = (n + 1) % SLIDES.length; // skip a picture that has not loaded
+      setShown(n);
+    }, HOLD);
+    return () => clearTimeout(id);
+  }, [shown, paused, loaded]);
 
-  const c = LIST[shown];
+  const c = SLIDES[shown];
   return (
     <header className="intro" id="home">
-      <div className="intro-still" style={{ backgroundImage: `url(${POSTER})` }} />
-      {!lite && [0, 1].map((L) => (
-        <video key={L} ref={layers[L]} className={`intro-video ${front === L && (ready || L === 1) ? 'on' : ''} ${LIST[shown].car && front === L ? 'night' : ''}`}
-          src={src[L] || undefined} muted playsInline autoPlay preload={L === front ? 'auto' : 'metadata'} disablePictureInPicture
-          onLoadedData={onLoaded} onPlaying={() => onPlaying(L)} onError={onError(L)} aria-hidden="true" />
+      {SLIDES.map((s, n) => (
+        <div key={n} className={`slide ${n === shown ? 'on' : ''} ${n % 2 ? 'kb-b' : 'kb-a'}`} style={{ backgroundImage: `url(${s.img})` }} aria-hidden="true" />
       ))}
       <div className="intro-shade" />
-      {c.car && !lite && <Car />}
       <div className="intro-inner wrap">
         <p className="kicker">{t.heroK}</p>
         <h1 className="display">{t.heroA}<br /><em>{t.heroB}</em></h1>
@@ -104,15 +53,18 @@ export default function Intro({ lite }) {
         </div>
       </div>
       <div className="chapter wrap" aria-live="polite">
-        <span className="chapter-k">Chapter {String(shown + 1).padStart(2, '0')}</span>
-        <span key={'l' + shown} className="chapter-line">{c.line}</span>
+        <div className="chapter-text">
+          <span className="chapter-k">{c.k} of 08</span>
+          <span key={'l' + shown} className="chapter-line">{c.line}</span>
+        </div>
+        <div key={'c' + shown} className={`hero-chip ${c.tone}`}><b>{c.chip[0]}</b><span>{c.chip[1]}</span></div>
       </div>
       <div className="intro-dots wrap">
-        {LIST.map((x, n) => (
-          <button key={n} className={n === shown ? 'on' : ''} onClick={() => go(n)} aria-label={`Show chapter ${n + 1}: ${x.line}`} />
+        {SLIDES.map((x, n) => (
+          <button key={n} className={n === shown ? 'on' : ''} onClick={() => setShown(n)} aria-label={`Show step ${n + 1}: ${x.line}`} />
         ))}
-        <button className="pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play opening film' : 'Pause opening film'}>{paused ? 'Play' : 'Pause'}</button>
-        <span className="rep">Representative footage · not this project</span>
+        <button className="pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>{paused ? 'Play' : 'Pause'}</button>
+        <span className="rep">3D renders and sample photos · fictional people</span>
       </div>
     </header>
   );

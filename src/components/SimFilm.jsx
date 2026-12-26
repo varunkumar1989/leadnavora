@@ -76,3 +76,21 @@ export function AutomationFilm() {
     </section>
   );
 }
+
+const SKY = [['Floor 1', 'Website, portals and ads connected'], ['Floor 10', 'Every enquiry scored in 1 second'], ['Floor 20', 'WhatsApp reply in under a minute'], ['Floor 30', '9 AM list: who to call first'], ['Top floor', 'Site visits booked on autopilot']];
+
+export function SkyscraperFilm() {
+  const { lang } = useLang(); const hi = lang === 'hi';
+  return (
+    <section className="section sim sim3" id="scale">
+      <div className="wrap">
+        <p className="kicker reveal">{hi ? 'बढ़ते बिज़नेस के लिए बना' : 'Built to scale'}</p>
+        <h2 className="title reveal">{hi ? 'ज़मीन से सबसे ऊपरी मंज़िल तक,' : 'From the ground floor'}<br /><em>{hi ? 'हर लीड को जवाब।' : 'to the top, every lead answered.'}</em></h2>
+        <p className="sub reveal">{hi ? 'जैसे-जैसे आपका बिज़नेस बढ़ता है, LeadNavora AI हर नई enquiry संभालता है।' : 'A skyscraper goes up one floor at a time. So does your business. LeadNavora AI handles every new lead on the way up.'}</p>
+        <Film src="/video/sim-skyscraper.mp4" poster="/video/sim-skyscraper.jpg" label="3D film of a skyscraper rising floor by floor with LeadNavora AI steps" />
+        <div className="sky-steps">{SKY.map(([f, l]) => <div key={f} className="sky-step reveal"><b>{f}</b><span>{l}</span></div>)}</div>
+        <p className="fine reveal">Simulation with sample figures.</p>
+      </div>
+    </section>
+  );
+}
