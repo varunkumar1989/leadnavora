@@ -9,14 +9,15 @@ export function normalisePhone(raw) {
   return /^[6-9]\d{9}$/.test(ten) ? `+91${ten}` : null;
 }
 
-export function validate(f) {
+export function validate(f, opts = {}) {
   const errors = {};
+  const demo = !!opts.demo; // a demo booking needs no budget, location or timeline
   if (!String(f.name || '').trim() || String(f.name).trim().length < 2) errors.name = 'Please enter your name.';
   if (!normalisePhone(f.phone)) errors.phone = 'Please enter a 10-digit Indian mobile number.';
   const b = Number(f.budgetLakh);
-  if (!f.budgetLakh || !Number.isFinite(b) || b < 5 || b > 2000) errors.budgetLakh = 'Please enter a budget between 5 and 2000 lakh.';
-  if (!LOCATIONS.includes(f.location)) errors.location = 'Please pick a location.';
-  if (!TIMELINES.includes(f.timeline)) errors.timeline = 'Please pick when you plan to buy.';
+  if (!demo && (!f.budgetLakh || !Number.isFinite(b) || b < 5 || b > 2000)) errors.budgetLakh = 'Please enter a budget between 5 and 2000 lakh.';
+  if (!demo && !LOCATIONS.includes(f.location)) errors.location = 'Please pick a location.';
+  if (!demo && !TIMELINES.includes(f.timeline)) errors.timeline = 'Please pick when you plan to buy.';
   if (!f.consent) errors.consent = 'Please tick the consent box so we can contact you.';
   return errors;
 }

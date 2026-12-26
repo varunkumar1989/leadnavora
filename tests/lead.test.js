@@ -20,3 +20,9 @@ test('every timeline choice scores the same way n8n does', () => {
   const scores = TIMELINES.map((t) => scoreLead({ budget_lakh: buildPayload({ ...base, timeline: t }, { SOURCE: 's', PROPERTY: 'p' }).budgetLakh, timeline: t }));
   assert.deepEqual(scores, ['Hot', 'Hot', 'Warm', 'Warm', 'Warm']);
 });
+
+test('a demo booking needs only name, phone and consent', () => {
+  const demo = { name: 'Asha', phone: '9876543210', consent: true };
+  assert.deepEqual(validate(demo, { demo: true }), {});
+  assert.ok(validate(demo).budgetLakh);
+});

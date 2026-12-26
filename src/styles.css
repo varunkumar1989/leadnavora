@@ -384,3 +384,4 @@ video.preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:no
 
 @media(max-width:860px){.links{flex-wrap:wrap;overflow:visible;white-space:normal;row-gap:6px;column-gap:16px;font-size:10.5px;letter-spacing:.1em}}
 section[id],header[id]{scroll-margin-top:80px}@media(max-width:860px){section[id]{scroll-margin-top:120px}}
+.demo-note{margin:4px 0 6px;color:var(--muted);font-size:14px}

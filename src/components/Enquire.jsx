@@ -5,10 +5,18 @@ import * as cfg from '../config.js';
 
 const DEMO = 'Book a LeadNavora AI demo';
 const INTENTS = [DEMO, 'Book a private visit', 'Request a callback', 'Get the price sheet'];
+const ERR_HI = {
+  name: 'कृपया अपना नाम लिखें।',
+  phone: 'कृपया 10 अंकों का भारतीय मोबाइल नंबर लिखें।',
+  budgetLakh: 'कृपया 5 से 2000 लाख के बीच बजट लिखें।',
+  location: 'कृपया एक इलाका चुनें।',
+  timeline: 'कृपया चुनें कि आप कब खरीदना चाहते हैं।',
+  consent: 'कृपया सहमति वाला बॉक्स टिक करें ताकि हम आपसे संपर्क कर सकें।',
+};
 const empty = { name: '', phone: '', budgetLakh: '', location: '', timeline: '', consent: false, website: '' };
 
 export default function Enquire() {
-  const { t } = useLang();
+  const { t, lang } = useLang(); const hi = lang === 'hi';
   const [f, setF] = useState(empty);
   const [intent, setIntent] = useState(INTENTS[0]);
   const [errors, setErrors] = useState({});
@@ -27,17 +35,20 @@ export default function Enquire() {
   async function submit(e) {
     e.preventDefault();
     if (f.website) return; // bots fill the hidden field
-    const errs = validate(f); setErrors(errs);
+    const demo = intent === DEMO;
+    const errs = validate(f, { demo }); setErrors(errs);
     if (Object.keys(errs).length) return;
     setState('sending');
     try {
-      const body = new URLSearchParams({ ...buildPayload(f, cfg), intent });
+      const data = demo ? { ...f, budgetLakh: '', location: '', timeline: '' } : f;
+      const body = new URLSearchParams({ ...buildPayload(data, cfg), intent });
       const r = await fetch(cfg.WEBHOOK_URL, { method: 'POST', body });
       if (!r.ok) throw new Error(String(r.status));
       setState('done'); setF(empty);
     } catch { setState('error'); }
   }
-  const err = (k) => errors[k] && <span className="err" role="alert">{errors[k]}</span>;
+  const err = (k) => errors[k] && <span className="err" role="alert">{hi ? ERR_HI[k] : errors[k]}</span>;
+  const isDemo = intent === DEMO;
   return (
     <section className="section enquire" id="enquire">
       <div className="wrap two">
@@ -58,16 +69,18 @@ export default function Enquire() {
           </div>
           <label>{t.fName}<input value={f.name} onChange={set('name')} autoComplete="name" />{err('name')}</label>
           <label>{t.fPhone}<input value={f.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" placeholder="10-digit number" />{err('phone')}</label>
+          {isDemo ? <p className="demo-note">{hi ? 'बस नाम और मोबाइल नंबर। हम आपको कॉल करके डेमो का समय तय करेंगे।' : 'Just your name and mobile. We will call you to set up the demo.'}</p> : <>
           <label>{t.fBudget}<input value={f.budgetLakh} onChange={set('budgetLakh')} inputMode="numeric" placeholder="e.g. 120" />{err('budgetLakh')}</label>
           <label>{t.fLoc}<select value={f.location} onChange={set('location')}><option value="">Choose a location</option>{LOCATIONS.map((l) => <option key={l}>{l}</option>)}</select>{err('location')}</label>
           <label>{t.fTime}<select value={f.timeline} onChange={set('timeline')}><option value="">Choose your timeline</option>{TIMELINES.map((t) => <option key={t}>{t}</option>)}</select>{err('timeline')}</label>
+          </>}
           <input className="hp" tabIndex={-1} autoComplete="off" name="website" value={f.website} onChange={set('website')} aria-hidden="true" />
           <label className="check"><input type="checkbox" checked={f.consent} onChange={set('consent')} /><span>I agree to be contacted by phone or WhatsApp about my enquiry. Reply STOP anytime.</span></label>
           {err('consent')}
           <button className="btn gold full" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : intent}</button>
           <p className="status" role="status">
-            {state === 'done' && 'Thank you. Your enquiry reached the LeadNavora AI demo workflow and was scored in seconds.'}
-            {state === 'error' && <>Sorry, this did not go through. Please try again, or <a href={`https://wa.me/${cfg.WHATSAPP}?text=${encodeURIComponent('Hi, I tried the LeadNavora AI enquiry form.')}`} target="_blank" rel="noreferrer">message us on WhatsApp</a>.</>}
+            {state === 'done' && (isDemo ? (hi ? 'धन्यवाद। आपका डेमो अनुरोध मिल गया है। हम जल्द कॉल करेंगे।' : 'Thank you. Your demo request reached LeadNavora AI. We will call you soon.') : (hi ? 'धन्यवाद। आपकी enquiry LeadNavora AI डेमो वर्कफ़्लो तक पहुँची और कुछ सेकंड में स्कोर हो गई।' : 'Thank you. Your enquiry reached the LeadNavora AI demo workflow and was scored in seconds.'))}
+            {state === 'error' && <>{hi ? 'माफ़ कीजिए, यह नहीं भेजा जा सका। कृपया दोबारा कोशिश करें, या ' : 'Sorry, this did not go through. Please try again, or '}<a href={`https://wa.me/${cfg.WHATSAPP}?text=${encodeURIComponent('Hi, I tried the LeadNavora AI enquiry form.')}`} target="_blank" rel="noreferrer">{hi ? 'WhatsApp पर मैसेज करें' : 'message us on WhatsApp'}</a>.</>}
           </p>
         </form>
       </div>
