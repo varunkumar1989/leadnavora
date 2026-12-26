@@ -1,18 +1,18 @@
 import { useLang } from '../i18n.jsx';
 import { useEffect, useState } from 'react';
-import { U } from '../data.js';
+import { U, P } from '../data.js';
 
-// Opening slideshow: eight different pictures, each one step of the automation.
+// Opening slideshow: eight real photos (free stock, no people from real projects), each one step of the automation.
 // Every slide is a still image, so it works the same on phones, slow data and low-power mode.
 const SLIDES = [
-  { img: '/slides/rise-1.jpg', k: 'Step 01', line: 'It starts with one enquiry.', chip: ['New lead · 11:40 PM', 'Priya S. · website form · 3 BHK'], tone: 'gold' },
+  { img: P(18106080, 1600), k: 'Step 01', line: 'It starts with one enquiry.', chip: ['New lead · 11:40 PM', 'Priya S. · website form · 3 BHK'], tone: 'gold' },
   { img: U('1775582336464-7a5311bf6848', 1600), k: 'Step 02', line: 'Scored in one second.', chip: ['Hot lead', 'Budget fits · buying within 30 days'], tone: 'red' },
-  { img: '/slides/hub.jpg', k: 'Step 03', line: 'Answered on WhatsApp in 38 seconds.', chip: ['WhatsApp reply sent', '"Hi Priya, here are 2 homes that fit…"'], tone: 'green' },
+  { img: P(17316539, 1600), k: 'Step 03', line: 'Answered on WhatsApp in 38 seconds.', chip: ['WhatsApp reply sent', '"Hi Priya, here are 2 homes that fit…"'], tone: 'green' },
   { img: U('1559998852-f8ab898d889e', 1600), k: 'Step 04', line: 'Your consultant gets a hot-lead alert.', chip: ['Alert to Rohan', 'Call Priya now · she is ready'], tone: 'red' },
-  { img: '/slides/rise-2.jpg', k: 'Step 05', line: 'At 9 AM, who to call first.', chip: ['Morning call list', '3 Hot · 4 Warm · 3 Cold'], tone: 'gold' },
+  { img: P(10317415, 1600), k: 'Step 05', line: 'At 9 AM, who to call first.', chip: ['Morning call list', '3 Hot · 4 Warm · 3 Cold'], tone: 'gold' },
   { img: U('1665249934445-1de680641f50', 1600), k: 'Step 06', line: 'Old leads come back to life.', chip: ['Old leads revived', '214 re-scored · 31 replied'], tone: 'green' },
-  { img: '/slides/rise-3.jpg', k: 'Step 07', line: 'Site visits booked on autopilot.', chip: ['Site visit booked', 'Saturday 11 AM · reminder sent'], tone: 'gold' },
-  { img: '/slides/dusk.jpg', k: 'Step 08', line: 'Every lead answered. Nights and Sundays too.', chip: ['24 x 7', 'No enquiry waits till morning'], tone: 'gold' },
+  { img: P(30526170, 1600), k: 'Step 07', line: 'Site visits booked on autopilot.', chip: ['Site visit booked', 'Saturday 11 AM · reminder sent'], tone: 'gold' },
+  { img: P(18441128, 1600), k: 'Step 08', line: 'Every lead answered. Nights and Sundays too.', chip: ['24 x 7', 'No enquiry waits till morning'], tone: 'gold' },
 ];
 const HOLD = 5200;
 
@@ -49,7 +49,7 @@ export default function Intro() {
         <p className="lede">{t.heroP}</p>
         <div className="cta-row">
           <a className="btn gold" href="#enquire" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event('ln-demo')); }}>{t.heroBtn1}</a>
-          <a className="btn ghost" href="#automation">{t.heroBtn2}</a>
+          <a className="btn ghost" href="#how">{t.heroBtn2}</a>
         </div>
       </div>
       <div className="chapter wrap" aria-live="polite">
@@ -64,7 +64,7 @@ export default function Intro() {
           <button key={n} className={n === shown ? 'on' : ''} onClick={() => setShown(n)} aria-label={`Show step ${n + 1}: ${x.line}`} />
         ))}
         <button className="pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>{paused ? 'Play' : 'Pause'}</button>
-        <span className="rep">3D renders and sample photos · fictional people</span>
+        <span className="rep">Sample photos · not a real project · fictional people</span>
       </div>
     </header>
   );

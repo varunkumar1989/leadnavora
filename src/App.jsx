@@ -2,7 +2,7 @@ import Intro from './components/Intro.jsx';
 import Homes from './components/Homes.jsx';
 import Story from './components/Story.jsx';
 import Enquire from './components/Enquire.jsx';
-import { SkyscraperFilm } from './components/SimFilm.jsx';
+import { SkyscraperFilm, RealFootage } from './components/SimFilm.jsx';
 import { Features, DemoIntro } from './components/Product.jsx';
 import { HowItWorks, Faq } from './components/Sections.jsx';
 import { useLiteMode, useReveal } from './useMotion.js';
@@ -45,6 +45,7 @@ export default function App() {
       <Intro lite={lite} />
       <Results />
       <main id="main">
+        <RealFootage lite={lite} />
         <SkyscraperFilm />
         <LostRevenue />
         <HowItWorks />

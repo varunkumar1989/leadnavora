@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.jsx';
+import { small, fallback } from '../useMotion.js';
 
 // Original low-poly 3D simulations made for this demo (no third-party footage).
 const AMEN = [
@@ -91,6 +92,41 @@ export function SkyscraperFilm() {
         <div className="sky-steps">{SKY.map(([f, l]) => <div key={f} className="sky-step reveal"><b>{f}</b><span>{l}</span></div>)}</div>
         <p className="fine reveal">Simulation with sample figures.</p>
       </div>
+    </section>
+  );
+}
+
+// Real drone footage of glass towers (free Pexels clips, hotlinked; phones get the light 960x540 files).
+// Each clip plays only its first seconds, then the next one fades in.
+const PX = 'https://videos.pexels.com/video-files/';
+const REAL = [
+  { src: PX + '856662/856662-hd_1920_1080_24fps.mp4', upto: 14 },
+  { src: PX + '2426209/2426209-hd_1920_1080_30fps.mp4', upto: 10 },
+];
+export function RealFootage({ lite }) {
+  const [at, setAt] = useState(0);
+  const box = useRef(null);
+  const vids = useRef([]);
+  useEffect(() => {
+    const el = box.current; if (!el || lite || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([e]) => { const v = vids.current[at]; if (!v) return; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 });
+    io.observe(el); return () => io.disconnect();
+  }, [at, lite]);
+  const tick = (n) => (e) => { const v = e.currentTarget; if (n === at && v.currentTime >= REAL[n].upto) { const nx = (n + 1) % REAL.length; const w = vids.current[nx]; if (w) { w.currentTime = 0; w.play().catch(() => {}); } setAt(nx); } };
+  return (
+    <section className="section real" id="real" ref={box}>
+      <div className="real-media" aria-hidden="true">
+        {lite ? <div className="real-still" /> : REAL.map((c, n) => (
+          <video key={c.src} ref={(el) => { vids.current[n] = el; }} className={n === at ? 'on' : ''} src={small(c.src)} onError={fallback(c.src)} onTimeUpdate={tick(n)} onEnded={tick(n)} muted playsInline preload={n === 0 ? 'auto' : 'metadata'} />
+        ))}
+      </div>
+      <div className="real-shade" />
+      <div className="wrap real-text">
+        <p className="kicker reveal">Real towers, real buyers</p>
+        <h2 className="title reveal">Every tower brings hundreds of enquiries.<br /><em>LeadNavora AI answers each one.</em></h2>
+        <p className="sub reveal">Portals, ads, your website and WhatsApp. Every buyer gets a reply in under a minute, and your team sees who to call first.</p>
+      </div>
+      <span className="rep">Real stock footage · not a LeadNavora AI project</span>
     </section>
   );
 }

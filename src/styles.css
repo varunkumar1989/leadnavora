@@ -406,3 +406,13 @@ section[id],header[id]{scroll-margin-top:80px}@media(max-width:860px){section[id
 .cc-pill{position:fixed;left:18px;bottom:18px;z-index:200;display:flex;align-items:center;gap:8px;background:rgb(var(--bg-rgb)/.95);color:var(--ink);border:1px solid var(--gold);border-radius:30px;padding:11px 16px;font-weight:600;font-size:13px;cursor:pointer;box-shadow:0 10px 30px #0008}
 .cc-pill i{width:9px;height:9px;border-radius:50%;background:#25D366}
 @media(max-width:600px){.cc{left:8px;right:8px;bottom:8px;width:auto;max-height:62vh}.cc-on .wa-fab,.cc-on .float-cta{display:none}}
+/* Real drone footage band */
+.real{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;padding:0}
+.real-media,.real-media video,.real-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.real-media video{opacity:0;transition:opacity 1.2s ease}.real-media video.on{opacity:1}
+.real-still{background:url(https://images.pexels.com/photos/18106080/pexels-photo-18106080.jpeg?auto=compress&cs=tinysrgb&w=1600) center/cover}
+.real-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(6 7 10/.86) 0%,rgb(6 7 10/.55) 48%,rgb(6 7 10/.15) 100%)}
+.real-text{position:relative;z-index:1;padding:12vh 0;color:#f4efe6}.real-text .title{max-width:760px;color:#f4efe6}.real-text .sub{max-width:560px;color:#e6e0d4}
+.real .rep{position:absolute;right:14px;bottom:10px;z-index:1;font-size:11px;color:#ddd;opacity:.8}
+:root[data-theme="light"] .real-text .title em{color:#e9d29e}
+@media(max-width:700px){.real{min-height:70vh}.real-shade{background:linear-gradient(180deg,rgb(6 7 10/.35),rgb(6 7 10/.85))}.real-text{padding:30vh 0 8vh}}

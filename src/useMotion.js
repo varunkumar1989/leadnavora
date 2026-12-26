@@ -31,7 +31,7 @@ export function useReveal() {
 }
 
 // Phones get Pexels' smaller 960x540 file (much lighter); if that file is missing, the video falls back to the full one.
-const PHONE = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 820px)').matches;
+export const PHONE = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 820px)').matches;
 export function small(src) {
   if (!PHONE || !src) return src;
   return src.replace(/\/(\d+)-(?:uhd_2560_1440|hd_1920_1080)_(\d+)fps\.mp4$/, '/$1-sd_960_540_$2fps.mp4');

@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 const Flat3D = lazy(() => import('./Flat3D.jsx'));
 import { HOMES, HOME_ROOMS } from '../data.js';
-import { small, fallback } from '../useMotion.js';
+import { small, fallback, PHONE } from '../useMotion.js';
+// Phones get a still photo on the cards (the tour videos are large); the video plays once a home is opened.
+const STILL = { villa: '1776363116182-51694a04a1d5', flat: '1502005097973-6a7082348e28', apartment: '1745429523617-0d837856ca35' };
 
-function Preview({ src, lite }) {
+function Preview({ src, lite, id }) {
   const ref = useRef(null);
   useEffect(() => {
     const v = ref.current; if (!v || lite || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.3 });
     io.observe(v); return () => io.disconnect();
   }, [lite]);
-  if (lite) return <div className="preview-still" />;
+  if (lite || PHONE) return <div className="preview-still kb-a" style={STILL[id] ? { backgroundImage: `url(https://images.unsplash.com/photo-${STILL[id]}?auto=format&fit=crop&w=900&q=65)`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined} />;
   return <video ref={ref} className="preview" src={small(src)} onError={fallback(src)} muted loop playsInline preload="none" />;
 }
 
@@ -82,7 +84,7 @@ export default function Homes({ lite }) {
         <div className="home-grid">
           {HOMES.map((h) => (
             <button key={h.id} className="home-card reveal" onClick={() => setOpen(h)} aria-label={`Step inside the ${h.title}`}>
-              <Preview src={h.video} lite={lite} />
+              <Preview src={h.video} lite={lite} id={h.id} />
               <span className="home-shade" />
               <span className="home-text">
                 <span className="kicker">{h.tag}</span>
