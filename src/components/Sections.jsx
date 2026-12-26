@@ -1,6 +1,6 @@
 import { useLang } from '../i18n.jsx';
 import { useEffect, useMemo, useState } from 'react';
-import { ROOMS, PLANS, AMENITIES, NEARBY, FAQ, U } from '../data.js';
+import { ROOMS, PLANS, NEARBY, FAQ, U } from '../data.js';
 
 export function HowItWorks() {
   const { t } = useLang();
@@ -86,8 +86,7 @@ export function Plans() {
             <button key={p.name} className={`plan reveal ${n === plan ? 'on' : ''}`} onClick={() => setPlan(n)}>
               <span className="plan-name">{p.name}</span><span>{p.area}</span><span className="plan-price">{p.label}</span><small>sample</small>
             </button>))}</div>
-          <h3 className="mini">Sample amenities</h3>
-          <div className="amen">{AMENITIES.map((a) => <span key={a}>{a}</span>)}</div>
+          <p className="mini"><a href="#amenities">See all amenities in the 3D film ↑</a></p>
         </div>
         <div className="emi reveal">
           <p className="kicker">EMI calculator</p>

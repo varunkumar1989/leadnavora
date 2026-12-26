@@ -23,3 +23,6 @@ No photos or videos come from builder websites, brand sites or sources that need
 Room tour and tower tour videos (Pexels): 29466047, 29466032, 29466040 (TR Studio), 37634863 (vdk musik), 39590037, 39576512 (Alef Morais), 34874524 (Rene Strgar), 31617692 (Ethan Raven), 41352477 (Cá Bảo), 38231065 (yali chen), 37674129 (Sajjad Hossen), 34955077 (Owen Mathias), 37410329 (Airam Dato-on), 31751335 (Dominik Zítka). Background pattern: original SVG made for this project.
 
 Round 3 (Dec 25): music.mp3 re-mastered 15 dB quieter with soft fades.  buyer "site visit" uses tour clip 29466047.  drone clips 31383775 (Rasmus Carlin), 35126536 (Jacob Mora); Rohan live clips 4992976, 4992974, 4992567, 4993132 (Ketut Subiyanto), all Pexels. 3D room photos and floor tiles (Unsplash): 1502005097973 (Jason Briscoe), 1765862835193 (Puscas Adryan), 1742134131017 (POOJAN THANEKAR), 1776363116182 (Aalo Lens), 1663811397007 (Bilal Mansuri), plus showroom photos listed above. 3D model and floor plan: original, built in code.
+
+## Round 4 (Dec 26): 3D simulation films
+- public/video/sim-residences.mp4 and sim-automation.mp4: original low-poly 3D simulations rendered for this demo from code (no third-party footage or images). Voice: Kokoro open voice (af_heart). Music: the site's own music.mp3.

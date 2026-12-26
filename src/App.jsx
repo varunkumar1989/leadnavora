@@ -2,6 +2,7 @@ import Intro from './components/Intro.jsx';
 import Homes from './components/Homes.jsx';
 import Story from './components/Story.jsx';
 import Enquire from './components/Enquire.jsx';
+import { SimFilm, AutomationFilm } from './components/SimFilm.jsx';
 import { HowItWorks, Showroom, Plans, Location, Faq } from './components/Sections.jsx';
 import { useLiteMode, useReveal } from './useMotion.js';
 import { Tower3D, Journey, Proof, LostRevenue, ChatDemo, DashboardPreview, Pilot, Results, Founder, WhatsAppButton, WhatsAppLink, useTilt } from './components/Value.jsx';
@@ -29,13 +30,14 @@ export default function App() {
       <nav className="nav" aria-label="Main">
         <a className="logo" href="#home">LeadNavora <em>AI</em></a>
         <div className="links">
-          <a href="#homes">Homes</a><a href="#view3d">3D view</a><a href="#story">Stories</a><a href="#brokers">For consultants</a><a href="#plans">Plans</a><a href="#how">How it works</a>
+          <a href="#amenities">Amenities</a><a href="#homes">Homes</a><a href="#view3d">3D view</a><a href="#story">Stories</a><a href="#brokers">For consultants</a><a href="#plans">Plans</a><a href="#how">How it works</a>
         </div>
         <div className="nav-r"><button className="theme" onClick={flip} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>{theme === 'light' ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>}</button><button className="lang" onClick={() => choose(lang === 'en' ? 'hi' : 'en')} aria-label={lang === 'en' ? 'हिंदी में देखें' : 'View in English'}>{lang === 'en' ? 'हिं' : 'EN'}</button><a className="btn gold sm" href="#enquire">{lang === 'en' ? 'Enquire' : 'Enquiry'}</a></div>
       </nav>
       <Intro lite={lite} />
       <Results />
       <main id="main">
+        <SimFilm />
         <Homes lite={lite} />
         <Tower3D />
         <Story lite={lite} />
@@ -44,6 +46,7 @@ export default function App() {
         <LostRevenue />
         <ChatDemo />
         <DashboardPreview />
+        <AutomationFilm />
         <HowItWorks />
         <Showroom />
         <Plans />
