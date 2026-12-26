@@ -20,6 +20,7 @@ export default function Concierge() {
   const [msgs, setMsgs] = useState([]);
   const [typing, setTyping] = useState(false);
   const seen = useRef(new Set());
+  const isOpen = useRef(false);
   const timer = useRef(null);
   const box = useRef(null);
   const step = Object.keys(ans).length;
@@ -42,12 +43,14 @@ export default function Concierge() {
       seen.current.add(t);
       // Pop up a moment after they start exploring, like a sales assistant walking over.
       clearTimeout(timer.current);
+      // Already open: switch to the new home straight away, so the chat never talks about the old one.
+      if (isOpen.current) { start(t); return; }
       timer.current = setTimeout(() => { setOpen(true); start(t); }, e.detail.delay ?? 1600);
     };
     window.addEventListener('ln-context', on);
     return () => { window.removeEventListener('ln-context', on); clearTimeout(timer.current); };
   }, []);
-  useEffect(() => { document.body.classList.toggle('cc-on', open); }, [open]);
+  useEffect(() => { isOpen.current = open; document.body.classList.toggle('cc-on', open); }, [open]);
   useEffect(() => { box.current && (box.current.scrollTop = box.current.scrollHeight); }, [msgs, typing]);
 
   function pick(label, val) {
