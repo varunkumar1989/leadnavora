@@ -17,6 +17,12 @@ export default function App() {
   useTilt('.tilt, .home-card');
   const [lang, setLang] = useState(() => (typeof localStorage !== 'undefined' && localStorage.getItem('ln-lang')) || 'en');
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  // A link like leadnavora.vercel.app/#faq should open at that section, not at the top.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1)); if (!id) return undefined;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 600);
+    return () => clearTimeout(t);
+  }, []);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
