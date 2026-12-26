@@ -386,7 +386,7 @@ video.preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:no
 section[id],header[id]{scroll-margin-top:80px}@media(max-width:860px){section[id]{scroll-margin-top:120px}}
 .demo-note{margin:4px 0 6px;color:var(--muted);font-size:14px}
 /* One contextual assistant: pops up while a visitor explores a home or a floor */
-.cc{position:fixed;left:18px;bottom:18px;z-index:200;width:min(360px,calc(100vw - 24px));max-height:min(560px,72vh);display:flex;flex-direction:column;background:rgb(var(--bg-rgb)/.97);color:var(--ink);border:1px solid rgb(201 164 92/.55);border-radius:18px;box-shadow:0 24px 60px #000a;backdrop-filter:blur(12px);animation:ccIn .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.cc{position:fixed;left:18px;bottom:96px;z-index:200;width:min(360px,calc(100vw - 24px));max-height:min(560px,72vh);display:flex;flex-direction:column;background:rgb(var(--bg-rgb)/.97);color:var(--ink);border:1px solid rgb(201 164 92/.55);border-radius:18px;box-shadow:0 24px 60px #000a;backdrop-filter:blur(12px);animation:ccIn .45s cubic-bezier(.2,.8,.2,1);overflow:hidden}
 @keyframes ccIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 .cc-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgb(201 164 92/.25)}
 .cc-top div{flex:1;display:flex;flex-direction:column;line-height:1.2}.cc-top b{font-size:15px}.cc-top small{font-size:11px;opacity:.7}

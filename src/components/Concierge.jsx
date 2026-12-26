@@ -11,7 +11,7 @@ function score(b, t) {
   const hb = b >= 60; const ht = t === 'Within 1 month' || t === '1-3 months';
   return hb && ht ? 'Hot' : hb || ht ? 'Warm' : 'Cold';
 }
-const opener = (topic) => `Hi! You're looking at the ${topic}. I can WhatsApp you its price sheet and free site-visit slots. What's your budget?`;
+const opener = (topic) => `Hi! You're looking at the ${topic}. I can WhatsApp you the price sheet and free site-visit slots. What's your budget?`;
 
 export default function Concierge() {
   const [topic, setTopic] = useState(null);
@@ -35,6 +35,8 @@ export default function Concierge() {
   useEffect(() => {
     const on = (e) => {
       const t = e.detail?.topic; if (!t) return;
+      // A general nudge never replaces a home or floor the visitor has already opened.
+      if (e.detail.general && seen.current.size) return;
       setTopic(t);
       if (seen.current.has(t)) return;
       seen.current.add(t);

@@ -26,3 +26,8 @@ Round 3 (Dec 25): music.mp3 re-mastered 15 dB quieter with soft fades.  buyer "s
 
 ## Round 4 (Dec 26): 3D simulation films
 - public/video/sim-residences.mp4 and sim-automation.mp4: original low-poly 3D simulations rendered for this demo from code (no third-party footage or images). Voice: Kokoro open voice (af_heart). Music: the site's own music.mp3.
+
+## Round 5 (Dec 26): real footage and real-photo slideshow
+- Real drone footage band (hotlinked from Pexels, Pexels licence): videos 856662 and 2426209. Phones load Pexels' own 960x540 files.
+- Opening slideshow photos (Pexels licence): 18106080, 17316539, 10317415, 30526170, 18441128, plus the Unsplash photos listed above. The 3D slide renders are no longer used.
+- og-v2.jpg (link preview image): made for this project.
