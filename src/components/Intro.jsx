@@ -99,8 +99,8 @@ export default function Intro({ lite }) {
         <h1 className="display">{t.heroA}<br /><em>{t.heroB}</em></h1>
         <p className="lede">{t.heroP}</p>
         <div className="cta-row">
-          <a className="btn gold" href="#homes">{t.heroBtn1}</a>
-          <a className="btn ghost" href="#story">{t.heroBtn2}</a>
+          <a className="btn gold" href="#enquire" onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event('ln-demo')); }}>{t.heroBtn1}</a>
+          <a className="btn ghost" href="#automation">{t.heroBtn2}</a>
         </div>
       </div>
       <div className="chapter wrap" aria-live="polite">

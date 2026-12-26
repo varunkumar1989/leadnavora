@@ -363,3 +363,7 @@ video.preload{position:absolute;width:1px;height:1px;opacity:0;pointer-events:no
 .amen-card button{margin-top:6px;align-self:flex-start;background:none;border:0;padding:0;color:var(--gold-text);font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .amen-card button:hover{color:var(--gold2)}
 @media (max-width:600px){.sim-sound{right:8px;top:8px;padding:7px 10px;font-size:11px}}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:28px}
+.feat{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.feat b{font:500 23px/1.15 var(--serif);color:var(--ink)}.feat span{color:var(--muted);font-size:14px;line-height:1.55}.feat .feat-n{color:var(--gold);font-size:12px;letter-spacing:.2em}
+.demo-intro{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,transparent,rgb(201 164 92/.06),transparent)}
