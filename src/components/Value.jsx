@@ -89,7 +89,7 @@ function TowerTour({ floor: start, onClose }) {
           {next && <video key={'pre' + next.clip} className="preload" src={next.clip} preload="auto" muted playsInline aria-hidden="true" />}
           {at === -2 && (
             <div className="tour-start">
-              <p className="kicker">LeadNavora AI Residences · Tower A</p>
+              <p className="kicker">Sample listing · Tower A</p>
               <h3>Which floor?</h3>
               <div className="floor-pick" role="listbox" aria-label="Choose a floor">
                 {Array.from({ length: 18 }).map((_, i) => { const n = 18 - i; const k = n >= 16 ? 'pent' : n >= 6 ? 'three' : 'two'; const set = FLOOR_PICS[k]; return (
@@ -229,7 +229,7 @@ export function LostRevenue() {
 }
 
 const Q = [
-  { q: "Hi! Thanks for your enquiry about LeadNavora AI Residences. What's your budget?", a: [['Under 60 lakh', 50], ['60 lakh to 1 crore', 80], ['Above 1 crore', 130]] , k: 'budget' },
+  { q: "Hi! Thanks for your enquiry. I'm the LeadNavora AI assistant. What's your budget?", a: [['Under 60 lakh', 50], ['60 lakh to 1 crore', 80], ['Above 1 crore', 130]] , k: 'budget' },
   { q: 'Great. When are you planning to buy?', a: [['Within 1 month', 'Within 1 month'], ['1-3 months', '1-3 months'], ['6+ months', '6+ months']], k: 'timeline' },
   { q: 'And which area do you prefer?', a: [['New Gurugram', 'New Gurugram'], ['Dwarka Expressway', 'Dwarka Expressway'], ['Golf Course Extension Road', 'Golf Course Extension Road']], k: 'area' },
 ];
@@ -264,7 +264,7 @@ export function ChatDemo() {
           <p className="fine">Hot = 60 lakh or more and buying within 3 months. Warm = one of the two. Cold = neither.</p>
         </div>
         <div className="phone-ui reveal tilt">
-          <div className="phone-top"><b>LeadNavora AI Residences</b><span>demo chat · not sent</span></div>
+          <div className="phone-top"><b>LeadNavora AI assistant</b><span>demo chat · not sent</span></div>
           <div className="phone-msgs" ref={box}>
             {msgs.map((m, n) => (<p key={n} className={m.me ? 'me' : 'them'}>{m.t}</p>))}
           </div>
@@ -324,7 +324,7 @@ export function Pilot() {
         <h2 className="title reveal">{t.pilotA} <em>{t.pilotB}</em></h2>
         <ul className="pilot-list reveal">{t.pilot.map((x) => <li key={x}>{x}</li>)}</ul>
         <a className="btn gold reveal" href="#enquire" onClick={bookDemo}>{t.pilotBtn}</a>
-        <p className="fine">A demo offer for this portfolio project. Built by Varun Kumar.</p>
+        <p className="fine">No card needed. Built by Varun Kumar.</p>
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { createContext, useContext } from 'react';
 export const T = {
   en: {
     heroK: 'AI lead follow-up for real estate consultants', heroA: 'Every lead answered.', heroB: 'In under a minute.',
-    heroP: 'LeadNavora AI takes every enquiry from your website, portals and ads, scores it Hot, Warm or Cold in a second, replies on WhatsApp and tells you who to call first. Shown here on a made-up luxury project.',
+    heroP: 'LeadNavora AI takes every enquiry from your website, portals and ads, scores it Hot, Warm or Cold in a second, replies on WhatsApp and tells you who to call first. See it work on a sample listing below.',
     heroBtn1: 'Book a free demo', heroBtn2: 'See how it works',
     resK: 'A sample month with LeadNavora AI', resNote: 'Sample figures from a demo month, not results from a real customer.',
     res: [['< 60 sec', 'first reply to every new enquiry'], ['214', 'old leads loaded, scored and followed up'], ['18', 'site visits booked, up from 2']],
@@ -20,7 +20,7 @@ export const T = {
   },
   hi: {
     heroK: 'रियल एस्टेट कंसल्टेंट्स के लिए AI लीड फ़ॉलो-अप', heroA: 'हर लीड को जवाब।', heroB: 'एक मिनट के अंदर।',
-    heroP: 'LeadNavora AI आपकी वेबसाइट, पोर्टल और विज्ञापनों से हर enquiry लेता है, एक सेकंड में Hot, Warm या Cold स्कोर करता है, WhatsApp पर जवाब देता है और बताता है कि पहले किसे कॉल करना है। यहाँ एक काल्पनिक लग्ज़री प्रोजेक्ट पर दिखाया गया है।',
+    heroP: 'LeadNavora AI आपकी वेबसाइट, पोर्टल और विज्ञापनों से हर enquiry लेता है, एक सेकंड में Hot, Warm या Cold स्कोर करता है, WhatsApp पर जवाब देता है और बताता है कि पहले किसे कॉल करना है। नीचे एक सैंपल लिस्टिंग पर इसे काम करते देखें।',
     heroBtn1: 'फ़्री डेमो बुक करें', heroBtn2: 'देखें कैसे काम करता है',
     resK: 'LeadNavora AI के साथ एक सैंपल महीना', resNote: 'डेमो महीने के सैंपल आँकड़े, किसी असली ग्राहक के नतीजे नहीं।',
     res: [['< 60 सेकंड', 'हर नई enquiry का पहला जवाब'], ['214', 'पुरानी लीड्स लोड, स्कोर और फ़ॉलो-अप हुईं'], ['18', 'साइट विज़िट बुक हुईं, पहले सिर्फ़ 2']],

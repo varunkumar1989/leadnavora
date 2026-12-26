@@ -95,12 +95,14 @@ export const NEARBY = [
 ];
 
 export const FAQ = [
-  ['Is LeadNavora AI Residences a real project?', "No. It's a sample project made to show how LeadNavora AI's lead automation works. Nothing here is for sale."],
-  ['What happens after I send the form?', 'Your enquiry goes to a test n8n workflow. It reads your budget and timeline and scores the lead Hot, Warm, Cold or Pending in about a second. In a real setup the real estate consultant would get an alert and you would get a WhatsApp reply. Those messages are switched off in this demo.'],
+  ['What does LeadNavora AI do?', 'It answers every new enquiry from your website, portals and ads in under a minute, scores it Hot, Warm, Cold or Pending, alerts you about hot buyers and sends a 9 AM list of who to call first.'],
+  ['How long does setup take?', 'We connect your website form, portal lead emails and your old Excel sheet, then test it with you on sample leads before anything goes live.'],
+  ['Does it work with portals and ads?', 'Yes. Leads that arrive by email from property portals, ad forms or your own website all land in one list and are scored the same way.'],
+  ['Will it message buyers on WhatsApp?', 'Yes, from your own WhatsApp Business number, once you approve the message. In this demo, sending is switched off.'],
   ['How is a lead scored?', 'Hot means a budget of 60 lakh or more and buying within 3 months. Warm means one of the two. Cold means neither. Pending means the budget or timeline is missing.'],
-  ['What happens to my details?', 'They are used only for this test, are not shared or sold, and are deleted within 90 days.'],
-  ['Where is the RERA number?', 'A real project page must show its RERA registration number. This demo has none, because it is not a real project.'],
-  ['Can a real estate consultant use this for their own leads?', 'Yes. The same workflow can score new enquiries and old leads from a diary or an Excel sheet, so the team calls the right buyers first.'],
+  ['Is my lead data safe?', 'Your leads stay in your own Google Sheet and accounts. We never sell or share them, and every lead records consent with a STOP option.'],
+  ['What does it cost?', 'Start with a free 2-week pilot on your own leads. No card and no lock-in. After the pilot, you decide whether to continue.'],
+  ['Is the sample listing on this page real?', 'No. LeadNavora AI Residences is a made-up listing used to show the buyer side of the automation. Nothing on it is for sale.'],
 ];
 
 // Room-by-room clips for each home (free Pexels stock, representative, not this project).
