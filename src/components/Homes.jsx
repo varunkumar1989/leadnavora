@@ -22,6 +22,7 @@ function StepInside({ home, onClose }) {
   const [three, setThree] = useState(false);
   const sx = useRef(null);
   const src = stops[at][1];
+  useEffect(() => { window.dispatchEvent(new CustomEvent('ln-context', { detail: { topic: home.title.toLowerCase() } })); }, [home.title]);
   const go = (n) => { setAt((n + stops.length) % stops.length); setPlaying(true); };
   useEffect(() => {
     const k = (e) => { if (three) return; if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); };
@@ -63,6 +64,16 @@ function StepInside({ home, onClose }) {
 
 export default function Homes({ lite }) {
   const [open, setOpen] = useState(null);
+  // A visitor who stays on the homes for a few seconds gets a gentle question from the assistant.
+  useEffect(() => {
+    const el = document.getElementById('homes'); if (!el || !('IntersectionObserver' in window)) return undefined;
+    let t;
+    const io = new IntersectionObserver(([e]) => {
+      clearTimeout(t);
+      if (e.isIntersecting) t = setTimeout(() => { window.dispatchEvent(new CustomEvent('ln-context', { detail: { topic: 'sample homes in Tower A', delay: 200 } })); io.disconnect(); }, 3500);
+    }, { threshold: 0.45 });
+    io.observe(el); return () => { clearTimeout(t); io.disconnect(); };
+  }, []);
   return (
     <section className="section homes" id="homes">
       <div className="wrap">

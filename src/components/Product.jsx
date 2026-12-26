@@ -35,7 +35,7 @@ export function DemoIntro() {
       <div className="wrap narrow center">
         <p className="kicker reveal">{hi ? 'डेमो प्रोजेक्ट' : 'The demo project'}</p>
         <h2 className="title reveal">{hi ? 'खरीदार की नज़र से देखें,' : 'See it from the buyer side,'}<br /><em>{hi ? 'एक सैंपल लिस्टिंग पर।' : 'on a sample listing.'}</em></h2>
-        <p className="sub reveal">{hi ? 'LeadNavora AI Residences एक काल्पनिक प्रोजेक्ट है। घर देखें, फिर नीचे एक टेस्ट enquiry भेजें और देखें कि वह एक सेकंड में स्कोर होती है।' : "LeadNavora AI Residences is a made-up project. Look around the way a buyer would, then send a test enquiry below and watch it get scored in a second. This is the page your own listings could use."}</p>
+        <p className="sub reveal">{hi ? 'LeadNavora AI Residences एक काल्पनिक प्रोजेक्ट है। कोई भी घर खोलें या फ्लोर चुनें। कुछ ही सेकंड में LeadNavora AI असिस्टेंट उसी घर के बारे में पूछता है, जैसे वह आपकी लिस्टिंग पर पूछेगा।' : "LeadNavora AI Residences is a made-up project. Open any home or pick a floor below. Within seconds the LeadNavora AI assistant asks about the home you are viewing, just as it would on your own listings."}</p>
       </div>
     </section>
   );

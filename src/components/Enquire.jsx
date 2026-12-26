@@ -24,7 +24,10 @@ export default function Enquire() {
   useEffect(() => {
     // "Book a demo" buttons pick the demo intent and jump to the form
     const go = () => { setIntent(DEMO); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); };
-    window.addEventListener('ln-demo', go); return () => window.removeEventListener('ln-demo', go);
+    // The assistant's "Book a site visit" picks the visit intent instead
+    const visit = () => { setIntent('Book a private visit'); setTimeout(() => document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }), 80); };
+    window.addEventListener('ln-demo', go); window.addEventListener('ln-visit', visit);
+    return () => { window.removeEventListener('ln-demo', go); window.removeEventListener('ln-visit', visit); };
   }, []);
   const set = (k) => (e) => {
     setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });

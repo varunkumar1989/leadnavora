@@ -1,0 +1,10 @@
+<!doctype html><meta name="robots" content="noindex"><style>body{background:#111;color:#eee;font:13px sans-serif;margin:8px}div{display:inline-block;margin:4px;vertical-align:top}img,video{width:300px;height:170px;object-fit:cover;display:block;background:#333}</style>
+<script>
+const P=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+const photos=[374122,273682,18441128,10317415,18106080,11285608,17316539,5059244,30526170,27033043,39447445,9409678];
+const V='https://videos.pexels.com/video-files/';
+const vids=[['2426209','2426209-hd_1920_1080_30fps'],['856662a','856662-hd_1920_1080_30fps'],['856662b','856662-hd_1920_1080_25fps'],['856662c','856662-hd_1920_1080_24fps'],['4992985a','4992985-uhd_2560_1440_30fps'],['4992985b','4992985-hd_1920_1080_30fps'],['7065832a','7065832-hd_1920_1080_25fps'],['7065832b','7065832-hd_1920_1080_30fps'],['7065832c','7065832-hd_1920_1080_24fps']];
+document.write(photos.map(id=>`<div><img src="${P(id)}"><b>P ${id}</b></div>`).join(''));
+document.write('<hr>'+vids.map(([n,f])=>`<div><video src="${V}${f.split('-')[0]}/${f}.mp4" muted autoplay loop playsinline></video><b>${n}</b></div>`).join(''));
+document.write(`<div><video src="https://assets.mixkit.co/videos/101377/101377-720.mp4" muted autoplay loop playsinline></video><b>mixkit 101377</b></div>`);
+</script>

@@ -71,6 +71,7 @@ function TowerTour({ floor: start, onClose }) {
   const unit = `${floor}${floor >= 16 ? 'A' : 'B'}`;
   const last = TOUR.length - 1;
   const pick = (n) => { setFloor(n); setAt(-1); };
+  useEffect(() => { if (floor > 0) window.dispatchEvent(new CustomEvent('ln-context', { detail: { topic: `${type} home ${unit} on floor ${floor}` } })); }, [floor, type, unit]);
   const touch = useRef(null);
   useEffect(() => {
     const k = (e) => { if (three) return; if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setAt((a) => (a < -1 ? a : Math.min(a + 1, last))); if (e.key === 'ArrowLeft') setAt((a) => Math.max(a - 1, -2)); };
