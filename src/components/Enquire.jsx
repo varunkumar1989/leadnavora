@@ -25,7 +25,7 @@ export default function Enquire() {
     // "Book a demo" buttons pick the demo intent and jump to the form
     const go = () => { setIntent(DEMO); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); };
     // The assistant's "Book a site visit" picks the visit intent instead
-    const visit = () => { setIntent('Book a private visit'); setTimeout(() => document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }), 80); };
+    const visit = (e) => { const d = e.detail || {}; setIntent('Book a private visit'); setF((x) => ({ ...x, budgetLakh: x.budgetLakh || (d.budget ? String(d.budget) : ''), timeline: x.timeline || d.timeline || '' })); setTimeout(() => document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }), 80); };
     window.addEventListener('ln-demo', go); window.addEventListener('ln-visit', visit);
     return () => { window.removeEventListener('ln-demo', go); window.removeEventListener('ln-visit', visit); };
   }, []);

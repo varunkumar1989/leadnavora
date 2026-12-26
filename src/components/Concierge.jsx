@@ -55,14 +55,14 @@ export default function Concierge() {
     const next = { ...ans, [k]: val }; setAns(next);
     const m = [...msgs, { me: true, t: label }]; setMsgs(m);
     if (step === 0) say(m, 'Great. When are you planning to move or buy?');
-    else if (step === 1) say(m, `Should I share homes only near the ${topic}, or nearby areas too?`);
+    else if (step === 1) say(m, 'Should I share homes only in this location, or in nearby areas too?');
     else say(m, `Thank you! A real estate consultant will WhatsApp you the price sheet for the ${topic} and call to fix a visit.`);
   }
   function visit(e) {
     e.preventDefault();
     setOpen(false);
     document.querySelectorAll('.modal .close').forEach((b) => b.click());
-    window.dispatchEvent(new CustomEvent('ln-visit', { detail: { topic } }));
+    window.dispatchEvent(new CustomEvent('ln-visit', { detail: { topic, budget: ans.budget, timeline: ans.timeline } }));
   }
 
   if (!topic) return null;
