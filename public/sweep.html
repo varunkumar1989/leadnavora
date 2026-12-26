@@ -1,8 +1,6 @@
-<!doctype html><meta name="robots" content="noindex"><style>body{background:#111;color:#eee;font:11px sans-serif;margin:4px}.r{display:flex;gap:3px;margin-bottom:3px;align-items:center}.r b{width:80px}video{width:250px;height:140px;object-fit:cover;background:#333}</style>
+<!doctype html><meta name="robots" content="noindex"><style>body{background:#111;color:#eee;font:11px sans-serif;margin:4px}.r{display:flex;gap:3px;margin-bottom:3px;align-items:center}.r b{width:70px}video{width:250px;height:140px;object-fit:cover;background:#333}</style>
 <script>
 const V='https://videos.pexels.com/video-files/';
-const L=[['apt','37674124/15971326_1080_1920_60fps'],['villa','17224719/17224719-uhd_2560_1440_30fps'],['flat','38231071/16231761_2560_1440_60fps'],
-['hall','29466047/12684305_1920_1080_30fps'],['lGarden','37634863/15952011_1920_1080_30fps'],['lPool','39590037/16874393_1440_2560_30fps'],['lSky','34874524/14777098_2560_1440_25fps'],['lOpen','31617692/13470975_1920_1080_24fps'],['kIsland','41352477/17729572_1440_2560_30fps'],['kMarble','38231065/16231773_2560_1440_60fps'],['kApt','37674129/15971313_1080_1920_60fps'],['kWhite','29466032/12684261_1920_1080_60fps'],['bLake','39576512/16868088_1440_2560_30fps'],['bClassic','29466040/12684301_1920_1080_60fps'],['bath','34955077/14807069_2560_1440_50fps'],['lift','37410329/15844565_1080_1920_24fps'],['corr','31751335/13528197_1920_1080_25fps']];
-const T=[1,5,10,16];
-document.write(L.map(([n,f])=>`<div class="r"><b>${n}</b>${T.map(t=>`<video src="${V}${f}.mp4#t=${t}" muted preload="auto" playsinline></video>`).join('')}</div>`).join(''));
+const L=[['kApt','37674129/15971313_1080_1920_60fps',[1,5,9,13]],['2426209','2426209/2426209-sd_960_540_30fps',[11,15,19,24]],['31383775','31383775/13391495_2560_1440_60fps',[1,5,9,13]],['35126536','35126536/14880687_1920_1080_30fps',[1,5,9,13]]];
+document.write(L.map(([n,f,T])=>`<div class="r"><b>${n}</b>${T.map(t=>`<video src="${V}${f}.mp4#t=${t}" muted preload="auto" playsinline></video>`).join('')}</div>`).join(''));
 </script>
