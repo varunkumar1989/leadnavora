@@ -15,7 +15,7 @@ All photos and videos are free stock, hotlinked from the providers below. Both l
 | Share image, favicon | Made for this project | Owned |
 
 Pexels photo IDs: 4623508, 4963382, 4964910, 4964951, 4964961, 7581021, 7793706, 8292816.
-Pexels video IDs: 4872863, 6786343, 7414129, 7640684, 7983982, 8052442, 8061365, 8061369, 8061371, 8061373, 8061375, 8344926, 17224719, 18563093, 28947949, 33011643, 34874523, 35082942, 37674124, 38231071.
+Pexels video IDs: 4872863, 6786343, 7414129, 7640684, 7983982, 8052442, 8061365, 8061369, 8061371, 8061373, 8061375, 8344926, 17224719, 18563093, 28947949, 33011643, 34874523, 35082942, 38231071.
 Unsplash photo IDs: 1559998852-f8ab898d889e, 1600493505873-cddd69453072, 1665249934445-1de680641f50, 1745429523617-0d837856ca35, 1772797583328-f83bc3f94f80, 1775582336464-7a5311bf6848, 1787055482226-8544df1e754a.
 
 No photos or videos come from builder websites, brand sites or sources that need attribution (such as CC-BY).
@@ -31,3 +31,4 @@ Round 3 (Dec 25): music.mp3 re-mastered 15 dB quieter with soft fades.  buyer "s
 - Real drone footage band (hotlinked from Pexels, Pexels licence): videos 856662 and 2426209. Phones load Pexels' own 960x540 files.
 - Opening slideshow photos (Pexels licence): 18106080, 17316539, 10317415, 30526170, 18441128, plus the Unsplash photos listed above. The 3D slide renders are no longer used.
 - og-v2.jpg (link preview image): made for this project.
+- Apartment "Outside" clip swapped from 37674124 (a TV in it showed a real developer's name) to 31383775 (Rasmus Carlin, Pexels).

@@ -31,7 +31,7 @@ export const HOMES = [
     furnishing: [['Living', 'L-shaped sofa, round coffee table, floor lamp'], ['Dining', '4-seater round table'], ['Bedroom', 'Queen bed, side tables, wardrobe'], ['Balcony', 'Two chairs and a small table']],
   },
   {
-    id: 'apartment', label: 'Apartment', title: 'Sample 3 BHK apartment', video: V + '37674124/15971326_1080_1920_60fps.mp4',
+    id: 'apartment', label: 'Apartment', title: 'Sample 3 BHK apartment', video: V + '31383775/13391495_2560_1440_60fps.mp4',
     size: '3 BHK · 1,650 sq ft', price: 'from 1.15 crore', tag: 'High floor · Corner unit',
     features: ['Corner unit with light on two sides', 'Three bedrooms, one with a study nook', 'Wrap-around balcony', 'Clubhouse, pool and gym access', 'Two covered parking spots'],
     furnishing: [['Living', 'Modular sofa, low TV unit, accent armchair'], ['Study nook', 'Desk, task chair, wall shelf'], ['Kids room', 'Bunk bed, play mat'], ['Balcony', 'Swing chair and planters']],
