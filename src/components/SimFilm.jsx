@@ -42,7 +42,7 @@ export function SimFilm() {
     <section className="section sim" id="amenities">
       <div className="wrap">
         <p className="kicker reveal">{hi ? '3D सिमुलेशन' : 'See it built · 3D simulation'}</p>
-        <h2 className="title reveal">{hi ? 'ज़मीन से घर तक,' : 'From open land to home,'}<br /><em>{hi ? 'एक मिनट में।' : 'in thirty seconds.'}</em></h2>
+        <h2 className="title reveal">{hi ? 'ज़मीन से घर तक,' : 'From open land to home,'}<br /><em>{hi ? 'तीस सेकंड में।' : 'in thirty seconds.'}</em></h2>
         <p className="sub reveal">{hi ? 'देखें LeadNavora AI Residences कैसे बनता है: टावर, हर फ़्लोर और सभी सुविधाएँ।' : 'Watch LeadNavora AI Residences rise: the towers, every floor, then each amenity inside the gates.'}</p>
         <Film vref={v} src="/video/sim-residences.mp4" poster="/video/sim-residences.jpg" label="3D simulation of LeadNavora AI Residences being built" />
         <p className="kicker reveal amen-k">{hi ? 'सुविधाएँ' : 'Amenities'}</p>
