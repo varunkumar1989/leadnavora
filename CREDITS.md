@@ -36,5 +36,4 @@ Round 3 (Dec 25): music.mp3 re-mastered 15 dB quieter with soft fades.  buyer "s
 ## Round 6 (Dec 27 2026): "Built to scale" section uses real footage
 - Replaced the 3D skyscraper simulation with free Pexels videos (Pexels licence, commercial use allowed), hotlinked:
   - Pexels video 8783447 (camera rising up a glass facade to the roof)
-  - Pexels video 9701002 (slow turn around a glass tower)
 - No city is named on the site, because the clips are not from Gurugram.

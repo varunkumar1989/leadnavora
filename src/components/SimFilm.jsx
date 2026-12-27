@@ -81,10 +81,9 @@ export function AutomationFilm() {
 const SKY = [['Floor 1', 'Website, portals and ads connected'], ['Floor 10', 'Every enquiry scored in 1 second'], ['Floor 20', 'WhatsApp reply in under a minute'], ['Floor 30', '9 AM list: who to call first'], ['Top floor', 'Site visits booked on autopilot']];
 const SKY_HI = ['वेबसाइट, पोर्टल और विज्ञापन जुड़े', 'हर enquiry 1 सेकंड में स्कोर', 'एक मिनट में WhatsApp जवाब', 'सुबह 9 बजे की लिस्ट: पहले किसे कॉल करें', 'साइट विज़िट अपने आप बुक'];
 // Real free footage (Pexels, hotlinked): a camera rising up a glass tower from low floors to the roof,
-// then a slow turn around a glass tower. The floor captions follow the climb in the first clip.
+// played slowly and on repeat. The floor captions follow the climb.
 const RISE = [
   { src: 'https://videos.pexels.com/video-files/8783447/8783447-hd_1920_1080_30fps.mp4', rate: 0.7, climb: true },
-  { src: 'https://videos.pexels.com/video-files/9701002/9701002-hd_1920_1080_30fps.mp4', rate: 1, climb: false },
 ];
 
 export function SkyscraperFilm({ lite }) {
