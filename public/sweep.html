@@ -1,12 +1,6 @@
-<!doctype html><meta charset=utf-8><body style="font:13px sans-serif;background:#111;color:#eee"><div id=o></div><div id=g style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<!doctype html><meta charset=utf-8><body style="font:12px sans-serif;background:#111;color:#eee;margin:4px">
 <script>
-const ids=[8783447,8783209,9701001,9701002,15191885,7316615,5579122,14054965];
-const fps=[25,24,30,50,60,29];
-const sizes=['hd_1920_1080','uhd_2560_1440','uhd_3840_2160','hd_1280_720'];
-const o=document.getElementById('o'),g=document.getElementById('g');
-function test(u){return new Promise(r=>{const v=document.createElement('video');v.muted=true;v.preload='metadata';let d=false;const t=setTimeout(()=>{if(!d){d=true;v.src='';r(null)}},6000);v.onloadedmetadata=()=>{if(!d){d=true;clearTimeout(t);r({d:v.duration,w:v.videoWidth,h:v.videoHeight});v.src=''}};v.onerror=()=>{if(!d){d=true;clearTimeout(t);r(null)}};v.src=u;});}
-(async()=>{for(const id of ids){let hit=null;outer:for(const s of sizes)for(const f of fps){const u=`https://videos.pexels.com/video-files/${id}/${id}-${s}_${f}fps.mp4`;const m=await test(u);if(m){hit=[u,m];break outer;}}
-o.innerHTML+=`<div>${id}: ${hit?hit[0].split('/').pop()+' '+hit[1].d.toFixed(1)+'s '+hit[1].w+'x'+hit[1].h:'none'}</div>`;
-if(hit){const v=document.createElement('video');v.src=hit[0];v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.width=330;const c=document.createElement('div');c.append(id+'',document.createElement('br'),v);g.append(c);}}
-o.innerHTML+='<b>DONE</b>';})();
+const C=[['8783447','8783447-hd_1920_1080_30fps',9.4],['9701001','9701001-hd_1920_1080_30fps',19],['9701002','9701002-hd_1920_1080_30fps',10.9],['5579122','5579122-hd_1920_1080_30fps',17.1],['15191885','15191885-hd_1920_1080_30fps',20.3]];
+for(const [id,f,d] of C){const row=document.createElement('div');row.style.cssText='display:flex;gap:3px;margin-bottom:3px;align-items:center';row.append(id);document.body.append(row);
+for(const p of [0.02,0.35,0.65,0.97]){const v=document.createElement('video');v.muted=true;v.preload='auto';v.width=300;v.src=`https://videos.pexels.com/video-files/${id}/${f}.mp4#t=${(d*p).toFixed(1)}`;row.append(v);}}
 </script>
