@@ -371,8 +371,11 @@
             "Received At": "={{ $json.receivedAt }}",
             "Score": "={{ $json.score }}",
             "Source": "={{ $json.source }}",
-            "Status": "={{ ({ Hot: 'Hot: alert broker', Warm: 'Warm: broker to follow up', Cold: 'Cold: nurture', Pending: 'Waiting for answers' })[$json.score] }}",
-            "Timeline": "={{ $json.timeline }}"
+            "Status": "={{ $json.status }}",
+            "Timeline": "={{ $json.timeline }}",
+            "Enquiries": "={{ $json.enquiries }}",
+            "Follow-up Due": "={{ $json.followUpDue }}",
+            "Request": "={{ $json.intent }}"
           },
           "schema": [
             {
@@ -518,6 +521,42 @@
               "display": true,
               "type": "string",
               "canBeUsedToMatch": true
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Follow-up Draft",
+              "id": "Follow-up Draft",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Request",
+              "id": "Request",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Follow-up Due",
+              "id": "Follow-up Due",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "Enquiries",
+              "id": "Enquiries",
+              "required": false,
+              "type": "string"
             }
           ]
         },
@@ -533,7 +572,7 @@
         1344,
         128
       ],
-      "onError": "continueRegularOutput"
+      "onError": "stopWorkflow"
     },
     {
       "parameters": {
@@ -604,7 +643,7 @@
             {
               "id": "alert-text",
               "name": "brokerAlertText",
-              "value": "=HOT LEAD: {{ $json.name }} ({{ $json.phone }})\nProperty: {{ $json.property }}\nBudget: {{ $json.budgetLakh }} lakh\nLocation: {{ $json.location }}\nBuying: {{ $json.timeline }}\nSource: {{ $json.source }}\nCall them now.",
+              "value": "=HOT LEAD: {{ $json.name }} ({{ $json.phone }})\nAsked for: {{ $('New Lead Received').item.json.body?.intent || 'Not stated' }}\nProperty: {{ $json.property }}\nBudget: {{ $json.budgetLakh }} lakh\nLocation: {{ $json.location }}\nBuying: {{ $json.timeline }}\nSource: {{ $json.source }}\nCall them now. Test lead from the LeadNavora AI demo.",
               "type": "string"
             }
           ]
@@ -794,6 +833,178 @@
       "disabled": true,
       "notes": "Writes the scored lead to the broker dashboard's broker_leads table. Turn on after adding a Supabase credential in n8n.",
       "onError": "continueRegularOutput"
+    },
+    {
+      "id": "676a7ba0-82bd-4787-a7c8-85bd1b1f00a7",
+      "name": "Find Existing Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        -240
+      ],
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Phone",
+              "lookupValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "operation": "read",
+        "options": {
+          "returnFirstMatch": true
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        }
+      },
+      "notes": "Looks up this phone in the sheet so a repeat enquiry keeps its first date.",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "fedac411-cc7b-4fdc-aab0-2bf48058ae22",
+      "name": "Keep First Enquiry",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1584,
+        -240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "k1",
+              "name": "leadId",
+              "type": "string",
+              "value": "={{ $json.Phone ? $json['Lead ID'] : $('Score Lead').item.json.leadId }}"
+            },
+            {
+              "id": "k2",
+              "name": "receivedAt",
+              "type": "string",
+              "value": "={{ $json.Phone ? $json['Received At'] : $('Score Lead').item.json.receivedAt }}"
+            },
+            {
+              "id": "k3",
+              "name": "source",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.source }}"
+            },
+            {
+              "id": "k4",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.name }}"
+            },
+            {
+              "id": "k5",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.phone }}"
+            },
+            {
+              "id": "k6",
+              "name": "property",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.property }}"
+            },
+            {
+              "id": "k7",
+              "name": "budgetLakh",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.budgetLakh }}"
+            },
+            {
+              "id": "k8",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.location }}"
+            },
+            {
+              "id": "k9",
+              "name": "timeline",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.timeline }}"
+            },
+            {
+              "id": "k10",
+              "name": "consent",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.consent }}"
+            },
+            {
+              "id": "k11",
+              "name": "consentAt",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.consentAt }}"
+            },
+            {
+              "id": "k12",
+              "name": "score",
+              "type": "string",
+              "value": "={{ $('Score Lead').item.json.score }}"
+            },
+            {
+              "id": "k13",
+              "name": "intent",
+              "type": "string",
+              "value": "={{ String($('New Lead Received').item.json.body?.intent ?? '').slice(0, 60) }}"
+            },
+            {
+              "id": "k14",
+              "name": "enquiries",
+              "type": "number",
+              "value": "={{ $json.Phone ? (Number($json.Enquiries) || 1) + 1 : 1 }}"
+            },
+            {
+              "id": "k15",
+              "name": "followUpDue",
+              "type": "string",
+              "value": "={{ $now.plus(({ Hot: 0, Pending: 1, Warm: 2, Cold: 14 })[$('Score Lead').item.json.score] ?? 2, 'days').toFormat('yyyy-MM-dd') }}"
+            },
+            {
+              "id": "k16",
+              "name": "status",
+              "type": "string",
+              "value": "={{ ($json.Phone ? 'Repeat enquiry · ' : '') + ({ Hot: 'Hot: alert consultant', Warm: 'Warm: consultant to follow up', Cold: 'Cold: nurture', Pending: 'Waiting for answers' })[$('Score Lead').item.json.score] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Keeps the first Lead ID and date for a repeat enquiry, counts enquiries and sets when to follow up."
+    },
+    {
+      "id": "929b44f8-fa5c-42f5-9584-eb3b150ff205",
+      "name": "Email Broker: Hot Lead",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        128
+      ],
+      "parameters": {
+        "emailType": "text",
+        "message": "={{ $json.brokerAlertText }}",
+        "operation": "send",
+        "options": {
+          "appendAttribution": false
+        },
+        "resource": "message",
+        "sendTo": "you@example.com",
+        "subject": "=Hot lead: {{ $json.name }} · {{ $json.budgetLakh }} lakh · {{ $json.timeline }}"
+      },
+      "notes": "Hot lead alert by email while WhatsApp is switched off."
     }
   ],
   "connections": {
@@ -874,17 +1085,17 @@
       "main": [
         [
           {
-            "node": "Save Lead to Sheet",
-            "type": "main",
-            "index": 0
-          },
-          {
             "node": "Route by Score",
             "type": "main",
             "index": 0
           },
           {
             "node": "Save Lead to Supabase (off)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find Existing Lead",
             "type": "main",
             "index": 0
           }
@@ -923,6 +1134,11 @@
             "node": "WhatsApp: Alert Broker (off)",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Email Broker: Hot Lead",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -943,6 +1159,28 @@
         [
           {
             "node": "WhatsApp: Gentle Follow-up (off)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Lead": {
+      "main": [
+        [
+          {
+            "node": "Keep First Enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep First Enquiry": {
+      "main": [
+        [
+          {
+            "node": "Save Lead to Sheet",
             "type": "main",
             "index": 0
           }
