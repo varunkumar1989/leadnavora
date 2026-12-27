@@ -1,6 +1,0 @@
-<!doctype html><meta charset=utf-8><body style="font:12px sans-serif;background:#111;color:#eee;margin:4px">
-<script>
-const C=[['8783447','8783447-hd_1920_1080_30fps',9.4],['9701001','9701001-hd_1920_1080_30fps',19],['9701002','9701002-hd_1920_1080_30fps',10.9],['5579122','5579122-hd_1920_1080_30fps',17.1],['15191885','15191885-hd_1920_1080_30fps',20.3]];
-for(const [id,f,d] of C){const row=document.createElement('div');row.style.cssText='display:flex;gap:3px;margin-bottom:3px;align-items:center';row.append(id);document.body.append(row);
-for(const p of [0.02,0.35,0.65,0.97]){const v=document.createElement('video');v.muted=true;v.preload='auto';v.width=300;v.src=`https://videos.pexels.com/video-files/${id}/${f}.mp4#t=${(d*p).toFixed(1)}`;row.append(v);}}
-</script>

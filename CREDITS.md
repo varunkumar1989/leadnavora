@@ -32,3 +32,9 @@ Round 3 (Dec 25): music.mp3 re-mastered 15 dB quieter with soft fades.  buyer "s
 - Opening slideshow photos (Pexels licence): 18106080, 17316539, 10317415, 30526170, 18441128, plus the Unsplash photos listed above. The 3D slide renders are no longer used.
 - og-v2.jpg (link preview image): made for this project.
 - Apartment "Outside" clip swapped from 37674124 (a TV in it showed a real developer's name) to 31383775 (Rasmus Carlin, Pexels).
+
+## Round 6 (Dec 27 2026): "Built to scale" section uses real footage
+- Replaced the 3D skyscraper simulation with free Pexels videos (Pexels licence, commercial use allowed), hotlinked:
+  - Pexels video 8783447 (camera rising up a glass facade to the roof)
+  - Pexels video 9701002 (slow turn around a glass tower)
+- No city is named on the site, because the clips are not from Gurugram.

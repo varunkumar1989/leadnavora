@@ -46,7 +46,7 @@ export default function App() {
       <Results />
       <main id="main">
         <RealFootage lite={lite} />
-        <SkyscraperFilm />
+        <SkyscraperFilm lite={lite} />
         <LostRevenue />
         <HowItWorks />
         <Features />
