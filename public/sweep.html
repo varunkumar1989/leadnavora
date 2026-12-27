@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><body style="font:13px sans-serif;background:#111;color:#eee"><div id=o></div><div id=g style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<script>
+const ids=[8783447,8783209,9701001,9701002,15191885,7316615,5579122,14054965];
+const fps=[25,24,30,50,60,29];
+const sizes=['hd_1920_1080','uhd_2560_1440','uhd_3840_2160','hd_1280_720'];
+const o=document.getElementById('o'),g=document.getElementById('g');
+function test(u){return new Promise(r=>{const v=document.createElement('video');v.muted=true;v.preload='metadata';let d=false;const t=setTimeout(()=>{if(!d){d=true;v.src='';r(null)}},6000);v.onloadedmetadata=()=>{if(!d){d=true;clearTimeout(t);r({d:v.duration,w:v.videoWidth,h:v.videoHeight});v.src=''}};v.onerror=()=>{if(!d){d=true;clearTimeout(t);r(null)}};v.src=u;});}
+(async()=>{for(const id of ids){let hit=null;outer:for(const s of sizes)for(const f of fps){const u=`https://videos.pexels.com/video-files/${id}/${id}-${s}_${f}fps.mp4`;const m=await test(u);if(m){hit=[u,m];break outer;}}
+o.innerHTML+=`<div>${id}: ${hit?hit[0].split('/').pop()+' '+hit[1].d.toFixed(1)+'s '+hit[1].w+'x'+hit[1].h:'none'}</div>`;
+if(hit){const v=document.createElement('video');v.src=hit[0];v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.width=330;const c=document.createElement('div');c.append(id+'',document.createElement('br'),v);g.append(c);}}
+o.innerHTML+='<b>DONE</b>';})();
+</script>
