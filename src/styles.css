@@ -455,4 +455,4 @@ section[id],header[id]{scroll-margin-top:80px}@media(max-width:860px){section[id
 .fv-photo{position:relative;width:150px;height:300px;border-radius:6px;overflow:hidden;border:1px solid rgb(201 164 92/.4);flex:none}
 .fv-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 0;display:block}
 .fv-photo span{position:absolute;left:0;right:0;background:rgb(233 210 158/.45);border-top:1px solid #e9d29e;border-bottom:1px solid #e9d29e;box-shadow:0 0 18px rgb(233 210 158/.6)}
-@media(max-width:700px){.fv-photo{width:90px;height:180px}}
+@media(max-width:700px){.fv-photo{display:none}}
