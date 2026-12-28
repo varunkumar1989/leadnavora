@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body style="font:12px sans-serif;background:#111;color:#eee;margin:4px"><div id=o></div><div id=g></div>
+<script>
+const ids=[30219945,35091908,7076544,7066707,41004256,36064013,41751327,41352477,41352490,40187584,36842452,29681897,40187590];
+const fps=[30,25,24,60,50,29];
+const sizes=['hd_1080_1920','uhd_1440_2560','uhd_2160_3840','hd_720_1280'];
+const o=document.getElementById('o'),g=document.getElementById('g');
+function test(u){return new Promise(r=>{const v=document.createElement('video');v.muted=true;v.preload='metadata';let d=false;const t=setTimeout(()=>{if(!d){d=true;v.src='';r(null)}},6000);v.onloadedmetadata=()=>{if(!d){d=true;clearTimeout(t);r({d:v.duration,w:v.videoWidth,h:v.videoHeight});v.src=''}};v.onerror=()=>{if(!d){d=true;clearTimeout(t);r(null)}};v.src=u;});}
+(async()=>{for(const id of ids){let hit=null;outer:for(const s of sizes)for(const f of fps){const u=`https://videos.pexels.com/video-files/${id}/${id}-${s}_${f}fps.mp4`;const m=await test(u);if(m){hit=[u,m,f];break outer;}}
+let sd=null;if(hit){const u=`https://videos.pexels.com/video-files/${id}/${id}-sd_540_960_${hit[2]}fps.mp4`;sd=await test(u);}
+o.innerHTML+=`<div>${id}: ${hit?hit[0].split('/').pop()+' '+hit[1].d.toFixed(1)+'s '+hit[1].w+'x'+hit[1].h+(sd?' SD-ok':' no-sd'):'none'}</div>`;
+if(hit){const row=document.createElement('div');row.style.cssText='display:flex;gap:3px;margin:3px 0;align-items:center';row.append(id+'');g.append(row);for(const p of [0.05,0.5,0.95]){const v=document.createElement('video');v.muted=true;v.preload='auto';v.height=200;v.src=hit[0]+'#t='+(hit[1].d*p).toFixed(1);row.append(v);}}}
+o.innerHTML+='<b>DONE</b>';})();
+</script>
