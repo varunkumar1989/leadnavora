@@ -24,33 +24,54 @@ export function useTilt(selector, max = 8) {
   }, [selector, max]);
 }
 
+// Real photo of a luxury tower (free Pexels photo 34533543, fictional project). Floors 18 to 1 are mapped
+// over the facade: move or tap to see the floor, tap to go straight to it.
+const TOWER_PHOTO = 'https://images.pexels.com/photos/34533543/pexels-photo-34533543.jpeg?auto=compress&cs=tinysrgb&w=1200';
+const TOP = 9; const BOT = 99; const FLOORS = 18;
+const kind = (n) => (n >= 16 ? 'Penthouse' : n >= 6 ? '3 BHK' : '2 BHK');
+const yOf = (n) => TOP + ((FLOORS - n) / FLOORS) * (BOT - TOP); // top edge of floor n, in %
 export function Tower3D() {
-  
-  const floors = 18;
   const [tour, setTour] = useState(null);
+  const [hover, setHover] = useState(0);
+  const stage = useRef(null);
+  const floorAt = (clientY) => {
+    const r = stage.current?.getBoundingClientRect(); if (!r) return 0;
+    const pct = ((clientY - r.top) / r.height) * 100;
+    if (pct < TOP || pct > BOT) return 0;
+    return Math.max(1, Math.min(FLOORS, FLOORS - Math.floor(((pct - TOP) / (BOT - TOP)) * FLOORS)));
+  };
+  const zones = [['Penthouse', 'Floors 16 to 18', 16, 18], ['3 BHK', 'Floors 6 to 15', 6, 15], ['2 BHK', 'Floors 1 to 5', 1, 5]];
   return (
     <section className="section tower3d" id="view3d">
       <div className="wrap two">
         <div>
-          <p className="kicker reveal">See it in 3D</p>
-          <h2 className="title reveal">Pick your floor.<br /><em>Walk right in.</em></h2>
-          <p className="sub reveal">Tap the tower, choose your floor, take the lift up and walk through the complete flat, room by room. A drawn sample model with representative footage, not a real building.</p>
+          <p className="kicker reveal">Pick your floor</p>
+          <h2 className="title reveal">Choose your floor.<br /><em>Walk right in.</em></h2>
+          <p className="sub reveal">Move over the tower to see each floor, tap one, take the lift up and walk through the complete flat, room by room.</p>
           <button className="btn gold t3-go reveal" onClick={() => setTour(0)}>Choose a floor and step inside →</button>
           <div className="t3-tags">
-            <span>Floors 16 to 18 · penthouse</span><span>Floors 6 to 15 · 3 BHK</span><span>Floors 1 to 5 · 2 BHK</span>
+            {zones.map(([t, f, lo, hi]) => <button key={t} onClick={() => setTour(Math.round((lo + hi) / 2))}>{f} · {t}</button>)}
           </div>
         </div>
-        <div className="t3-stage reveal" role="button" tabIndex={0} aria-label="Open the floor picker" onClick={() => setTour(0)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTour(0); } }}>
-          <span className="t3-hint">Tap the tower to step inside</span>
-          <div className="t3-ground" />
-          <div className="t3-tower spin">
-            {['front', 'back', 'left', 'right'].map((f) => (
-              <div key={f} className={`t3-face ${f}`}>
-                {Array.from({ length: floors }).map((_, i) => (<span key={i} className={`t3-floor ${i < 3 ? 'pent' : ''}`} title={`Floor ${floors - i}`} onClick={(e) => { e.stopPropagation(); setTour(floors - i); }} />))}
-              </div>
-            ))}
-            <div className="t3-face top" />
-          </div>
+        <div ref={stage} className="tp-stage reveal" role="button" tabIndex={0} aria-label="Choose a floor of the sample tower"
+          onPointerMove={(e) => setHover(floorAt(e.clientY))} onPointerLeave={() => setHover(0)}
+          onClick={(e) => { const n = floorAt(e.clientY); setTour(n || 0); }}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTour(0); } }}>
+          <img className="tp-photo" src={TOWER_PHOTO} alt="A tall luxury residential tower at dusk" loading="lazy" decoding="async" />
+          <div className="tp-shade" />
+          <div className="tp-sweep" aria-hidden="true" />
+          {zones.map(([t, , lo, hi]) => (
+            <div key={t} className={`tp-zone${hover >= lo && hover <= hi ? ' on' : ''}`} style={{ top: `${yOf(hi)}%`, height: `${yOf(lo - 1) - yOf(hi)}%` }} aria-hidden="true">
+              <span className="tp-zl"><b>{t}</b>{lo}–{hi}</span>
+            </div>
+          ))}
+          {hover > 0 && (
+            <div className="tp-line" style={{ top: `${yOf(hover)}%`, height: `${(BOT - TOP) / FLOORS}%` }} aria-hidden="true">
+              <span className="tp-chip"><span>Floor</span><b>{String(hover).padStart(2, '0')}</b><i>{kind(hover)}</i></span>
+            </div>
+          )}
+          <span className="t3-hint">{hover ? `Tap to open floor ${hover}` : 'Tap a floor to step inside'}</span>
+          <span className="tp-rep">Sample photo · not a LeadNavora AI project</span>
         </div>
       </div>
       {tour !== null && <TowerTour floor={tour} onClose={() => setTour(null)} />}

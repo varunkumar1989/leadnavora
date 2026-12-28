@@ -37,3 +37,7 @@ Round 3 (Dec 25): music.mp3 re-mastered 15 dB quieter with soft fades.  buyer "s
 - Replaced the 3D skyscraper simulation with free Pexels videos (Pexels licence, commercial use allowed), hotlinked:
   - Pexels video 8783447 (camera rising up a glass facade to the roof)
 - No city is named on the site, because the clips are not from Gurugram.
+
+## Round 7 (Dec 28 2026): real tower in the floor picker, 3D films removed
+- Floor picker ("Pick your floor") now uses Pexels photo 34533543 (luxury residential tower at dusk, Pexels licence, hotlinked), with floors 1 to 18 mapped over it.
+- The old drawn 3D tower and all three 3D simulation films (residences, automation, skyscraper) are removed from the site.
