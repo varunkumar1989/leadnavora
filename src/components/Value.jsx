@@ -127,7 +127,7 @@ function TowerTour({ floor: start, onClose }) {
           )}
           {at === -1 && (
             <div className="tour-start floor-view">
-              <div className="fv-tower" aria-hidden="true">{Array.from({ length: 18 }).map((_, i) => <span key={i} className={18 - i === floor ? 'on' : ''} />)}</div>
+              <div className="fv-photo" aria-hidden="true"><img src={TOWER_PHOTO} alt="" /><span style={{ top: `${yOf(floor)}%`, height: `${(BOT - TOP) / FLOORS}%` }} /></div>
               <div className="fv-plan">
                 <p className="kicker">Tower A · floor {floor}</p>
                 <svg viewBox="0 0 200 130" role="img" aria-label={`Floor ${floor} plan, home ${unit} highlighted`}>
