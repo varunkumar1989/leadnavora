@@ -23,7 +23,7 @@ export default function Today({ db, broker }) {
       <section className="hero">
         <p className="eyebrow">{broker?.name.replace(' (demo)', '')} · {new Date(now).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1 className="h1">Good {hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}, <em>{first}</em></h1>
-        <p className="lede">{overdue.length + dueToday.length} calls to make today, {callNow.length} new Hot lead{callNow.length === 1 ? '' : 's'}, {visitsToday.length} visit{visitsToday.length === 1 ? '' : 's'}.</p>
+        <p className="lede">{overdue.length + dueToday.length} call{overdue.length + dueToday.length === 1 ? '' : 's'} to make today, {callNow.length} new Hot lead{callNow.length === 1 ? '' : 's'}, {visitsToday.length} visit{visitsToday.length === 1 ? '' : 's'}.</p>
         <Link to="summary" className="btn ghost sm">See the 9 AM WhatsApp summary</Link>
       </section>
       <div className="cards">
