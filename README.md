@@ -19,3 +19,10 @@ Media: free Pexels / Unsplash stock (no credit required), hotlinked. Sources and
 ## Workflows (n8n)
 
 The LeadNavora AI n8n workflows are in `n8n/`, with no credentials. To use them in another n8n account, follow `n8n/IMPORT.md`. The site reads the webhook address from `VITE_WEBHOOK_URL`.
+
+## Consultant app (demo)
+
+A phone-first app for real estate consultants, on made-up leads (nothing is sent), lives at `/app/`
+(leadnavora.vercel.app/app/). Source is in `consultant-app/`; the built files are in `public/app/`.
+To change it: edit `consultant-app/`, run `npm install`, `npm test` and `npm run build` there,
+then copy `consultant-app/dist/` into `public/app/`.
