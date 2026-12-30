@@ -145,6 +145,15 @@ export function makeDemoData(now = Date.now()) {
     const open = db.reminders.filter((x) => x.broker_id === b.id && x.kind === 'call_back' && !x.done_at);
     if (open.length && !open.some((x) => Date.parse(x.due_at) < now)) open[0].due_at = iso(Math.floor((now - 35 * 60e3) / (15 * 60e3)) * 15 * 60e3);
   }
+  // Future call-backs fall between 10 AM and 8 PM, as a customer would ask
+  for (const x of db.reminders) {
+    const t = Date.parse(x.due_at);
+    if (x.kind !== 'call_back' || x.done_at || t < now) continue;
+    const d = new Date(t);
+    if (d.getHours() >= 20) { d.setDate(d.getDate() + 1); d.setHours(11, 0, 0, 0); }
+    else if (d.getHours() < 10) d.setHours(11, 0, 0, 0);
+    x.due_at = iso(d.getTime());
+  }
   // What the customer said matches the reminder time
   const phrase = (ms) => {
     const d = new Date(ms); const n = new Date(now);

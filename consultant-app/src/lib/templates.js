@@ -4,7 +4,7 @@ const first = (name) => String(name).replace(/\s*\(test\)$/, '').split(' ')[0];
 
 export function enquiry(lead) {
   const bhk = lead.bhk ? `${lead.bhk} ` : '';
-  return lead.deal === 'rent' ? `${bhk}rental in ${lead.location || 'your area'}` : `${bhk}${lead.property || 'home'}`;
+  return lead.deal === 'rent' ? `${bhk}rental in ${lead.location || 'your area'}` : `${bhk}${lead.property ? `at ${lead.property}` : 'home'}`;
 }
 
 export const TEMPLATES = {
